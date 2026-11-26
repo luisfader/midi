@@ -1,0 +1,5 @@
+TimGM6mb.sf2
+Copyright 2004 Tim Brechbill <https://www.timbrechbill.com>, 2010 David Bolton.
+Licencia: GNU General Public License, versión 2 (GPL-2).
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Fuente: https://github.com/musescore/musescore-old (paquete Debian timgm6mb-soundfont)

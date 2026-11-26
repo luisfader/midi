@@ -81,6 +81,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
   <button id="bNew" data-i="new">Nuevo</button>
   <button id="bOpen" data-i="openMid">Abrir .mid</button>
   <button id="bExport" data-i="exportMid">Exportar .mid</button>
+  <button id="bWav" data-i="exportWav">Exportar .wav</button>
   <button id="bRepo" class="pri" data-i="repoBtn" data-it="repoTip">☁ Guardar en el repositorio</button>
   <select id="lang" title="Idioma / Language / Язык / Lingua">
     <option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option><option value="it">Italiano</option>
@@ -112,7 +113,10 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
     <button id="zIn" data-it="zoomIn">+</button>
   </div>
   <span class="sp"></span>
-  <label><span data-i="output">Salida</span> <select id="out"><option value="" data-i="browserSynth">Sintetizador del navegador</option><option value="__scan" data-i="scanMidi">Buscar dispositivos MIDI…</option></select></label>
+  <label><span data-i="sound">Sonido</span> <select id="sound"></select></label>
+  <label><span data-i="reverb">Reverb</span> <input id="rev" type="range" min="0" max="60" value="22" style="width:70px"></label>
+  <input id="sfFile" type="file" accept=".sf2" hidden>
+  <label><span data-i="output">Salida</span> <select id="out"><option value="" data-i="browserSynth">Este navegador</option><option value="__scan" data-i="scanMidi">Buscar dispositivos MIDI…</option></select></label>
 </div>
 <section id="trackwrap"><div id="tracks"></div><div class="adds"><button id="bAdd" data-i="addInst">🎹 + Pista de instrumento</button><button id="bAddDrum" data-i="addDrum">🥁 + Pista de batería</button></div></section>
 <div id="editor">
@@ -193,12 +197,12 @@ let KEYW=58, rows=[], rowOf=new Map();
 /* ---------- Idiomas ---------- */
 const HOWTO=(a,b,c)=>`${a}: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → <i>Repository access</i>: <i>Only select repositories</i> → <b>midi</b> → <i>Permissions</i> → <i>Contents</i>: <b>Read and write</b> → <i>Generate token</i>. ${b}`;
 const T={
-es:{appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
+es:{sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Exportar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
  tempo:'Tempo',timeSig:'Compás',bars:'Compases',new:'Nuevo',openMid:'Abrir .mid',exportMid:'Exportar .mid',repoBtn:'☁ Guardar en el repositorio',repoTip:'Guardar o abrir canciones en el repositorio de GitHub (Ctrl+S)',
  pen:'✏️ Lápiz',select:'⬚ Seleccionar',erase:'🧽 Borrar',penT:'Lápiz (1)',selT:'Seleccionar (2)',eraseT:'Goma (3)',
  grid:'Cuadrícula',g384:'1 (redonda)',g32:'1/8 tresillo',g16:'1/16 tresillo',len:'Duración',lSnap:'= cuadrícula',l384:'redonda',l192:'blanca',l144:'negra con puntillo',l96:'negra',l72:'corchea con puntillo',l48:'corchea',l24:'semicorchea',l12:'fusa',
  velocity:'Velocidad',quant:'Cuantizar',quantT:'Ajustar las notas a la cuadrícula',undoT:'Deshacer (Ctrl+Z)',redoT:'Rehacer (Ctrl+Y)',zoomOut:'Alejar',zoomIn:'Acercar',
- output:'Salida',browserSynth:'Sintetizador del navegador',scanMidi:'Buscar dispositivos MIDI…',addInst:'🎹 + Pista de instrumento',addDrum:'🥁 + Pista de batería',
+ output:'Salida',browserSynth:'Este navegador',scanMidi:'Buscar dispositivos MIDI…',addInst:'🎹 + Pista de instrumento',addDrum:'🥁 + Pista de batería',
  help:'Clic: poner nota · arrastrar: mover · borde derecho: alargar · clic derecho: borrar · Shift+arrastrar: seleccionar · ↑↓ transponer (Shift = octava) · Ctrl+C / Ctrl+V: copiar y pegar en el cursor',
  repo:'☁ Repositorio',close:'Cerrar',fileName:'Nombre del archivo',save:'💾 Guardar',savedSongs:'Canciones guardadas',ghConfig:'Configuración de GitHub',
  ghHelp:'Para guardar hace falta un token de GitHub con permiso de escritura en el repositorio. Queda guardado solo en este navegador.',
@@ -212,12 +216,12 @@ es:{appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',to
  replace:n=>`Ya existe «${n}» en el repositorio. ¿Reemplazarlo?`,savedIn:p=>`Guardado en ${p}`,savedToast:n=>'☁ Guardado en el repositorio: '+n,opening:'Abriendo…',
  openedToast:n=>'Abierto desde el repositorio: '+n,cfgSaved:'Configuración guardada.',tokenDeleted:'Token borrado de este navegador.',netErr:"Sin conexión con GitHub. Revisá tu conexión a internet.",bar:'compás',perc:'Percusión',
  track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
-en:{appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
+en:{sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Export .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
  tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Export .mid',repoBtn:'☁ Save to repository',repoTip:'Save or open songs in the GitHub repository (Ctrl+S)',
  pen:'✏️ Pencil',select:'⬚ Select',erase:'🧽 Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
  grid:'Grid',g384:'1 (whole)',g32:'1/8 triplet',g16:'1/16 triplet',len:'Length',lSnap:'= grid',l384:'whole',l192:'half',l144:'dotted quarter',l96:'quarter',l72:'dotted eighth',l48:'eighth',l24:'sixteenth',l12:'thirty-second',
  velocity:'Velocity',quant:'Quantize',quantT:'Snap notes to the grid',undoT:'Undo (Ctrl+Z)',redoT:'Redo (Ctrl+Y)',zoomOut:'Zoom out',zoomIn:'Zoom in',
- output:'Output',browserSynth:'Browser synthesizer',scanMidi:'Find MIDI devices…',addInst:'🎹 + Instrument track',addDrum:'🥁 + Drum track',
+ output:'Output',browserSynth:'This browser',scanMidi:'Find MIDI devices…',addInst:'🎹 + Instrument track',addDrum:'🥁 + Drum track',
  help:'Click: add note · drag: move · right edge: lengthen · right-click: delete · Shift+drag: select · ↑↓ transpose (Shift = octave) · Ctrl+C / Ctrl+V: copy and paste at the cursor',
  repo:'☁ Repository',close:'Close',fileName:'File name',save:'💾 Save',savedSongs:'Saved songs',ghConfig:'GitHub settings',
  ghHelp:'Saving needs a GitHub token with write access to the repository. It is stored only in this browser.',
@@ -231,12 +235,12 @@ en:{appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to sta
  replace:n=>`“${n}” already exists in the repository. Replace it?`,savedIn:p=>`Saved to ${p}`,savedToast:n=>'☁ Saved to the repository: '+n,opening:'Opening…',
  openedToast:n=>'Opened from the repository: '+n,cfgSaved:'Settings saved.',tokenDeleted:'Token removed from this browser.',netErr:"Can't reach GitHub. Check your internet connection.",bar:'bar',perc:'Percussion',
  track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
-ru:{appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
+ru:{sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Экспорт .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
  tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Экспорт .mid',repoBtn:'☁ Сохранить в репозиторий',repoTip:'Сохранить или открыть песни в репозитории GitHub (Ctrl+S)',
  pen:'✏️ Карандаш',select:'⬚ Выделение',erase:'🧽 Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
  grid:'Сетка',g384:'1 (целая)',g32:'1/8 триоль',g16:'1/16 триоль',len:'Длительность',lSnap:'= сетка',l384:'целая',l192:'половинная',l144:'четверть с точкой',l96:'четверть',l72:'восьмая с точкой',l48:'восьмая',l24:'шестнадцатая',l12:'тридцать вторая',
  velocity:'Громкость ноты',quant:'Квантовать',quantT:'Выровнять ноты по сетке',undoT:'Отменить (Ctrl+Z)',redoT:'Повторить (Ctrl+Y)',zoomOut:'Уменьшить',zoomIn:'Увеличить',
- output:'Выход',browserSynth:'Синтезатор браузера',scanMidi:'Найти MIDI-устройства…',addInst:'🎹 + Дорожка инструмента',addDrum:'🥁 + Дорожка ударных',
+ output:'Выход',browserSynth:'Этот браузер',scanMidi:'Найти MIDI-устройства…',addInst:'🎹 + Дорожка инструмента',addDrum:'🥁 + Дорожка ударных',
  help:'Клик: поставить ноту · перетащить: переместить · правый край: удлинить · правый клик: удалить · Shift+перетаскивание: выделить · ↑↓ транспонировать (Shift = октава) · Ctrl+C / Ctrl+V: копировать и вставить в позицию курсора',
  repo:'☁ Репозиторий',close:'Закрыть',fileName:'Имя файла',save:'💾 Сохранить',savedSongs:'Сохранённые песни',ghConfig:'Настройки GitHub',
  ghHelp:'Для сохранения нужен токен GitHub с правом записи в репозиторий. Он хранится только в этом браузере.',
@@ -250,12 +254,12 @@ ru:{appTitle:'Luis Fader Музыка Композитор',songName:'Назва
  replace:n=>`«${n}» уже есть в репозитории. Заменить?`,savedIn:p=>`Сохранено: ${p}`,savedToast:n=>'☁ Сохранено в репозиторий: '+n,opening:'Открытие…',
  openedToast:n=>'Открыто из репозитория: '+n,cfgSaved:'Настройки сохранены.',tokenDeleted:'Токен удалён из этого браузера.',netErr:"Нет связи с GitHub. Проверьте подключение к интернету.",bar:'такт',perc:'Перкуссия',
  track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
-it:{appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
+it:{sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Esporta .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
  tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Esporta .mid',repoBtn:'☁ Salva nel repository',repoTip:'Salva o apri canzoni nel repository GitHub (Ctrl+S)',
  pen:'✏️ Matita',select:'⬚ Seleziona',erase:'🧽 Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
  grid:'Griglia',g384:'1 (semibreve)',g32:'1/8 terzina',g16:'1/16 terzina',len:'Durata',lSnap:'= griglia',l384:'semibreve',l192:'minima',l144:'semiminima puntata',l96:'semiminima',l72:'croma puntata',l48:'croma',l24:'semicroma',l12:'biscroma',
  velocity:'Dinamica',quant:'Quantizza',quantT:'Allinea le note alla griglia',undoT:'Annulla (Ctrl+Z)',redoT:'Ripeti (Ctrl+Y)',zoomOut:'Riduci',zoomIn:'Ingrandisci',
- output:'Uscita',browserSynth:'Sintetizzatore del browser',scanMidi:'Cerca dispositivi MIDI…',addInst:'🎹 + Traccia strumento',addDrum:'🥁 + Traccia batteria',
+ output:'Uscita',browserSynth:'Questo browser',scanMidi:'Cerca dispositivi MIDI…',addInst:'🎹 + Traccia strumento',addDrum:'🥁 + Traccia batteria',
  help:'Clic: inserisci nota · trascina: sposta · bordo destro: allunga · clic destro: elimina · Shift+trascina: seleziona · ↑↓ trasponi (Shift = ottava) · Ctrl+C / Ctrl+V: copia e incolla nel cursore',
  repo:'☁ Repository',close:'Chiudi',fileName:'Nome del file',save:'💾 Salva',savedSongs:'Canzoni salvate',ghConfig:'Impostazioni GitHub',
  ghHelp:'Per salvare serve un token GitHub con permesso di scrittura sul repository. Resta salvato solo in questo browser.',
@@ -379,8 +383,7 @@ let AC=null,master=null,bus=null,noiseBuf=null,midiOut=null,midiAccess=null;
 function ensureAudio(){
   if(!AC){
     AC=new (window.AudioContext||window.webkitAudioContext)();
-    const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.8;
-    master.connect(comp);comp.connect(AC.destination);
+    chain=makeChain(AC);master=chain.input;
     noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
     const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
@@ -388,10 +391,10 @@ function ensureAudio(){
 }
 function synthNote(t,p,v,when,dur,dest){
   if(t.drum)return drum(p,v*t.vol/127,when,dest);
-  const s=SND[Math.floor(t.prog/8)],f=440*2**((p-69)/12),peak=.22*(v/127)*(t.vol/127)*(s.det?.6:1);
-  const g=AC.createGain(),flt=AC.createBiquadFilter();
+  const C=dest.context,s=SND[Math.floor(t.prog/8)],f=440*2**((p-69)/12),peak=.22*(v/127)*(t.vol/127)*(s.det?.6:1);
+  const g=C.createGain(),flt=C.createBiquadFilter();
   flt.type='lowpass';flt.frequency.value=Math.min(s.f+f*2,16000);flt.Q.value=.7;
-  const oscs=[AC.createOscillator()];if(s.det)oscs.push(AC.createOscillator());
+  const oscs=[C.createOscillator()];if(s.det)oscs.push(C.createOscillator());
   oscs.forEach((o,i)=>{o.type=s.w;o.frequency.value=f;if(i)o.detune.value=s.det;o.connect(flt)});
   flt.connect(g);g.connect(dest);
   g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(peak,when+s.a);
@@ -400,13 +403,13 @@ function synthNote(t,p,v,when,dur,dest){
   oscs.forEach(o=>{o.start(when);o.stop(off+s.r*1.5+.05)});
 }
 function noise(when,dur,type,freq,amp,dest){
-  const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  const C=dest.context,src=C.createBufferSource(),f=C.createBiquadFilter(),g=C.createGain();
   src.buffer=noiseBuf;f.type=type;f.frequency.value=freq;
   g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.001,when+dur);
   src.connect(f);f.connect(g);g.connect(dest);src.start(when);src.stop(when+dur+.02);
 }
 function tone(when,f0,f1,dur,amp,dest,type){
-  const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';
+  const C=dest.context,o=C.createOscillator(),g=C.createGain();o.type=type||'sine';
   o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+dur*.6);
   g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.001,when+dur);
   o.connect(g);g.connect(dest);o.start(when);o.stop(when+dur+.02);
@@ -442,7 +445,132 @@ function preview(t,p,v){
   if(!t)return;
   if(midiOut){const ch=channelOf(song,t);if(!t.drum)midiSend([0xC0|ch,t.prog]);midiSend([0x90|ch,p,v]);
     midiSend([0x80|ch,p,0],performance.now()+300);return}
-  ensureAudio();synthNote(t,p,v,AC.currentTime+.01,.3,master);
+  ensureAudio();voice(t,p,v,AC.currentTime+.01,t.drum?.1:.4,master);
+}
+
+/* ---------- SoundFont (.sf2) ---------- */
+function parseSF2(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  const str=(o,n)=>{let s='';for(let i=0;i<n;i++){const c=u8[o+i];if(!c)break;s+=String.fromCharCode(c)}return s};
+  if(str(0,4)!=='RIFF'||str(8,4)!=='sfbk')throw new Error('SF2?');
+  const ck={};let smplOff=-1,smplLen=0,ver=2;
+  const walk=(o,end)=>{while(o+8<=end){const id=str(o,4),len=dv.getUint32(o+4,true);
+    if(id==='LIST')walk(o+12,Math.min(end,o+8+len));
+    else if(id==='smpl'){smplOff=o+8;smplLen=len}
+    else if(id==='ifil')ver=dv.getUint16(o+8,true);
+    else ck[id]={o:o+8,len};
+    o+=8+len+(len&1)}};
+  walk(12,buf.byteLength);
+  if(ver>=3)throw new Error('sf3');
+  if(smplOff<0||!ck.phdr||!ck.shdr)throw new Error('SF2?');
+  const rec=(id,size,f)=>{const c=ck[id],a=[];for(let o=c.o;o+size<=c.o+c.len;o+=size)a.push(f(o));return a};
+  const phdr=rec('phdr',38,o=>({prog:dv.getUint16(o+20,true),bank:dv.getUint16(o+22,true),bag:dv.getUint16(o+24,true)}));
+  const bag=id=>rec(id,4,o=>dv.getUint16(o,true));
+  const gen=id=>rec(id,4,o=>({op:dv.getUint16(o,true),lo:u8[o+2],hi:u8[o+3],s:dv.getInt16(o+2,true),u:dv.getUint16(o+2,true)}));
+  const pbag=bag('pbag'),pgen=gen('pgen'),ibag=bag('ibag'),igen=gen('igen');
+  const inst=rec('inst',22,o=>dv.getUint16(o+20,true));
+  const shdr=rec('shdr',46,o=>({start:dv.getUint32(o+20,true),end:dv.getUint32(o+24,true),ls:dv.getUint32(o+28,true),le:dv.getUint32(o+32,true),
+    rate:dv.getUint32(o+36,true),pitch:u8[o+40],corr:dv.getInt8(o+41),type:dv.getUint16(o+44,true)}));
+  const data=new Int16Array(buf.slice(smplOff,smplOff+(smplLen&~1)));
+  const zones=(bags,gens,a,b,term)=>{const zs=[];for(let i=a;i<b;i++){const z={};for(let j=bags[i];j<bags[i+1];j++){const g=gens[j];
+      z[g.op]=g.op===43||g.op===44?[g.lo,g.hi]:(g.op===41||g.op===53)?g.u:g.s}zs.push(z)}
+    let glob={};if(zs.length&&zs[0][term]===undefined)glob=zs.shift();return{glob,zs:zs.filter(z=>z[term]!==undefined)}};
+  const DEF={8:13500,9:0,17:0,33:-12000,34:-12000,35:-12000,36:-12000,37:0,38:-12000,48:0,51:0,52:0,54:0,56:100,57:0,58:-1,
+    0:0,1:0,2:0,3:0,4:0,12:0,45:0,50:0};
+  const ADD=[0,1,2,3,4,8,9,12,17,33,34,35,36,37,38,45,48,50,51,52,56];
+  const instRegions=inst.slice(0,-1).map((b,i)=>{const {glob,zs}=zones(ibag,igen,b,inst[i+1],53);
+    return zs.map(z=>({...DEF,...glob,...z}))});
+  const presets=new Map();
+  for(let i=0;i<phdr.length-1;i++){const p=phdr[i],{glob,zs}=zones(pbag,pgen,p.bag,phdr[i+1].bag,41),regs=[];
+    for(const z0 of zs){const pz={...glob,...z0},ir=instRegions[pz[41]];if(!ir)continue;
+      const pk=pz[43]||[0,127],pv=pz[44]||[0,127];
+      for(const r of ir){const s=shdr[r[53]];if(!s||s.type&0x8000)continue;
+        const ik=r[43]||[0,127],iv=r[44]||[0,127],g={...r};
+        for(const op of ADD)if(pz[op]!==undefined&&op!==58)g[op]=(g[op]||0)+pz[op];
+        regs.push({k0:Math.max(pk[0],ik[0]),k1:Math.min(pk[1],ik[1]),v0:Math.max(pv[0],iv[0]),v1:Math.min(pv[1],iv[1]),g,s:r[53]})}}
+    presets.set(p.bank*128+p.prog,regs)}
+  return{presets,shdr,data,cache:new Map()};
+}
+function sfBuffer(sf,r){
+  const g=r.g,s=sf.shdr[r.s],a=s.start+g[0]+g[4]*32768,b=s.end+g[1]+g[12]*32768,key=r.s+':'+a+':'+b;
+  let e=sf.cache.get(key);if(e)return e;
+  const n=Math.max(1,b-a),ab=new AudioBuffer({length:n,sampleRate:Math.max(3000,s.rate||44100),numberOfChannels:1}),d=ab.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(sf.data[a+i]||0)/32768;
+  e={buf:ab,a};sf.cache.set(key,e);return e;
+}
+function sfRegions(sf,bank,prog,key,vel){
+  const P=sf.presets;let regs=P.get(bank*128+prog);
+  if(!regs&&bank===128)regs=P.get(128*128);
+  if(!regs)regs=P.get(prog)||P.get(0)||[];
+  return regs.filter(r=>key>=r.k0&&key<=r.k1&&vel>=r.v0&&vel<=r.v1);
+}
+const tc2s=tc=>Math.max(.001,2**(tc/1200));
+function sfNote(sf,t,p,v,when,dur,dest){
+  const C=dest.context,regs=sfRegions(sf,t.drum?128:0,t.drum?0:t.prog,p,v);
+  const vol=(t.vol/127)**2,velAmp=(v/127)**2;
+  if(!dest._excl)dest._excl={};
+  for(const r of regs){
+    const g=r.g,s=sf.shdr[r.s],{buf,a}=sfBuffer(sf,r);
+    const root=g[58]>=0?g[58]:s.pitch,cents=(p-root)*g[56]+g[51]*100+g[52]+s.corr;
+    const src=C.createBufferSource();src.buffer=buf;src.playbackRate.value=2**(cents/1200);
+    const mode=g[54]&3;
+    if(mode===1||mode===3){const ls=(s.ls+g[2]+g[45]*32768-a)/buf.sampleRate,le=(s.le+g[3]+g[50]*32768-a)/buf.sampleRate;
+      if(le>ls&&ls>=0){src.loop=true;src.loopStart=ls;src.loopEnd=le}}
+    let node=src;
+    const fc=8.176*2**(g[8]/1200);
+    if(fc<14000){const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=fc;f.Q.value=Math.max(.0001,.707*10**(g[9]/200));node.connect(f);node=f}
+    const amp=C.createGain(),pan=C.createStereoPanner();pan.pan.value=Math.max(-1,Math.min(1,g[17]/500));
+    node.connect(amp);amp.connect(pan);pan.connect(dest);
+    const peak=.8*vol*velAmp*10**(-(g[48]*.4)/200);
+    const dl=when+(g[33]>-12000?tc2s(g[33]):0),at=tc2s(g[34]),hd=g[35]>-12000?tc2s(g[35]):0,dc=tc2s(g[36]),rl=Math.min(4,tc2s(g[38]));
+    const sus=peak*10**(-Math.max(0,Math.min(1440,g[37]))/200);
+    const G=amp.gain;G.setValueAtTime(0,when);G.setValueAtTime(0,dl);G.linearRampToValueAtTime(peak,dl+at);
+    G.setValueAtTime(peak,dl+at+hd);G.setTargetAtTime(sus,dl+at+hd,dc/5);
+    const off=Math.max(when+dur,when+.005);
+    const drumOneShot=t.drum&&mode===0;
+    if(!drumOneShot){if(G.cancelAndHoldAtTime)G.cancelAndHoldAtTime(off);G.setTargetAtTime(0,off,rl/5)}
+    if(g[57]){const prev=dest._excl[g[57]];if(prev&&prev.end>when){prev.gain.cancelScheduledValues(when);prev.gain.setTargetAtTime(0,when,.01)}
+      dest._excl[g[57]]={gain:G,end:when+30}}
+    src.start(when);
+    const stopAt=drumOneShot?when+buf.duration/src.playbackRate.value+.05:off+rl+.05;
+    src.stop(src.loop?stopAt:Math.min(stopAt,when+buf.duration/src.playbackRate.value+.05+rl));
+  }
+}
+function makeReverb(C,amount){
+  const len=Math.floor(C.sampleRate*2.2),ir=C.createBuffer(2,len,C.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;
+    for(let i=0;i<len;i++){lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.pow(1-i/len,3.2)*(i<C.sampleRate*.012?i/(C.sampleRate*.012):1)}}
+  const cv=C.createConvolver();cv.buffer=ir;const wet=C.createGain();wet.gain.value=amount;cv.connect(wet);return{input:cv,out:wet,wet};
+}
+// Cadena de salida: entrada → (seco + reverb) → compresor → destino
+function makeChain(C,dest){
+  const input=C.createGain(),comp=C.createDynamicsCompressor();
+  comp.threshold.value=-10;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.2;
+  const rv=makeReverb(C,revAmt);input.connect(comp);input.connect(rv.input);rv.out.connect(comp);
+  const out=C.createGain();out.gain.value=.9;comp.connect(out);out.connect(dest||C.destination);
+  return{input,rv};
+}
+let SF=null,sfName='',sfState='idle',soundMode='sf',revAmt=.22,chain=null;
+function voice(t,p,v,when,dur,dest){
+  if(soundMode==='sf'&&SF)sfNote(SF,t,p,v,when,dur,dest);else synthNote(t,p,v,when,dur,dest);
+}
+// Guardado del SoundFont propio en el navegador (IndexedDB)
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('midi-fader',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbDel(k){const db=await idb();return new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=res;tx.onerror=res})}
+function sfErr(e){return e.message==='sf3'?t('sf3'):t('sfError')+e.message}
+async function loadDefaultSF(){
+  sfState='loading';updateSoundUI();
+  try{const r=await fetch('sonidos/TimGM6mb.sf2');if(!r.ok)throw new Error('HTTP '+r.status);
+    SF=parseSF2(await r.arrayBuffer());sfName='TimGM6mb';sfState='ready'}
+  catch(e){SF=null;sfState='error';toast(sfErr(e))}
+  updateSoundUI();
+}
+async function loadSound(){
+  let custom=null;try{custom=await idbGet('sf')}catch(e){}
+  if(custom&&custom.buf){try{SF=parseSF2(custom.buf);sfName=custom.name;sfState='ready';updateSoundUI();return}catch(e){}}
+  await loadDefaultSF();
 }
 
 /* ---------- Reproducción ---------- */
@@ -466,7 +594,7 @@ function schedule(){
     if(when>=now-.05){
       if(midiOut){const ch=channelOf(song,e.t),ts=performance.now()+(when-now)*1000;
         midiSend([0x90|ch,e.n.p,e.n.v],ts);midiSend([0x80|ch,e.n.p,0],ts+e.n.d*k*1000-1)}
-      else synthNote(e.t,e.n.p,e.n.v,when,e.n.d*k,bus);
+      else voice(e.t,e.n.p,e.n.v,when,e.n.d*k,bus);
     }
     S.i++;
   }
@@ -872,14 +1000,60 @@ function applyLang(){
   document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));
   document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
   if(song){renderTracks();draw()}
+  updateSoundUI();
   if($('#dlg').open)listRepo();
 }
 $('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('midi-lang',lang)}catch(err){}applyLang()};
 
+
+/* ---------- Controles de sonido ---------- */
+function updateSoundUI(){
+  const sel=$('#sound');if(!sel)return;
+  const first=sfState==='loading'?t('sfLoadingOpt'):sfName&&sfName!=='TimGM6mb'?'SoundFont: '+sfName:t('sfDef');
+  sel.innerHTML=`<option value="sf">${esc(first)}</option><option value="simple">${esc(t('sfSimple'))}</option>`+
+    `<option value="load">${esc(t('sfLoad'))}</option>`+(sfName&&sfName!=='TimGM6mb'?`<option value="reset">${esc(t('sfReset'))}</option>`:'');
+  sel.value=soundMode;
+}
+$('#sound').onchange=async e=>{const v=e.target.value;
+  if(v==='load'){updateSoundUI();$('#sfFile').click();return}
+  if(v==='reset'){try{await idbDel('sf')}catch(err){}soundMode='sf';await loadDefaultSF();toast(t('sfReady','TimGM6mb'));return}
+  soundMode=v;try{localStorage.setItem('midi-sound',v)}catch(err){}restart()};
+$('#sfFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  sfState='loading';updateSoundUI();
+  try{const buf=await f.arrayBuffer();const sf=parseSF2(buf);SF=sf;sfName=f.name.replace(/\.sf2$/i,'');sfState='ready';soundMode='sf';
+    try{await idbSet('sf',{name:sfName,buf})}catch(err){}
+    toast(t('sfReady',sfName));restart()}
+  catch(err){sfState=SF?'ready':'error';alert(sfErr(err))}
+  updateSoundUI()};
+$('#rev').oninput=e=>{revAmt=e.target.value/100;if(chain)chain.rv.wet.gain.value=revAmt;try{localStorage.setItem('midi-rev',e.target.value)}catch(err){}};
+// Exportar a WAV (render offline con el mismo sonido)
+function wavEncode(ab){
+  const n=ab.length,ch=ab.numberOfChannels,sr=ab.sampleRate,out=new DataView(new ArrayBuffer(44+n*ch*2));
+  const W=(o,s)=>{for(let i=0;i<s.length;i++)out.setUint8(o+i,s.charCodeAt(i))};
+  W(0,'RIFF');out.setUint32(4,36+n*ch*2,true);W(8,'WAVE');W(12,'fmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,ch,true);
+  out.setUint32(24,sr,true);out.setUint32(28,sr*ch*2,true);out.setUint16(32,ch*2,true);out.setUint16(34,16,true);W(36,'data');out.setUint32(40,n*ch*2,true);
+  const d=[...Array(ch)].map((_,i)=>ab.getChannelData(i));let o=44;
+  for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,d[c][i]));out.setInt16(o,v<0?v*32768:v*32767,true);o+=2}
+  return new Blob([out],{type:'audio/wav'});
+}
+$('#bWav').onclick=async()=>{
+  ensureAudio();const btn=$('#bWav');btn.disabled=true;toast(t('rendering'));
+  try{
+    const k=60/(song.bpm*PPQ);let last=0;for(const tk of activeTracks())for(const n of tk.notes)last=Math.max(last,n.t+n.d);
+    const dur=Math.max(1,last*k)+3,sr=44100,C=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),ch=makeChain(C,C.destination);
+    for(const tk of activeTracks()){const sorted=[...tk.notes].sort((a,b)=>a.t-b.t);for(const n of sorted)voice(tk,n.p,n.v,.05+n.t*k,n.d*k,ch.input)}
+    const ab=await C.startRendering(),a=document.createElement('a');
+    a.href=URL.createObjectURL(wavEncode(ab));a.download=(song.title||'cancion').replace(/[\\/:*?"<>|]/g,'')+'.wav';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(t('wavDone'));
+  }catch(err){alert(err.message)}finally{btn.disabled=false}
+};
+
 /* ---------- Inicio ---------- */
 try{const s=localStorage.getItem(KEY);song=s?JSON.parse(s):demoSong()}catch(e){song=demoSong()}
 if(!song||!Array.isArray(song.tracks))song=demoSong();
+try{soundMode=localStorage.getItem('midi-sound')==='simple'?'simple':'sf';const rv=localStorage.getItem('midi-rev');if(rv!==null){revAmt=rv/100;$('#rev').value=rv}}catch(e){}
 applyLang();
+loadSound();
 loadUI();
 new ResizeObserver(fit).observe(sc);
 addEventListener('resize',()=>drawMinis());
