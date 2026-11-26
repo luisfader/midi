@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark;--bg:#1c2026;--panel:#272d35;--panel2:#30373f;--line:#3b434e;--txt:#e7eaee;--mut:#98a2af;--acc:#f0a830;--red:#e5484d}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;height:100dvh;background:var(--bg);color:var(--txt);font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{display:flex;flex-direction:column;overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .logo{color:var(--acc);font-size:15px;letter-spacing:.5px;margin-right:4px}
@@ -29,16 +29,19 @@ label{display:flex;align-items:center;gap:5px;color:var(--mut)}
 .trk .sw{width:10px;height:22px;border-radius:3px}
 .trk select{width:200px}
 .trk button{padding:3px 0}
+.wrap{flex-wrap:wrap}
+#bMenu{display:none}
 .trk .tm.act{background:var(--red);border-color:var(--red);color:#fff}
 .trk .ts.act{background:#e5c84d;border-color:#e5c84d}
 .mini{width:100%;height:24px;background:#15191e;border-radius:3px;display:block}
 .adds{display:flex;gap:6px;padding:5px 10px}
-#editor{flex:1;min-height:0;display:grid;grid-template-columns:58px 1fr;grid-template-rows:22px 1fr}
+#editor{flex:1;min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:22px 1fr}
 #corner{background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 #ruler{display:block;background:var(--panel);border-bottom:1px solid var(--line);cursor:pointer}
 #keys{display:block;cursor:pointer}
 #scroll{position:relative;overflow:auto;min-width:0;min-height:0}
 #grid{position:sticky;left:0;top:0;display:block;touch-action:none}
+#keys,#ruler{touch-action:none}
 #spacer{position:absolute;left:0;top:0;pointer-events:none}
 #status{padding:4px 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--mut);font-size:12px;display:flex;gap:16px;flex-wrap:wrap}
 #status b{color:var(--txt);font-weight:600}
@@ -59,14 +62,39 @@ dialog h4{margin:14px 0 6px;color:var(--mut);font-weight:600}
 .rf a{color:var(--mut);text-decoration:none}
 .empty{padding:10px;color:var(--mut)}
 details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
-.cfggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cfggrid label:first-child{grid-column:1/-1}
+.cfggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+dialog input{width:100%;min-width:0}
+dialog{box-sizing:border-box;max-width:94vw}.cfggrid label:first-child{grid-column:1/-1}
 .help{color:var(--mut);font-size:12px;line-height:1.45}.help a{color:#7fb6ee}
+
+@media (max-width:760px){
+  body{overflow-y:auto}
+  body:not(.menu) .opt{display:none!important}
+  #bMenu{display:inline-block}
+  body.menu #bMenu{background:var(--acc);color:#1c2026}
+  .bar{gap:6px;padding:5px 8px}
+  .logo{font-size:13px;flex-basis:100%}
+  button{min-height:34px;min-width:34px;padding:4px 7px}
+  .lcd{min-width:70px;font-size:14px}
+  .seg button{padding:4px 6px}
+  #trackwrap{max-height:26vh}
+  .trk{grid-template-columns:8px minmax(56px,1fr) minmax(90px,1.4fr) 34px 34px 34px;gap:4px;padding:3px 6px}
+  .trk .sw{width:8px}
+  .trk select{width:100%;min-width:0}
+  .trk .tvol,.trk .mini{display:none}
+  .adds button{flex:1;font-size:12px}
+  #editor{min-height:320px}
+  #help,#hover{display:none}
+  body>*{flex-shrink:0}
+  #editor{flex:1 0 auto}
+  #status{padding:3px 8px;min-height:22px}
+}
 </style>
 </head>
 <body>
 <header class="bar">
   <strong class="logo" data-i="appTitle">♪ Luis Fader Música Compositor</strong>
-  <input id="title" data-it="songName">
+  <input id="title" class="opt" data-it="songName">
   <div class="grp">
     <button id="bStart" data-it="toStart">⏮</button>
     <button id="bPlay" data-it="playPause">▶</button>
@@ -74,10 +102,12 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
     <button id="bLoop" data-it="loop">🔁</button>
   </div>
   <span id="pos" class="lcd">1 : 1</span>
-  <label><span data-i="tempo">Tempo</span> <input id="bpm" type="number" min="20" max="300"></label>
-  <label><span data-i="timeSig">Compás</span> <select id="num"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>/4</label>
-  <label><span data-i="bars">Compases</span> <input id="bars" type="number" min="1" max="999"></label>
+  <label class="opt"><span data-i="tempo">Tempo</span> <input id="bpm" type="number" min="20" max="300"></label>
+  <label class="opt"><span data-i="timeSig">Compás</span> <select id="num"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>/4</label>
+  <label class="opt"><span data-i="bars">Compases</span> <input id="bars" type="number" min="1" max="999"></label>
   <span class="sp"></span>
+  <button id="bMenu" data-it="menuT">☰</button>
+  <div class="opt grp wrap">
   <button id="bNew" data-i="new">Nuevo</button>
   <button id="bOpen" data-i="openMid">Abrir .mid</button>
   <button id="bExport" data-i="exportMid">Exportar .mid</button>
@@ -86,6 +116,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
   <select id="lang" title="Idioma / Language / Язык / Lingua">
     <option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option><option value="it">Italiano</option>
   </select>
+  </div>
   <input id="file" type="file" accept=".mid,.midi,audio/midi" hidden>
 </header>
 <div class="bar">
@@ -94,16 +125,16 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
     <button data-tool="select" data-i="select" data-it="selT">⬚ Seleccionar</button>
     <button data-tool="erase" data-i="erase" data-it="eraseT">🧽 Borrar</button>
   </div>
-  <label><span data-i="grid">Cuadrícula</span> <select id="snap">
+  <label class="opt"><span data-i="grid">Cuadrícula</span> <select id="snap">
     <option value="384" data-i="g384">1 (redonda)</option><option value="192">1/2</option><option value="96">1/4</option>
     <option value="48">1/8</option><option value="24" selected>1/16</option><option value="12">1/32</option>
     <option value="32" data-i="g32">1/8 tresillo</option><option value="16" data-i="g16">1/16 tresillo</option></select></label>
-  <label><span data-i="len">Duración</span> <select id="len">
+  <label class="opt"><span data-i="len">Duración</span> <select id="len">
     <option value="snap" data-i="lSnap">= cuadrícula</option><option value="384" data-i="l384">redonda</option><option value="192" data-i="l192">blanca</option>
     <option value="144" data-i="l144">negra con puntillo</option><option value="96" data-i="l96">negra</option><option value="72" data-i="l72">corchea con puntillo</option>
     <option value="48" data-i="l48">corchea</option><option value="24" data-i="l24">semicorchea</option><option value="12" data-i="l12">fusa</option></select></label>
-  <label><span data-i="velocity">Velocidad</span> <input id="vel" type="range" min="1" max="127" value="100"><span id="velv">100</span></label>
-  <button id="bQuant" data-i="quant" data-it="quantT">Cuantizar</button>
+  <label class="opt"><span data-i="velocity">Velocidad</span> <input id="vel" type="range" min="1" max="127" value="100"><span id="velv">100</span></label>
+  <button id="bQuant" class="opt" data-i="quant" data-it="quantT">Cuantizar</button>
   <div class="grp">
     <button id="bUndo" data-it="undoT">↶</button>
     <button id="bRedo" data-it="redoT">↷</button>
@@ -112,11 +143,18 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
     <button id="zOut" data-it="zoomOut">−</button>
     <button id="zIn" data-it="zoomIn">+</button>
   </div>
+  <div class="grp">
+    <button id="bDel" data-it="delSelT">🗑</button>
+    <button id="bUp" data-it="upT">⬆</button>
+    <button id="bDown" data-it="downT">⬇</button>
+    <button id="bCopy" data-it="copyT">⧉</button>
+    <button id="bPaste" data-it="pasteT">📋</button>
+  </div>
   <span class="sp"></span>
-  <label><span data-i="sound">Sonido</span> <select id="sound"></select></label>
-  <label><span data-i="reverb">Reverb</span> <input id="rev" type="range" min="0" max="60" value="22" style="width:70px"></label>
+  <label class="opt"><span data-i="sound">Sonido</span> <select id="sound"></select></label>
+  <label class="opt"><span data-i="reverb">Reverb</span> <input id="rev" type="range" min="0" max="60" value="22" style="width:70px"></label>
   <input id="sfFile" type="file" accept=".sf2" hidden>
-  <label><span data-i="output">Salida</span> <select id="out"><option value="" data-i="browserSynth">Este navegador</option><option value="__scan" data-i="scanMidi">Buscar dispositivos MIDI…</option></select></label>
+  <label class="opt"><span data-i="output">Salida</span> <select id="out"><option value="" data-i="browserSynth">Este navegador</option><option value="__scan" data-i="scanMidi">Buscar dispositivos MIDI…</option></select></label>
 </div>
 <section id="trackwrap"><div id="tracks"></div><div class="adds"><button id="bAdd" data-i="addInst">🎹 + Pista de instrumento</button><button id="bAddDrum" data-i="addDrum">🥁 + Pista de batería</button></div></section>
 <div id="editor">
@@ -125,7 +163,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
   <canvas id="keys"></canvas>
   <div id="scroll"><canvas id="grid"></canvas><div id="spacer"></div></div>
 </div>
-<footer id="status"><span id="hover"></span><span id="toast"></span><span data-i="help"></span></footer>
+<footer id="status"><span id="hover"></span><span id="toast"></span><span id="help" data-i="help"></span></footer>
 
 <dialog id="dlg">
   <div class="dh"><h3><span data-i="repo">☁ Repositorio</span> <small id="repoName"></small></h3><button id="dlgClose" data-it="close">✕</button></div>
@@ -153,7 +191,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
 
 <script>
 "use strict";
-const PPQ=96, ROW=14, LOW=21, HIGH=108, KEY='midi-fader-song';
+const PPQ=96, ROW=innerWidth<760?20:14, LOW=21, HIGH=108, KEY='midi-fader-song';
 const GM=("Acoustic Grand Piano|Bright Acoustic Piano|Electric Grand Piano|Honky-tonk Piano|Electric Piano 1|Electric Piano 2|Harpsichord|Clavinet|"+
 "Celesta|Glockenspiel|Music Box|Vibraphone|Marimba|Xylophone|Tubular Bells|Dulcimer|"+
 "Drawbar Organ|Percussive Organ|Rock Organ|Church Organ|Reed Organ|Accordion|Harmonica|Tango Accordion|"+
@@ -197,7 +235,7 @@ let KEYW=58, rows=[], rowOf=new Map();
 /* ---------- Idiomas ---------- */
 const HOWTO=(a,b,c)=>`${a}: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → <i>Repository access</i>: <i>Only select repositories</i> → <b>midi</b> → <i>Permissions</i> → <i>Contents</i>: <b>Read and write</b> → <i>Generate token</i>. ${b}`;
 const T={
-es:{sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Exportar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
+es:{menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'Subir las notas seleccionadas',downT:'Bajar las notas seleccionadas',copyT:'Copiar las notas seleccionadas',pasteT:'Pegar en el cursor',sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Exportar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
  tempo:'Tempo',timeSig:'Compás',bars:'Compases',new:'Nuevo',openMid:'Abrir .mid',exportMid:'Exportar .mid',repoBtn:'☁ Guardar en el repositorio',repoTip:'Guardar o abrir canciones en el repositorio de GitHub (Ctrl+S)',
  pen:'✏️ Lápiz',select:'⬚ Seleccionar',erase:'🧽 Borrar',penT:'Lápiz (1)',selT:'Seleccionar (2)',eraseT:'Goma (3)',
  grid:'Cuadrícula',g384:'1 (redonda)',g32:'1/8 tresillo',g16:'1/16 tresillo',len:'Duración',lSnap:'= cuadrícula',l384:'redonda',l192:'blanca',l144:'negra con puntillo',l96:'negra',l72:'corchea con puntillo',l48:'corchea',l24:'semicorchea',l12:'fusa',
@@ -216,7 +254,7 @@ es:{sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfL
  replace:n=>`Ya existe «${n}» en el repositorio. ¿Reemplazarlo?`,savedIn:p=>`Guardado en ${p}`,savedToast:n=>'☁ Guardado en el repositorio: '+n,opening:'Abriendo…',
  openedToast:n=>'Abierto desde el repositorio: '+n,cfgSaved:'Configuración guardada.',tokenDeleted:'Token borrado de este navegador.',netErr:"Sin conexión con GitHub. Revisá tu conexión a internet.",bar:'compás',perc:'Percusión',
  track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
-en:{sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Export .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
+en:{menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Export .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
  tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Export .mid',repoBtn:'☁ Save to repository',repoTip:'Save or open songs in the GitHub repository (Ctrl+S)',
  pen:'✏️ Pencil',select:'⬚ Select',erase:'🧽 Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
  grid:'Grid',g384:'1 (whole)',g32:'1/8 triplet',g16:'1/16 triplet',len:'Length',lSnap:'= grid',l384:'whole',l192:'half',l144:'dotted quarter',l96:'quarter',l72:'dotted eighth',l48:'eighth',l24:'sixteenth',l12:'thirty-second',
@@ -235,7 +273,7 @@ en:{sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLo
  replace:n=>`“${n}” already exists in the repository. Replace it?`,savedIn:p=>`Saved to ${p}`,savedToast:n=>'☁ Saved to the repository: '+n,opening:'Opening…',
  openedToast:n=>'Opened from the repository: '+n,cfgSaved:'Settings saved.',tokenDeleted:'Token removed from this browser.',netErr:"Can't reach GitHub. Check your internet connection.",bar:'bar',perc:'Percussion',
  track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
-ru:{sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Экспорт .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
+ru:{menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Экспорт .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
  tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Экспорт .mid',repoBtn:'☁ Сохранить в репозиторий',repoTip:'Сохранить или открыть песни в репозитории GitHub (Ctrl+S)',
  pen:'✏️ Карандаш',select:'⬚ Выделение',erase:'🧽 Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
  grid:'Сетка',g384:'1 (целая)',g32:'1/8 триоль',g16:'1/16 триоль',len:'Длительность',lSnap:'= сетка',l384:'целая',l192:'половинная',l144:'четверть с точкой',l96:'четверть',l72:'восьмая с точкой',l48:'восьмая',l24:'шестнадцатая',l12:'тридцать вторая',
@@ -254,7 +292,7 @@ ru:{sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MI
  replace:n=>`«${n}» уже есть в репозитории. Заменить?`,savedIn:p=>`Сохранено: ${p}`,savedToast:n=>'☁ Сохранено в репозиторий: '+n,opening:'Открытие…',
  openedToast:n=>'Открыто из репозитория: '+n,cfgSaved:'Настройки сохранены.',tokenDeleted:'Токен удалён из этого браузера.',netErr:"Нет связи с GitHub. Проверьте подключение к интернету.",bar:'такт',perc:'Перкуссия',
  track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
-it:{sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Esporta .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
+it:{menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Esporta .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
  tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Esporta .mid',repoBtn:'☁ Salva nel repository',repoTip:'Salva o apri canzoni nel repository GitHub (Ctrl+S)',
  pen:'✏️ Matita',select:'⬚ Seleziona',erase:'🧽 Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
  grid:'Griglia',g384:'1 (semibreve)',g32:'1/8 terzina',g16:'1/16 terzina',len:'Durata',lSnap:'= griglia',l384:'semibreve',l192:'minima',l144:'semiminima puntata',l96:'semiminima',l72:'croma puntata',l48:'croma',l24:'semicroma',l12:'biscroma',
@@ -634,6 +672,7 @@ function changed(){try{localStorage.setItem(KEY,JSON.stringify(song))}catch(e){}
 const sc=$('#scroll'),gc=$('#grid'),kc=$('#keys'),rc=$('#ruler'),spc=$('#spacer');
 let band=null,drawQueued=false;
 function fit(){
+  gc.style.width=rc.style.width='1px';gc.style.height=kc.style.height='1px';
   const dpr=devicePixelRatio||1,W=sc.clientWidth,H=sc.clientHeight;
   for(const [c,w,h] of [[gc,W,H],[kc,KEYW,H],[rc,W,22]]){
     c.width=Math.max(1,w*dpr);c.height=Math.max(1,h*dpr);c.style.width=w+'px';c.style.height=h+'px';
@@ -646,8 +685,8 @@ function buildRows(){
   if(drum){const extra=[...new Set(t.notes.map(n=>n.p))].filter(p=>!DRUM_ROWS.includes(p)).sort((a,b)=>b-a);rows=[...DRUM_ROWS,...extra]}
   else{rows=[];for(let p=HIGH;p>=LOW;p--)rows.push(p)}
   rowOf=new Map(rows.map((p,i)=>[p,i]));
-  const kw=drum?150:58;
-  if(kw!==KEYW){KEYW=kw;$('#editor').style.gridTemplateColumns=KEYW+'px 1fr';fit()}
+  const narrow=innerWidth<760,kw=drum?(narrow?104:150):(narrow?40:58);
+  if(kw!==KEYW){KEYW=kw;$('#editor').style.gridTemplateColumns=KEYW+'px minmax(0,1fr)';fit()}
   sizeSpacer();
 }
 function sizeSpacer(){spc.style.width=Math.max(songEnd()*pt()+300,sc.clientWidth)+'px';spc.style.height=rows.length*ROW+'px'}
@@ -738,14 +777,18 @@ function eraseAt(m){const n=noteAt(m.x,m.y);if(!n)return;if(!drag.changed){pushU
 gc.addEventListener('contextmenu',e=>e.preventDefault());
 gc.addEventListener('pointerdown',e=>{
   const m=at(e);if(!m.inside||!tr())return;const p=pitchAt(m.y);if(p===undefined)return;
-  gc.setPointerCapture(e.pointerId);const t=tr(),k=pt();
+  if(drag)return;
+  gc.setPointerCapture(e.pointerId);const t=tr(),k=pt(),touch=e.pointerType!=='mouse';
   if(e.button===2||tool==='erase'){drag={mode:'erase'};eraseAt(m);return}
   const n=noteAt(m.x,m.y);
   if(n&&!(tool==='select'&&e.shiftKey)){
     if(e.shiftKey||e.ctrlKey){sel.has(n)?sel.delete(n):sel.add(n)}else if(!sel.has(n))sel=new Set([n]);
-    const edge=(n.t+n.d)*k-m.x<7&&n.d*k>10;
+    const edge=touch?(n.t+n.d)*k-m.x<Math.min(20,n.d*k*.35):(n.t+n.d)*k-m.x<7&&n.d*k>10;
     drag={mode:edge?'resize':'move',st:m.x/k,sr:rowAt(m.y),anchor:n,at:n.t,lastP:p,orig:[...sel].map(x=>({n:x,t:x.t,p:x.p,r:rowOf.get(x.p),d:x.d}))};
     preview(t,n.p,n.v);
+  }else if(tool==='pen'&&touch){
+    // con el dedo: tocar = poner nota; arrastrar = desplazar el editor
+    drag={mode:'tap',cx:e.clientX,cy:e.clientY,sl:sc.scrollLeft,st:sc.scrollTop,m,p};return;
   }else if(tool==='pen'&&!e.shiftKey){
     pushUndo();const nn={p,t:Math.floor(m.x/k/snap)*snap,d:noteLen(),v:vel};t.notes.push(nn);sel=new Set([nn]);
     drag={mode:'resize',st:m.x/k,anchor:nn,orig:[{n:nn,t:nn.t,p,d:nn.d}],changed:true};
@@ -759,6 +802,11 @@ gc.addEventListener('pointermove',e=>{
   const tk=tr(),hv=$('#hover');
   hv.innerHTML=p===undefined?'':`<b>${tk&&tk.drum?esc(drumName(p)):nname(p)}</b> (${p}) · ${t('bar')} ${Math.floor(m.x/k/tpb())+1}`;
   if(!drag){const n=noteAt(m.x,m.y);gc.style.cursor=tool==='erase'?'not-allowed':n?((n.t+n.d)*k-m.x<7&&n.d*k>10?'ew-resize':'move'):tool==='pen'?'crosshair':'default';return}
+  if(drag.mode==='tap'||drag.mode==='pan'){
+    const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
+    if(drag.mode==='tap'&&Math.hypot(dx,dy)>8)drag.mode='pan';
+    if(drag.mode==='pan'){sc.scrollLeft=drag.sl-dx;sc.scrollTop=drag.st-dy}
+    return}
   if(drag.mode==='erase'){eraseAt(m);return}
   if(drag.mode==='band'){band.x1=m.x;band.y1=m.y;draw();return}
   const tick=m.x/k;
@@ -776,13 +824,18 @@ gc.addEventListener('pointermove',e=>{
   }
   draw();
 });
-gc.addEventListener('pointerup',()=>{
+function endDrag(){
   if(!drag)return;
+  if(drag.mode==='tap'){const k=pt(),t=tr(),m=drag.m;pushUndo();
+    const nn={p:drag.p,t:Math.floor(m.x/k/snap)*snap,d:noteLen(),v:vel};t.notes.push(nn);sel=new Set([nn]);preview(t,nn.p,vel);drag=null;changed();return}
+  if(drag.mode==='pan'){drag=null;return}
   if(drag.mode==='band'&&band){const k=pt(),x0=Math.min(band.x0,band.x1)/k,x1=Math.max(band.x0,band.x1)/k,
     r0=rowAt(Math.min(band.y0,band.y1)),r1=rowAt(Math.max(band.y0,band.y1));
     for(const n of tr().notes){const r=rowOf.get(n.p);if(r>=r0&&r<=r1&&n.t<x1&&n.t+n.d>x0)sel.add(n)}band=null}
   if(drag.changed)changed();drag=null;draw();
-});
+}
+gc.addEventListener('pointerup',endDrag);
+gc.addEventListener('pointercancel',()=>{if(drag&&drag.mode==='tap')drag.mode='pan';endDrag()});
 gc.addEventListener('pointerleave',()=>{if(!drag){hoverP=-1;draw()}});
 sc.addEventListener('scroll',draw);
 sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-sc.getBoundingClientRect().left)}},{passive:false});
@@ -790,8 +843,12 @@ function zoom(f,cx){const t=(sc.scrollLeft+(cx??sc.clientWidth/2))/pt();pxBeat=M
   sc.scrollLeft=t*pt()-(cx??sc.clientWidth/2);draw()}
 
 // Teclado de piano y regla
+let keyDrag=null;
 kc.addEventListener('pointerdown',e=>{const y=e.clientY-kc.getBoundingClientRect().top+sc.scrollTop,p=pitchAt(y);
+  kc.setPointerCapture(e.pointerId);keyDrag={cy:e.clientY,st:sc.scrollTop};
   if(p===undefined)return;keyP=p;preview(tr(),p,vel);draw()});
+kc.addEventListener('pointermove',e=>{if(keyDrag&&e.pointerType!=='mouse'){sc.scrollTop=keyDrag.st-(e.clientY-keyDrag.cy)}});
+kc.addEventListener('pointerup',()=>{keyDrag=null});kc.addEventListener('pointercancel',()=>{keyDrag=null});
 addEventListener('pointerup',()=>{if(keyP>=0){keyP=-1;draw()}});
 kc.addEventListener('wheel',e=>{sc.scrollTop+=e.deltaY;e.preventDefault()},{passive:false});
 let rulerDrag=false;
@@ -884,6 +941,9 @@ $('#vel').oninput=e=>{vel=+e.target.value;$('#velv').textContent=vel;
   if(sel.size){if(!velUndo){pushUndo();velUndo=true}sel.forEach(n=>n.v=vel);draw()}};
 $('#vel').onchange=()=>{if(velUndo){velUndo=false;changed()}};
 $('#bQuant').onclick=quantize;
+$('#bDel').onclick=delSel;$('#bUp').onclick=()=>transpose(1);$('#bDown').onclick=()=>transpose(-1);
+$('#bCopy').onclick=()=>{copy();if(clip)toast('⧉ '+clip.length)};$('#bPaste').onclick=paste;
+$('#bMenu').onclick=()=>{document.body.classList.toggle('menu');setTimeout(fit,50)};
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#zIn').onclick=()=>zoom(1.25);$('#zOut').onclick=()=>zoom(1/1.25);
 $('#bPlay').onclick=()=>playing?pause():play();
@@ -1056,7 +1116,7 @@ applyLang();
 loadSound();
 loadUI();
 new ResizeObserver(fit).observe(sc);
-addEventListener('resize',()=>drawMinis());
+addEventListener('resize',()=>{buildRows();drawMinis()});
 fit();
 </script>
 </body>
