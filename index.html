@@ -130,7 +130,7 @@ dialog{box-sizing:border-box;max-width:94vw}.cfggrid label:first-child{grid-colu
     <option value="48">1/8</option><option value="24" selected>1/16</option><option value="12">1/32</option>
     <option value="32" data-i="g32">1/8 tresillo</option><option value="16" data-i="g16">1/16 tresillo</option></select></label>
   <label class="opt"><span data-i="len">Duración</span> <select id="len">
-    <option value="snap" data-i="lSnap">= cuadrícula</option><option value="384" data-i="l384">redonda</option><option value="192" data-i="l192">blanca</option>
+    <option value="last" data-i="lLast" selected>= la anterior</option><option value="snap" data-i="lSnap">= cuadrícula</option><option value="384" data-i="l384">redonda</option><option value="192" data-i="l192">blanca</option>
     <option value="144" data-i="l144">negra con puntillo</option><option value="96" data-i="l96">negra</option><option value="72" data-i="l72">corchea con puntillo</option>
     <option value="48" data-i="l48">corchea</option><option value="24" data-i="l24">semicorchea</option><option value="12" data-i="l12">fusa</option></select></label>
   <label class="opt"><span data-i="velocity">Velocidad</span> <input id="vel" type="range" min="1" max="127" value="100"><span id="velv">100</span></label>
@@ -235,13 +235,13 @@ let KEYW=58, rows=[], rowOf=new Map();
 /* ---------- Idiomas ---------- */
 const HOWTO=(a,b,c)=>`${a}: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → <i>Repository access</i>: <i>Only select repositories</i> → <b>midi</b> → <i>Permissions</i> → <i>Contents</i>: <b>Read and write</b> → <i>Generate token</i>. ${b}`;
 const T={
-es:{menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'Subir las notas seleccionadas',downT:'Bajar las notas seleccionadas',copyT:'Copiar las notas seleccionadas',pasteT:'Pegar en el cursor',sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Exportar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
+es:{lLast:'= la anterior',menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'Subir las notas seleccionadas',downT:'Bajar las notas seleccionadas',copyT:'Copiar las notas seleccionadas',pasteT:'Pegar en el cursor',sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Exportar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
  tempo:'Tempo',timeSig:'Compás',bars:'Compases',new:'Nuevo',openMid:'Abrir .mid',exportMid:'Exportar .mid',repoBtn:'☁ Guardar en el repositorio',repoTip:'Guardar o abrir canciones en el repositorio de GitHub (Ctrl+S)',
  pen:'✏️ Lápiz',select:'⬚ Seleccionar',erase:'🧽 Borrar',penT:'Lápiz (1)',selT:'Seleccionar (2)',eraseT:'Goma (3)',
  grid:'Cuadrícula',g384:'1 (redonda)',g32:'1/8 tresillo',g16:'1/16 tresillo',len:'Duración',lSnap:'= cuadrícula',l384:'redonda',l192:'blanca',l144:'negra con puntillo',l96:'negra',l72:'corchea con puntillo',l48:'corchea',l24:'semicorchea',l12:'fusa',
  velocity:'Velocidad',quant:'Cuantizar',quantT:'Ajustar las notas a la cuadrícula',undoT:'Deshacer (Ctrl+Z)',redoT:'Rehacer (Ctrl+Y)',zoomOut:'Alejar',zoomIn:'Acercar',
  output:'Salida',browserSynth:'Este navegador',scanMidi:'Buscar dispositivos MIDI…',addInst:'🎹 + Pista de instrumento',addDrum:'🥁 + Pista de batería',
- help:'Clic: poner nota · arrastrar: mover · borde derecho: alargar · clic derecho: borrar · Shift+arrastrar: seleccionar · ↑↓ transponer (Shift = octava) · Ctrl+C / Ctrl+V: copiar y pegar en el cursor',
+ help:'Clic en vacío: poner nota · clic en una nota: borrarla · arrastrar: mover · borde derecho: alargar · Shift+arrastrar: seleccionar · ↑↓ transponer (Shift = octava) · Ctrl+C / Ctrl+V: copiar y pegar en el cursor',
  repo:'☁ Repositorio',close:'Cerrar',fileName:'Nombre del archivo',save:'💾 Guardar',savedSongs:'Canciones guardadas',ghConfig:'Configuración de GitHub',
  ghHelp:'Para guardar hace falta un token de GitHub con permiso de escritura en el repositorio. Queda guardado solo en este navegador.',
  user:'Usuario',repository:'Repositorio',branch:'Rama',folder:'Carpeta',saveCfg:'Guardar configuración',forgetToken:'Olvidar el token',ghHow:HOWTO('Cómo crear el token','Copialo y pegalo acá.'),
@@ -254,13 +254,13 @@ es:{menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'S
  replace:n=>`Ya existe «${n}» en el repositorio. ¿Reemplazarlo?`,savedIn:p=>`Guardado en ${p}`,savedToast:n=>'☁ Guardado en el repositorio: '+n,opening:'Abriendo…',
  openedToast:n=>'Abierto desde el repositorio: '+n,cfgSaved:'Configuración guardada.',tokenDeleted:'Token borrado de este navegador.',netErr:"Sin conexión con GitHub. Revisá tu conexión a internet.",bar:'compás',perc:'Percusión',
  track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
-en:{menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Export .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
+en:{lLast:'= previous note',menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Export .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
  tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Export .mid',repoBtn:'☁ Save to repository',repoTip:'Save or open songs in the GitHub repository (Ctrl+S)',
  pen:'✏️ Pencil',select:'⬚ Select',erase:'🧽 Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
  grid:'Grid',g384:'1 (whole)',g32:'1/8 triplet',g16:'1/16 triplet',len:'Length',lSnap:'= grid',l384:'whole',l192:'half',l144:'dotted quarter',l96:'quarter',l72:'dotted eighth',l48:'eighth',l24:'sixteenth',l12:'thirty-second',
  velocity:'Velocity',quant:'Quantize',quantT:'Snap notes to the grid',undoT:'Undo (Ctrl+Z)',redoT:'Redo (Ctrl+Y)',zoomOut:'Zoom out',zoomIn:'Zoom in',
  output:'Output',browserSynth:'This browser',scanMidi:'Find MIDI devices…',addInst:'🎹 + Instrument track',addDrum:'🥁 + Drum track',
- help:'Click: add note · drag: move · right edge: lengthen · right-click: delete · Shift+drag: select · ↑↓ transpose (Shift = octave) · Ctrl+C / Ctrl+V: copy and paste at the cursor',
+ help:'Click empty space: add note · click a note: delete it · drag: move · right edge: lengthen · Shift+drag: select · ↑↓ transpose (Shift = octave) · Ctrl+C / Ctrl+V: copy and paste at the cursor',
  repo:'☁ Repository',close:'Close',fileName:'File name',save:'💾 Save',savedSongs:'Saved songs',ghConfig:'GitHub settings',
  ghHelp:'Saving needs a GitHub token with write access to the repository. It is stored only in this browser.',
  user:'User',repository:'Repository',branch:'Branch',folder:'Folder',saveCfg:'Save settings',forgetToken:'Forget token',ghHow:HOWTO('How to create the token','Copy it and paste it here.'),
@@ -273,13 +273,13 @@ en:{menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the
  replace:n=>`“${n}” already exists in the repository. Replace it?`,savedIn:p=>`Saved to ${p}`,savedToast:n=>'☁ Saved to the repository: '+n,opening:'Opening…',
  openedToast:n=>'Opened from the repository: '+n,cfgSaved:'Settings saved.',tokenDeleted:'Token removed from this browser.',netErr:"Can't reach GitHub. Check your internet connection.",bar:'bar',perc:'Percussion',
  track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
-ru:{menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Экспорт .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
+ru:{lLast:'= как предыдущая',menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Экспорт .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
  tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Экспорт .mid',repoBtn:'☁ Сохранить в репозиторий',repoTip:'Сохранить или открыть песни в репозитории GitHub (Ctrl+S)',
  pen:'✏️ Карандаш',select:'⬚ Выделение',erase:'🧽 Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
  grid:'Сетка',g384:'1 (целая)',g32:'1/8 триоль',g16:'1/16 триоль',len:'Длительность',lSnap:'= сетка',l384:'целая',l192:'половинная',l144:'четверть с точкой',l96:'четверть',l72:'восьмая с точкой',l48:'восьмая',l24:'шестнадцатая',l12:'тридцать вторая',
  velocity:'Громкость ноты',quant:'Квантовать',quantT:'Выровнять ноты по сетке',undoT:'Отменить (Ctrl+Z)',redoT:'Повторить (Ctrl+Y)',zoomOut:'Уменьшить',zoomIn:'Увеличить',
  output:'Выход',browserSynth:'Этот браузер',scanMidi:'Найти MIDI-устройства…',addInst:'🎹 + Дорожка инструмента',addDrum:'🥁 + Дорожка ударных',
- help:'Клик: поставить ноту · перетащить: переместить · правый край: удлинить · правый клик: удалить · Shift+перетаскивание: выделить · ↑↓ транспонировать (Shift = октава) · Ctrl+C / Ctrl+V: копировать и вставить в позицию курсора',
+ help:'Клик по пустому месту: поставить ноту · клик по ноте: удалить · перетащить: переместить · правый край: удлинить · Shift+перетаскивание: выделить · ↑↓ транспонировать (Shift = октава) · Ctrl+C / Ctrl+V: копировать и вставить в позицию курсора',
  repo:'☁ Репозиторий',close:'Закрыть',fileName:'Имя файла',save:'💾 Сохранить',savedSongs:'Сохранённые песни',ghConfig:'Настройки GitHub',
  ghHelp:'Для сохранения нужен токен GitHub с правом записи в репозиторий. Он хранится только в этом браузере.',
  user:'Пользователь',repository:'Репозиторий',branch:'Ветка',folder:'Папка',saveCfg:'Сохранить настройки',forgetToken:'Забыть токен',ghHow:HOWTO('Как создать токен','Скопируйте его и вставьте сюда.'),
@@ -292,13 +292,13 @@ ru:{menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',
  replace:n=>`«${n}» уже есть в репозитории. Заменить?`,savedIn:p=>`Сохранено: ${p}`,savedToast:n=>'☁ Сохранено в репозиторий: '+n,opening:'Открытие…',
  openedToast:n=>'Открыто из репозитория: '+n,cfgSaved:'Настройки сохранены.',tokenDeleted:'Токен удалён из этого браузера.',netErr:"Нет связи с GitHub. Проверьте подключение к интернету.",bar:'такт',perc:'Перкуссия',
  track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
-it:{menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Esporta .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
+it:{lLast:'= come la precedente',menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Esporta .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
  tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Esporta .mid',repoBtn:'☁ Salva nel repository',repoTip:'Salva o apri canzoni nel repository GitHub (Ctrl+S)',
  pen:'✏️ Matita',select:'⬚ Seleziona',erase:'🧽 Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
  grid:'Griglia',g384:'1 (semibreve)',g32:'1/8 terzina',g16:'1/16 terzina',len:'Durata',lSnap:'= griglia',l384:'semibreve',l192:'minima',l144:'semiminima puntata',l96:'semiminima',l72:'croma puntata',l48:'croma',l24:'semicroma',l12:'biscroma',
  velocity:'Dinamica',quant:'Quantizza',quantT:'Allinea le note alla griglia',undoT:'Annulla (Ctrl+Z)',redoT:'Ripeti (Ctrl+Y)',zoomOut:'Riduci',zoomIn:'Ingrandisci',
  output:'Uscita',browserSynth:'Questo browser',scanMidi:'Cerca dispositivi MIDI…',addInst:'🎹 + Traccia strumento',addDrum:'🥁 + Traccia batteria',
- help:'Clic: inserisci nota · trascina: sposta · bordo destro: allunga · clic destro: elimina · Shift+trascina: seleziona · ↑↓ trasponi (Shift = ottava) · Ctrl+C / Ctrl+V: copia e incolla nel cursore',
+ help:'Clic su spazio vuoto: inserisci nota · clic su una nota: eliminala · trascina: sposta · bordo destro: allunga · Shift+trascina: seleziona · ↑↓ trasponi (Shift = ottava) · Ctrl+C / Ctrl+V: copia e incolla nel cursore',
  repo:'☁ Repository',close:'Chiudi',fileName:'Nome del file',save:'💾 Salva',savedSongs:'Canzoni salvate',ghConfig:'Impostazioni GitHub',
  ghHelp:'Per salvare serve un token GitHub con permesso di scrittura sul repository. Resta salvato solo in questo browser.',
  user:'Utente',repository:'Repository',branch:'Ramo',folder:'Cartella',saveCfg:'Salva impostazioni',forgetToken:'Dimentica il token',ghHow:HOWTO('Come creare il token','Copialo e incollalo qui.'),
@@ -329,10 +329,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Estado ---------- */
-let song, cur=0, sel=new Set(), tool='pen', snap=24, lenSel='snap', vel=100, pxBeat=80, playhead=0, loop=false;
+let song, cur=0, sel=new Set(), tool='pen', snap=24, lenSel='last', lastLen=96, vel=100, pxBeat=80, playhead=0, loop=false;
 let undoS=[], redoS=[], clip=null, drag=null, hoverP=-1, keyP=-1;
 const tpb=()=>song.num*PPQ, songEnd=()=>song.bars*tpb(), pt=()=>pxBeat/PPQ, tr=()=>song.tracks[cur];
-const noteLen=()=>lenSel==='snap'?snap:+lenSel;
+const noteLen=()=>lenSel==='last'?lastLen:lenSel==='snap'?snap:+lenSel;
 
 function demoSong(){
   const s={title:t('newSong'),bpm:110,num:4,bars:16,tracks:[]};
@@ -781,6 +781,13 @@ gc.addEventListener('pointerdown',e=>{
   gc.setPointerCapture(e.pointerId);const t=tr(),k=pt(),touch=e.pointerType!=='mouse';
   if(e.button===2||tool==='erase'){drag={mode:'erase'};eraseAt(m);return}
   const n=noteAt(m.x,m.y);
+  if(n&&tool==='pen'&&!e.shiftKey&&!e.ctrlKey){
+    // Lápiz sobre una nota: tocar/clic = borrar; mantener (dedo) o arrastrar (ratón) = mover o alargar
+    const edge=touch?(n.t+n.d)*k-m.x<Math.min(20,n.d*k*.35):(n.t+n.d)*k-m.x<7&&n.d*k>10;
+    drag={mode:touch?'notehold':'notepress',n,edge,cx:e.clientX,cy:e.clientY,sl:sc.scrollLeft,st:sc.scrollTop,m,p};
+    if(touch){const d=drag;d.timer=setTimeout(()=>{if(drag===d&&d.mode==='notehold'){startNoteDrag(d);try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}}},280)}
+    return;
+  }
   if(n&&!(tool==='select'&&e.shiftKey)){
     if(e.shiftKey||e.ctrlKey){sel.has(n)?sel.delete(n):sel.add(n)}else if(!sel.has(n))sel=new Set([n]);
     const edge=touch?(n.t+n.d)*k-m.x<Math.min(20,n.d*k*.35):(n.t+n.d)*k-m.x<7&&n.d*k>10;
@@ -796,12 +803,19 @@ gc.addEventListener('pointerdown',e=>{
   }else{if(!e.shiftKey)sel.clear();drag={mode:'band'};band={x0:m.x,y0:m.y,x1:m.x,y1:m.y}}
   draw();
 });
+function startNoteDrag(d){
+  const n=d.n,k=pt();if(!sel.has(n))sel=new Set([n]);
+  drag={mode:d.edge?'resize':'move',st:d.m.x/k,sr:rowAt(d.m.y),anchor:n,at:n.t,lastP:n.p,orig:[...sel].map(x=>({n:x,t:x.t,p:x.p,r:rowOf.get(x.p),d:x.d}))};
+  preview(tr(),n.p,n.v);draw();
+}
 gc.addEventListener('pointermove',e=>{
   const m=at(e),k=pt(),p=rows[rowAt(m.y)];
   if(p!==hoverP){hoverP=p;draw()}
   const tk=tr(),hv=$('#hover');
   hv.innerHTML=p===undefined?'':`<b>${tk&&tk.drum?esc(drumName(p)):nname(p)}</b> (${p}) · ${t('bar')} ${Math.floor(m.x/k/tpb())+1}`;
   if(!drag){const n=noteAt(m.x,m.y);gc.style.cursor=tool==='erase'?'not-allowed':n?((n.t+n.d)*k-m.x<7&&n.d*k>10?'ew-resize':'move'):tool==='pen'?'crosshair':'default';return}
+  if(drag.mode==='notepress'){if(Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)>4)startNoteDrag(drag);else return}
+  if(drag.mode==='notehold'){if(Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)>8){clearTimeout(drag.timer);drag.mode='pan'}else return}
   if(drag.mode==='tap'||drag.mode==='pan'){
     const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
     if(drag.mode==='tap'&&Math.hypot(dx,dy)>8)drag.mode='pan';
@@ -816,7 +830,7 @@ gc.addEventListener('pointermove',e=>{
     if(minT+dt<0)dt=-minT;dr=Math.max(-minR,Math.min(rows.length-1-maxR,dr));
     if((dt||dr)&&!drag.changed){pushUndo();drag.changed=true}
     if(drag.changed)drag.orig.forEach(o=>{o.n.t=o.t+dt;o.n.p=rows[o.r+dr]});
-    if(drag.anchor.p!==drag.lastP){drag.lastP=drag.anchor.p;preview(t,drag.anchor.p,drag.anchor.v)}
+    if(drag.anchor.p!==drag.lastP){drag.lastP=drag.anchor.p;preview(tk,drag.anchor.p,drag.anchor.v)}
   }else if(drag.mode==='resize'){
     const dd=Math.round((tick-drag.st)/snap)*snap;
     if(dd&&!drag.changed){pushUndo();drag.changed=true}
@@ -829,13 +843,16 @@ function endDrag(){
   if(drag.mode==='tap'){const k=pt(),t=tr(),m=drag.m;pushUndo();
     const nn={p:drag.p,t:Math.floor(m.x/k/snap)*snap,d:noteLen(),v:vel};t.notes.push(nn);sel=new Set([nn]);preview(t,nn.p,vel);drag=null;changed();return}
   if(drag.mode==='pan'){drag=null;return}
+  if(drag.mode==='notepress'||drag.mode==='notehold'){clearTimeout(drag.timer);const ns=tr().notes,i=ns.indexOf(drag.n);
+    if(i>=0){pushUndo();ns.splice(i,1);sel.delete(drag.n)}drag=null;changed();return}
+  if((drag.mode==='resize'||drag.mode==='move')&&drag.anchor)lastLen=drag.anchor.d;
   if(drag.mode==='band'&&band){const k=pt(),x0=Math.min(band.x0,band.x1)/k,x1=Math.max(band.x0,band.x1)/k,
     r0=rowAt(Math.min(band.y0,band.y1)),r1=rowAt(Math.max(band.y0,band.y1));
     for(const n of tr().notes){const r=rowOf.get(n.p);if(r>=r0&&r<=r1&&n.t<x1&&n.t+n.d>x0)sel.add(n)}band=null}
   if(drag.changed)changed();drag=null;draw();
 }
 gc.addEventListener('pointerup',endDrag);
-gc.addEventListener('pointercancel',()=>{if(drag&&drag.mode==='tap')drag.mode='pan';endDrag()});
+gc.addEventListener('pointercancel',()=>{if(drag&&(drag.mode==='tap'||drag.mode==='notehold')){clearTimeout(drag.timer);drag.mode='pan'}endDrag()});
 gc.addEventListener('pointerleave',()=>{if(!drag){hoverP=-1;draw()}});
 sc.addEventListener('scroll',draw);
 sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-sc.getBoundingClientRect().left)}},{passive:false});
