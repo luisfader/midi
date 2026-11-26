@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Midi — Compositor</title>
+<title>Luis Fader Música Compositor</title>
 <style>
 :root{color-scheme:dark;--bg:#1c2026;--panel:#272d35;--panel2:#30373f;--line:#3b434e;--txt:#e7eaee;--mut:#98a2af;--acc:#f0a830;--red:#e5484d}
 *{box-sizing:border-box}
@@ -65,82 +65,85 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
 </head>
 <body>
 <header class="bar">
-  <strong class="logo">♪ Midi</strong>
-  <input id="title" title="Nombre de la canción">
+  <strong class="logo" data-i="appTitle">♪ Luis Fader Música Compositor</strong>
+  <input id="title" data-it="songName">
   <div class="grp">
-    <button id="bStart" title="Al inicio (Inicio)">⏮</button>
-    <button id="bPlay" title="Reproducir / Pausa (Espacio)">▶</button>
-    <button id="bStop" title="Detener">⏹</button>
-    <button id="bLoop" title="Repetir la canción">🔁</button>
+    <button id="bStart" data-it="toStart">⏮</button>
+    <button id="bPlay" data-it="playPause">▶</button>
+    <button id="bStop" data-it="stop">⏹</button>
+    <button id="bLoop" data-it="loop">🔁</button>
   </div>
   <span id="pos" class="lcd">1 : 1</span>
-  <label>Tempo <input id="bpm" type="number" min="20" max="300"></label>
-  <label>Compás <select id="num"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>/4</label>
-  <label>Compases <input id="bars" type="number" min="1" max="999"></label>
+  <label><span data-i="tempo">Tempo</span> <input id="bpm" type="number" min="20" max="300"></label>
+  <label><span data-i="timeSig">Compás</span> <select id="num"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>/4</label>
+  <label><span data-i="bars">Compases</span> <input id="bars" type="number" min="1" max="999"></label>
   <span class="sp"></span>
-  <button id="bNew">Nuevo</button>
-  <button id="bOpen">Abrir .mid</button>
-  <button id="bExport">Exportar .mid</button>
-  <button id="bRepo" class="pri" title="Guardar o abrir canciones en el repositorio de GitHub (Ctrl+S)">☁ Guardar en el repositorio</button>
+  <button id="bNew" data-i="new">Nuevo</button>
+  <button id="bOpen" data-i="openMid">Abrir .mid</button>
+  <button id="bExport" data-i="exportMid">Exportar .mid</button>
+  <button id="bRepo" class="pri" data-i="repoBtn" data-it="repoTip">☁ Guardar en el repositorio</button>
+  <select id="lang" title="Idioma / Language / Язык / Lingua">
+    <option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option><option value="it">Italiano</option>
+  </select>
   <input id="file" type="file" accept=".mid,.midi,audio/midi" hidden>
 </header>
 <div class="bar">
   <div class="seg">
-    <button data-tool="pen" class="act" title="Lápiz (1)">✏️ Lápiz</button>
-    <button data-tool="select" title="Seleccionar (2)">⬚ Seleccionar</button>
-    <button data-tool="erase" title="Goma (3)">🧽 Borrar</button>
+    <button data-tool="pen" class="act" data-i="pen" data-it="penT">✏️ Lápiz</button>
+    <button data-tool="select" data-i="select" data-it="selT">⬚ Seleccionar</button>
+    <button data-tool="erase" data-i="erase" data-it="eraseT">🧽 Borrar</button>
   </div>
-  <label>Cuadrícula <select id="snap">
-    <option value="384">1 (redonda)</option><option value="192">1/2</option><option value="96">1/4</option>
+  <label><span data-i="grid">Cuadrícula</span> <select id="snap">
+    <option value="384" data-i="g384">1 (redonda)</option><option value="192">1/2</option><option value="96">1/4</option>
     <option value="48">1/8</option><option value="24" selected>1/16</option><option value="12">1/32</option>
-    <option value="32">1/8 tresillo</option><option value="16">1/16 tresillo</option></select></label>
-  <label>Duración <select id="len">
-    <option value="snap">= cuadrícula</option><option value="384">redonda</option><option value="192">blanca</option>
-    <option value="144">negra con puntillo</option><option value="96">negra</option><option value="72">corchea con puntillo</option>
-    <option value="48">corchea</option><option value="24">semicorchea</option><option value="12">fusa</option></select></label>
-  <label>Velocidad <input id="vel" type="range" min="1" max="127" value="100"><span id="velv">100</span></label>
-  <button id="bQuant" title="Ajustar las notas a la cuadrícula">Cuantizar</button>
+    <option value="32" data-i="g32">1/8 tresillo</option><option value="16" data-i="g16">1/16 tresillo</option></select></label>
+  <label><span data-i="len">Duración</span> <select id="len">
+    <option value="snap" data-i="lSnap">= cuadrícula</option><option value="384" data-i="l384">redonda</option><option value="192" data-i="l192">blanca</option>
+    <option value="144" data-i="l144">negra con puntillo</option><option value="96" data-i="l96">negra</option><option value="72" data-i="l72">corchea con puntillo</option>
+    <option value="48" data-i="l48">corchea</option><option value="24" data-i="l24">semicorchea</option><option value="12" data-i="l12">fusa</option></select></label>
+  <label><span data-i="velocity">Velocidad</span> <input id="vel" type="range" min="1" max="127" value="100"><span id="velv">100</span></label>
+  <button id="bQuant" data-i="quant" data-it="quantT">Cuantizar</button>
   <div class="grp">
-    <button id="bUndo" title="Deshacer (Ctrl+Z)">↶</button>
-    <button id="bRedo" title="Rehacer (Ctrl+Y)">↷</button>
+    <button id="bUndo" data-it="undoT">↶</button>
+    <button id="bRedo" data-it="redoT">↷</button>
   </div>
   <div class="grp">
-    <button id="zOut" title="Alejar">−</button>
-    <button id="zIn" title="Acercar">+</button>
+    <button id="zOut" data-it="zoomOut">−</button>
+    <button id="zIn" data-it="zoomIn">+</button>
   </div>
   <span class="sp"></span>
-  <label>Salida <select id="out"><option value="">Sintetizador del navegador</option><option value="__scan">Buscar dispositivos MIDI…</option></select></label>
+  <label><span data-i="output">Salida</span> <select id="out"><option value="" data-i="browserSynth">Sintetizador del navegador</option><option value="__scan" data-i="scanMidi">Buscar dispositivos MIDI…</option></select></label>
 </div>
-<section id="trackwrap"><div id="tracks"></div><div class="adds"><button id="bAdd">🎹 + Pista de instrumento</button><button id="bAddDrum">🥁 + Pista de batería</button></div></section>
+<section id="trackwrap"><div id="tracks"></div><div class="adds"><button id="bAdd" data-i="addInst">🎹 + Pista de instrumento</button><button id="bAddDrum" data-i="addDrum">🥁 + Pista de batería</button></div></section>
 <div id="editor">
   <div id="corner"></div>
   <canvas id="ruler"></canvas>
   <canvas id="keys"></canvas>
   <div id="scroll"><canvas id="grid"></canvas><div id="spacer"></div></div>
 </div>
-<footer id="status"><span id="hover"></span><span id="toast"></span><span>Clic: poner nota · arrastrar: mover · borde derecho: alargar · clic derecho: borrar · Shift+arrastrar: seleccionar · ↑↓ transponer (Shift = octava) · Ctrl+C / Ctrl+V: copiar y pegar en el cursor</span></footer>
+<footer id="status"><span id="hover"></span><span id="toast"></span><span data-i="help"></span></footer>
 
 <dialog id="dlg">
-  <div class="dh"><h3>☁ Repositorio <small id="repoName"></small></h3><button id="dlgClose" title="Cerrar">✕</button></div>
+  <div class="dh"><h3><span data-i="repo">☁ Repositorio</span> <small id="repoName"></small></h3><button id="dlgClose" data-it="close">✕</button></div>
   <div class="saverow">
-    <label class="col">Nombre del archivo<input id="fname" placeholder="mi-cancion.mid"></label>
-    <button id="bSaveRepo" class="pri">💾 Guardar</button>
+    <label class="col"><span data-i="fileName">Nombre del archivo</span><input id="fname" placeholder="mi-cancion.mid"></label>
+    <button id="bSaveRepo" class="pri" data-i="save">💾 Guardar</button>
   </div>
   <div id="repoMsg"></div>
-  <h4>Canciones guardadas</h4>
+  <h4 data-i="savedSongs">Canciones guardadas</h4>
   <div id="repoList"></div>
   <details id="cfg">
-    <summary>Configuración de GitHub</summary>
-    <p class="help">Para guardar hace falta un token de GitHub con permiso de escritura en el repositorio. Queda guardado solo en este navegador.</p>
+    <summary data-i="ghConfig">Configuración de GitHub</summary>
+    <p class="help" data-i="ghHelp"></p>
     <div class="cfggrid">
       <label class="col">Token<input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
-      <label class="col">Usuario<input id="ghOwner"></label>
-      <label class="col">Repositorio<input id="ghRepo"></label>
-      <label class="col">Rama<input id="ghBranch"></label>
-      <label class="col">Carpeta<input id="ghFolder"></label>
+      <label class="col"><span data-i="user">Usuario</span><input id="ghOwner"></label>
+      <label class="col"><span data-i="repository">Repositorio</span><input id="ghRepo"></label>
+      <label class="col"><span data-i="branch">Rama</span><input id="ghBranch"></label>
+      <label class="col"><span data-i="folder">Carpeta</span><input id="ghFolder"></label>
     </div>
-    <p><button id="bCfgSave" class="pri">Guardar configuración</button> <button id="bCfgForget">Olvidar el token</button></p>
-    <p class="help">Cómo crear el token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → <i>Repository access</i>: <i>Only select repositories</i> → <b>midi</b> → <i>Permissions</i> → <i>Contents</i>: <b>Read and write</b> → <i>Generate token</i>. Copialo y pegalo acá.</p>
+    <p><button id="bCfgSave" class="pri" data-i="saveCfg">Guardar configuración</button> <button id="bCfgForget" data-i="forgetToken">Olvidar el token</button></p>
+    <p class="help" data-ih="ghHow"></p>
   </details>
 </dialog>
 
@@ -187,7 +190,99 @@ const DRUM_ES={35:'Bombo 2',36:'Bombo',37:'Aro (rimshot)',38:'Redoblante',39:'Pa
 // Orden de los carriles del editor de batería (de arriba hacia abajo)
 const DRUM_ROWS=[49,57,55,52,51,59,53,46,42,44,50,48,47,45,43,41,39,37,40,38,36,35,54,56,58,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81];
 let KEYW=58, rows=[], rowOf=new Map();
-const nname=p=>NOTE_ES[p%12]+(Math.floor(p/12)-1);
+/* ---------- Idiomas ---------- */
+const HOWTO=(a,b,c)=>`${a}: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → <i>Repository access</i>: <i>Only select repositories</i> → <b>midi</b> → <i>Permissions</i> → <i>Contents</i>: <b>Read and write</b> → <i>Generate token</i>. ${b}`;
+const T={
+es:{appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
+ tempo:'Tempo',timeSig:'Compás',bars:'Compases',new:'Nuevo',openMid:'Abrir .mid',exportMid:'Exportar .mid',repoBtn:'☁ Guardar en el repositorio',repoTip:'Guardar o abrir canciones en el repositorio de GitHub (Ctrl+S)',
+ pen:'✏️ Lápiz',select:'⬚ Seleccionar',erase:'🧽 Borrar',penT:'Lápiz (1)',selT:'Seleccionar (2)',eraseT:'Goma (3)',
+ grid:'Cuadrícula',g384:'1 (redonda)',g32:'1/8 tresillo',g16:'1/16 tresillo',len:'Duración',lSnap:'= cuadrícula',l384:'redonda',l192:'blanca',l144:'negra con puntillo',l96:'negra',l72:'corchea con puntillo',l48:'corchea',l24:'semicorchea',l12:'fusa',
+ velocity:'Velocidad',quant:'Cuantizar',quantT:'Ajustar las notas a la cuadrícula',undoT:'Deshacer (Ctrl+Z)',redoT:'Rehacer (Ctrl+Y)',zoomOut:'Alejar',zoomIn:'Acercar',
+ output:'Salida',browserSynth:'Sintetizador del navegador',scanMidi:'Buscar dispositivos MIDI…',addInst:'🎹 + Pista de instrumento',addDrum:'🥁 + Pista de batería',
+ help:'Clic: poner nota · arrastrar: mover · borde derecho: alargar · clic derecho: borrar · Shift+arrastrar: seleccionar · ↑↓ transponer (Shift = octava) · Ctrl+C / Ctrl+V: copiar y pegar en el cursor',
+ repo:'☁ Repositorio',close:'Cerrar',fileName:'Nombre del archivo',save:'💾 Guardar',savedSongs:'Canciones guardadas',ghConfig:'Configuración de GitHub',
+ ghHelp:'Para guardar hace falta un token de GitHub con permiso de escritura en el repositorio. Queda guardado solo en este navegador.',
+ user:'Usuario',repository:'Repositorio',branch:'Rama',folder:'Carpeta',saveCfg:'Guardar configuración',forgetToken:'Olvidar el token',ghHow:HOWTO('Cómo crear el token','Copialo y pegalo acá.'),
+ drumOpt:'🥁 Batería (canal 10)',volume:'Volumen',mute:'Silenciar',solo:'Solo',delTrack:'Borrar pista',confirmDelTrack:n=>`¿Borrar la pista «${n}»?`,
+ confirmNew:'¿Empezar una canción nueva? Se borra la actual (podés exportarla antes).',openFail:'No se pudo abrir: ',noWebMidi:'Este navegador no tiene Web MIDI. Probá con Chrome o Edge.',
+ noMidiDev:'No se encontró ningún dispositivo MIDI de salida.',midiFail:'No se pudo acceder a MIDI: ',notMidi:'No es un archivo MIDI',noNotes:'El archivo no tiene notas',
+ err401:'El token no es válido o venció.',err403:'El token no tiene permiso de escritura en este repositorio (o se alcanzó el límite de GitHub).',err404:'No se encontró el repositorio (o el token no tiene acceso a él).',
+ err409:'Conflicto: el archivo cambió mientras tanto. Probá de nuevo.',errGh:s=>`Error de GitHub (${s}).`,needToken:'Primero configurá el token de GitHub (abajo) para poder guardar.',
+ loading:'Cargando…',noSongs:'Todavía no hay canciones guardadas.',open:'Abrir',download:'Descargar',missingToken:'Falta el token de GitHub.',saving:'Guardando…',
+ replace:n=>`Ya existe «${n}» en el repositorio. ¿Reemplazarlo?`,savedIn:p=>`Guardado en ${p}`,savedToast:n=>'☁ Guardado en el repositorio: '+n,opening:'Abriendo…',
+ openedToast:n=>'Abierto desde el repositorio: '+n,cfgSaved:'Configuración guardada.',tokenDeleted:'Token borrado de este navegador.',netErr:"Sin conexión con GitHub. Revisá tu conexión a internet.",bar:'compás',perc:'Percusión',
+ track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
+en:{appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
+ tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Export .mid',repoBtn:'☁ Save to repository',repoTip:'Save or open songs in the GitHub repository (Ctrl+S)',
+ pen:'✏️ Pencil',select:'⬚ Select',erase:'🧽 Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
+ grid:'Grid',g384:'1 (whole)',g32:'1/8 triplet',g16:'1/16 triplet',len:'Length',lSnap:'= grid',l384:'whole',l192:'half',l144:'dotted quarter',l96:'quarter',l72:'dotted eighth',l48:'eighth',l24:'sixteenth',l12:'thirty-second',
+ velocity:'Velocity',quant:'Quantize',quantT:'Snap notes to the grid',undoT:'Undo (Ctrl+Z)',redoT:'Redo (Ctrl+Y)',zoomOut:'Zoom out',zoomIn:'Zoom in',
+ output:'Output',browserSynth:'Browser synthesizer',scanMidi:'Find MIDI devices…',addInst:'🎹 + Instrument track',addDrum:'🥁 + Drum track',
+ help:'Click: add note · drag: move · right edge: lengthen · right-click: delete · Shift+drag: select · ↑↓ transpose (Shift = octave) · Ctrl+C / Ctrl+V: copy and paste at the cursor',
+ repo:'☁ Repository',close:'Close',fileName:'File name',save:'💾 Save',savedSongs:'Saved songs',ghConfig:'GitHub settings',
+ ghHelp:'Saving needs a GitHub token with write access to the repository. It is stored only in this browser.',
+ user:'User',repository:'Repository',branch:'Branch',folder:'Folder',saveCfg:'Save settings',forgetToken:'Forget token',ghHow:HOWTO('How to create the token','Copy it and paste it here.'),
+ drumOpt:'🥁 Drums (channel 10)',volume:'Volume',mute:'Mute',solo:'Solo',delTrack:'Delete track',confirmDelTrack:n=>`Delete the track “${n}”?`,
+ confirmNew:'Start a new song? The current one will be erased (you can export it first).',openFail:'Could not open: ',noWebMidi:'This browser has no Web MIDI. Try Chrome or Edge.',
+ noMidiDev:'No MIDI output device was found.',midiFail:'Could not access MIDI: ',notMidi:'Not a MIDI file',noNotes:'The file has no notes',
+ err401:'The token is invalid or expired.',err403:'The token has no write access to this repository (or the GitHub limit was reached).',err404:'Repository not found (or the token has no access to it).',
+ err409:'Conflict: the file changed in the meantime. Try again.',errGh:s=>`GitHub error (${s}).`,needToken:'First set up the GitHub token (below) to be able to save.',
+ loading:'Loading…',noSongs:'No saved songs yet.',open:'Open',download:'Download',missingToken:'The GitHub token is missing.',saving:'Saving…',
+ replace:n=>`“${n}” already exists in the repository. Replace it?`,savedIn:p=>`Saved to ${p}`,savedToast:n=>'☁ Saved to the repository: '+n,opening:'Opening…',
+ openedToast:n=>'Opened from the repository: '+n,cfgSaved:'Settings saved.',tokenDeleted:'Token removed from this browser.',netErr:"Can't reach GitHub. Check your internet connection.",bar:'bar',perc:'Percussion',
+ track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
+ru:{appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
+ tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Экспорт .mid',repoBtn:'☁ Сохранить в репозиторий',repoTip:'Сохранить или открыть песни в репозитории GitHub (Ctrl+S)',
+ pen:'✏️ Карандаш',select:'⬚ Выделение',erase:'🧽 Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
+ grid:'Сетка',g384:'1 (целая)',g32:'1/8 триоль',g16:'1/16 триоль',len:'Длительность',lSnap:'= сетка',l384:'целая',l192:'половинная',l144:'четверть с точкой',l96:'четверть',l72:'восьмая с точкой',l48:'восьмая',l24:'шестнадцатая',l12:'тридцать вторая',
+ velocity:'Громкость ноты',quant:'Квантовать',quantT:'Выровнять ноты по сетке',undoT:'Отменить (Ctrl+Z)',redoT:'Повторить (Ctrl+Y)',zoomOut:'Уменьшить',zoomIn:'Увеличить',
+ output:'Выход',browserSynth:'Синтезатор браузера',scanMidi:'Найти MIDI-устройства…',addInst:'🎹 + Дорожка инструмента',addDrum:'🥁 + Дорожка ударных',
+ help:'Клик: поставить ноту · перетащить: переместить · правый край: удлинить · правый клик: удалить · Shift+перетаскивание: выделить · ↑↓ транспонировать (Shift = октава) · Ctrl+C / Ctrl+V: копировать и вставить в позицию курсора',
+ repo:'☁ Репозиторий',close:'Закрыть',fileName:'Имя файла',save:'💾 Сохранить',savedSongs:'Сохранённые песни',ghConfig:'Настройки GitHub',
+ ghHelp:'Для сохранения нужен токен GitHub с правом записи в репозиторий. Он хранится только в этом браузере.',
+ user:'Пользователь',repository:'Репозиторий',branch:'Ветка',folder:'Папка',saveCfg:'Сохранить настройки',forgetToken:'Забыть токен',ghHow:HOWTO('Как создать токен','Скопируйте его и вставьте сюда.'),
+ drumOpt:'🥁 Ударные (канал 10)',volume:'Громкость',mute:'Без звука',solo:'Соло',delTrack:'Удалить дорожку',confirmDelTrack:n=>`Удалить дорожку «${n}»?`,
+ confirmNew:'Начать новую песню? Текущая будет удалена (сначала её можно экспортировать).',openFail:'Не удалось открыть: ',noWebMidi:'Этот браузер не поддерживает Web MIDI. Попробуйте Chrome или Edge.',
+ noMidiDev:'MIDI-устройства вывода не найдены.',midiFail:'Нет доступа к MIDI: ',notMidi:'Это не MIDI-файл',noNotes:'В файле нет нот',
+ err401:'Токен недействителен или истёк.',err403:'У токена нет права записи в этот репозиторий (или достигнут лимит GitHub).',err404:'Репозиторий не найден (или у токена нет к нему доступа).',
+ err409:'Конфликт: файл тем временем изменился. Попробуйте ещё раз.',errGh:s=>`Ошибка GitHub (${s}).`,needToken:'Сначала настройте токен GitHub (ниже), чтобы сохранять.',
+ loading:'Загрузка…',noSongs:'Сохранённых песен пока нет.',open:'Открыть',download:'Скачать',missingToken:'Не указан токен GitHub.',saving:'Сохранение…',
+ replace:n=>`«${n}» уже есть в репозитории. Заменить?`,savedIn:p=>`Сохранено: ${p}`,savedToast:n=>'☁ Сохранено в репозиторий: '+n,opening:'Открытие…',
+ openedToast:n=>'Открыто из репозитория: '+n,cfgSaved:'Настройки сохранены.',tokenDeleted:'Токен удалён из этого браузера.',netErr:"Нет связи с GitHub. Проверьте подключение к интернету.",bar:'такт',perc:'Перкуссия',
+ track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
+it:{appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
+ tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Esporta .mid',repoBtn:'☁ Salva nel repository',repoTip:'Salva o apri canzoni nel repository GitHub (Ctrl+S)',
+ pen:'✏️ Matita',select:'⬚ Seleziona',erase:'🧽 Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
+ grid:'Griglia',g384:'1 (semibreve)',g32:'1/8 terzina',g16:'1/16 terzina',len:'Durata',lSnap:'= griglia',l384:'semibreve',l192:'minima',l144:'semiminima puntata',l96:'semiminima',l72:'croma puntata',l48:'croma',l24:'semicroma',l12:'biscroma',
+ velocity:'Dinamica',quant:'Quantizza',quantT:'Allinea le note alla griglia',undoT:'Annulla (Ctrl+Z)',redoT:'Ripeti (Ctrl+Y)',zoomOut:'Riduci',zoomIn:'Ingrandisci',
+ output:'Uscita',browserSynth:'Sintetizzatore del browser',scanMidi:'Cerca dispositivi MIDI…',addInst:'🎹 + Traccia strumento',addDrum:'🥁 + Traccia batteria',
+ help:'Clic: inserisci nota · trascina: sposta · bordo destro: allunga · clic destro: elimina · Shift+trascina: seleziona · ↑↓ trasponi (Shift = ottava) · Ctrl+C / Ctrl+V: copia e incolla nel cursore',
+ repo:'☁ Repository',close:'Chiudi',fileName:'Nome del file',save:'💾 Salva',savedSongs:'Canzoni salvate',ghConfig:'Impostazioni GitHub',
+ ghHelp:'Per salvare serve un token GitHub con permesso di scrittura sul repository. Resta salvato solo in questo browser.',
+ user:'Utente',repository:'Repository',branch:'Ramo',folder:'Cartella',saveCfg:'Salva impostazioni',forgetToken:'Dimentica il token',ghHow:HOWTO('Come creare il token','Copialo e incollalo qui.'),
+ drumOpt:'🥁 Batteria (canale 10)',volume:'Volume',mute:'Muto',solo:'Solo',delTrack:'Elimina traccia',confirmDelTrack:n=>`Eliminare la traccia «${n}»?`,
+ confirmNew:'Iniziare una nuova canzone? Quella attuale verrà cancellata (puoi esportarla prima).',openFail:'Impossibile aprire: ',noWebMidi:'Questo browser non supporta Web MIDI. Prova con Chrome o Edge.',
+ noMidiDev:'Nessun dispositivo MIDI di uscita trovato.',midiFail:'Impossibile accedere al MIDI: ',notMidi:'Non è un file MIDI',noNotes:'Il file non contiene note',
+ err401:'Il token non è valido o è scaduto.',err403:'Il token non ha il permesso di scrittura su questo repository (o è stato raggiunto il limite di GitHub).',err404:'Repository non trovato (o il token non vi ha accesso).',
+ err409:'Conflitto: nel frattempo il file è cambiato. Riprova.',errGh:s=>`Errore di GitHub (${s}).`,needToken:'Prima configura il token GitHub (qui sotto) per poter salvare.',
+ loading:'Caricamento…',noSongs:'Ancora nessuna canzone salvata.',open:'Apri',download:'Scarica',missingToken:'Manca il token GitHub.',saving:'Salvataggio…',
+ replace:n=>`«${n}» esiste già nel repository. Sostituirlo?`,savedIn:p=>`Salvato in ${p}`,savedToast:n=>'☁ Salvato nel repository: '+n,opening:'Apertura…',
+ openedToast:n=>'Aperto dal repository: '+n,cfgSaved:'Impostazioni salvate.',tokenDeleted:'Token rimosso da questo browser.',netErr:"Impossibile raggiungere GitHub. Controlla la connessione a internet.",bar:'battuta',perc:'Percussione',
+ track:'Traccia',drums:'Batteria',newSong:'Nuova canzone',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']}
+};
+const DRUMS={es:DRUM_ES,
+en:{35:'Acoustic Bass Drum',36:'Bass Drum',37:'Side Stick',38:'Snare',39:'Hand Clap',40:'Electric Snare',41:'Low Floor Tom',42:'Closed Hi-Hat',43:'High Floor Tom',44:'Pedal Hi-Hat',45:'Low Tom',46:'Open Hi-Hat',47:'Low-Mid Tom',48:'Hi-Mid Tom',49:'Crash Cymbal',50:'High Tom',51:'Ride Cymbal',52:'China Cymbal',53:'Ride Bell',54:'Tambourine',55:'Splash Cymbal',56:'Cowbell',57:'Crash Cymbal 2',58:'Vibraslap',59:'Ride Cymbal 2',60:'Hi Bongo',61:'Low Bongo',62:'Mute Hi Conga',63:'Open Hi Conga',64:'Low Conga',65:'High Timbale',66:'Low Timbale',67:'High Agogo',68:'Low Agogo',69:'Cabasa',70:'Maracas',71:'Short Whistle',72:'Long Whistle',73:'Short Guiro',74:'Long Guiro',75:'Claves',76:'Hi Wood Block',77:'Low Wood Block',78:'Mute Cuica',79:'Open Cuica',80:'Mute Triangle',81:'Open Triangle'},
+ru:{35:'Бочка 2',36:'Бочка',37:'Римшот',38:'Малый барабан',39:'Хлопок',40:'Малый барабан 2',41:'Напольный том низк.',42:'Хай-хэт закрытый',43:'Напольный том',44:'Хай-хэт педаль',45:'Том низкий',46:'Хай-хэт открытый',47:'Том средний',48:'Том средне-высокий',49:'Крэш',50:'Том высокий',51:'Райд',52:'Чайна',53:'Колокол райда',54:'Бубен',55:'Сплэш',56:'Ковбелл',57:'Крэш 2',58:'Вибраслэп',59:'Райд 2',60:'Бонго высокий',61:'Бонго низкий',62:'Конга приглушённая',63:'Конга высокая',64:'Конга низкая',65:'Тимбале высокий',66:'Тимбале низкий',67:'Агого высокий',68:'Агого низкий',69:'Кабаса',70:'Маракасы',71:'Свисток короткий',72:'Свисток длинный',73:'Гуиро короткий',74:'Гуиро длинный',75:'Клавес',76:'Вуд-блок высокий',77:'Вуд-блок низкий',78:'Куика приглушённая',79:'Куика открытая',80:'Треугольник приглуш.',81:'Треугольник открытый'},
+it:{35:'Grancassa 2',36:'Grancassa',37:'Rimshot',38:'Rullante',39:'Battito di mani',40:'Rullante 2',41:'Timpano basso',42:'Charleston chiuso',43:'Timpano',44:'Charleston a pedale',45:'Tom basso',46:'Charleston aperto',47:'Tom medio',48:'Tom medio-alto',49:'Crash',50:'Tom alto',51:'Ride',52:'China',53:'Campana del ride',54:'Tamburello',55:'Splash',56:'Campanaccio',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongo alto',61:'Bongo basso',62:'Conga smorzata',63:'Conga alta',64:'Conga bassa',65:'Timbale alto',66:'Timbale basso',67:'Agogô alto',68:'Agogô basso',69:'Cabasa',70:'Maracas',71:'Fischietto corto',72:'Fischietto lungo',73:'Güiro corto',74:'Güiro lungo',75:'Claves',76:'Woodblock alto',77:'Woodblock basso',78:'Cuíca smorzata',79:'Cuíca aperta',80:'Triangolo smorzato',81:'Triangolo aperto'}};
+let lang='es';
+try{lang=localStorage.getItem('midi-lang')||''}catch(e){}
+if(!T[lang])lang=(navigator.language||'es').slice(0,2).toLowerCase();
+if(!T[lang])lang='es';
+function t(k,...a){const v=(T[lang][k]??T.es[k]);return typeof v==='function'?v(...a):v}
+const tt=t;
+const drumName=p=>DRUMS[lang][p]||(t('perc')+' '+p);
+
+const nname=p=>t('notes')[p%12]+(Math.floor(p/12)-1);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -198,9 +293,9 @@ const tpb=()=>song.num*PPQ, songEnd=()=>song.bars*tpb(), pt=()=>pxBeat/PPQ, tr=(
 const noteLen=()=>lenSel==='snap'?snap:+lenSel;
 
 function demoSong(){
-  const s={title:'Mi canción',bpm:110,num:4,bars:16,tracks:[]};
+  const s={title:t('newSong'),bpm:110,num:4,bars:16,tracks:[]};
   const mk=(name,prog,drum,ci)=>{const t={name,prog,drum,vol:100,mute:false,solo:false,color:COLORS[ci],notes:[]};s.tracks.push(t);return t};
-  const pia=mk('Piano',0,false,0), bajo=mk('Bajo',33,false,1), mel=mk('Melodía',73,false,2), bat=mk('Batería',0,true,3);
+  const pia=mk('Piano',0,false,0), bajo=mk('Bajo',33,false,1), mel=mk('Melodía',73,false,2), bat=mk(t('drums'),0,true,3);
   const B=PPQ*4, ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]], roots=[36,33,29,31];
   for(let r=0;r<2;r++)for(let b=0;b<4;b++){
     const t=(r*4+b)*B;
@@ -240,7 +335,7 @@ function importMidi(buf){
   const rd=n=>{let v=0;for(let i=0;i<n;i++)v=v*256+b[pos++];return v};
   const rdv=()=>{let v=0,c;do{c=b[pos++];v=v*128+(c&127)}while(c&128&&pos<b.length);return v};
   const id=()=>String.fromCharCode(b[pos],b[pos+1],b[pos+2],b[pos+3]);
-  if(id()!=='MThd')throw new Error('No es un archivo MIDI');
+  if(id()!=='MThd')throw new Error(t('notMidi'));
   pos+=4;const hl=rd(4),fmt=rd(2),nt=rd(2);let div=rd(2);pos+=hl-6;
   if(div&0x8000)div=PPQ;
   const s={title:'',bpm:120,num:4,bars:16,tracks:[]},sc=PPQ/div;let tempoSet=false,maxT=0;
@@ -271,7 +366,7 @@ function importMidi(buf){
     if(ti===0&&fmt===1&&name&&!Object.keys(byCh).length)s.title=name;
     for(const ch in byCh){const c=byCh[ch],notes=c.notes.filter(n=>n.p>=LOW&&n.p<=HIGH);if(!notes.length)continue;
       const drum=+ch===9;
-      s.tracks.push({name:name||(drum?'Batería':GM[c.prog]),prog:c.prog,drum,vol:c.vol,mute:false,solo:false,
+      s.tracks.push({name:name||(drum?t('drums'):GM[c.prog]),prog:c.prog,drum,vol:c.vol,mute:false,solo:false,
         color:COLORS[s.tracks.length%COLORS.length],notes});}
   }
   s.bpm=Math.min(300,Math.max(20,s.bpm));
@@ -423,7 +518,7 @@ function buildRows(){
   if(drum){const extra=[...new Set(t.notes.map(n=>n.p))].filter(p=>!DRUM_ROWS.includes(p)).sort((a,b)=>b-a);rows=[...DRUM_ROWS,...extra]}
   else{rows=[];for(let p=HIGH;p>=LOW;p--)rows.push(p)}
   rowOf=new Map(rows.map((p,i)=>[p,i]));
-  const kw=drum?128:58;
+  const kw=drum?150:58;
   if(kw!==KEYW){KEYW=kw;$('#editor').style.gridTemplateColumns=KEYW+'px 1fr';fit()}
   sizeSpacer();
 }
@@ -468,7 +563,7 @@ function drawKeys(){
     if(drum){
       c.fillStyle=p===keyP?'#f0a830':p===hoverP?'#3a434e':r%2?'#272d35':'#2b313a';c.fillRect(0,y,KEYW,ROW);
       c.fillStyle=DRUM_GROUP.has(p)?'#46505d':'#20252b';c.fillRect(0,y+ROW-1,KEYW,1);
-      c.fillStyle=p===keyP?'#1c2026':'#d7dce2';c.fillText(DRUM_ES[p]||('Percusión '+p),5,y+ROW-3.5);
+      c.fillStyle=p===keyP?'#1c2026':'#d7dce2';c.fillText(drumName(p),5,y+ROW-3.5);
     }else{const b=isBlack(p);
       c.fillStyle=p===keyP?'#f0a830':b?'#1a1d22':'#e9ecef';c.fillRect(0,y,KEYW,ROW);
       c.fillStyle=b?'#000':'#b9c0c9';c.fillRect(0,y+ROW-1,KEYW,1);
@@ -533,8 +628,8 @@ gc.addEventListener('pointerdown',e=>{
 gc.addEventListener('pointermove',e=>{
   const m=at(e),k=pt(),p=rows[rowAt(m.y)];
   if(p!==hoverP){hoverP=p;draw()}
-  const t=tr(),hv=$('#hover');
-  hv.innerHTML=`<b>${t&&t.drum&&DRUM_ES[p]?DRUM_ES[p]:nname(p)}</b> (${p}) · compás ${Math.floor(m.x/k/tpb())+1}`;
+  const tk=tr(),hv=$('#hover');
+  hv.innerHTML=p===undefined?'':`<b>${tk&&tk.drum?esc(drumName(p)):nname(p)}</b> (${p}) · ${t('bar')} ${Math.floor(m.x/k/tpb())+1}`;
   if(!drag){const n=noteAt(m.x,m.y);gc.style.cursor=tool==='erase'?'not-allowed':n?((n.t+n.d)*k-m.x<7&&n.d*k>10?'ew-resize':'move'):tool==='pen'?'crosshair':'default';return}
   if(drag.mode==='erase'){eraseAt(m);return}
   if(drag.mode==='band'){band.x1=m.x;band.y1=m.y;draw();return}
@@ -612,15 +707,15 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Pistas ---------- */
-function progOptions(t){return `<option value="drum"${t.drum?' selected':''}>🥁 Batería (canal 10)</option>`+
+function progOptions(t){return `<option value="drum"${t.drum?' selected':''}>${esc(tt('drumOpt'))}</option>`+
   GM.map((n,i)=>`<option value="${i}"${!t.drum&&t.prog===i?' selected':''}>${i+1}. ${n}</option>`).join('')}
 function renderTracks(){
   const el=$('#tracks');el.innerHTML='';
   song.tracks.forEach((t,i)=>{const row=document.createElement('div');row.className='trk'+(i===cur?' on':'');row.dataset.i=i;
     row.innerHTML=`<span class="sw" style="background:${t.color}"></span><input class="tname" value="${esc(t.name)}">`+
-      `<select class="tprog">${progOptions(t)}</select><input class="tvol" type="range" min="0" max="127" value="${t.vol}" title="Volumen">`+
-      `<button class="tm${t.mute?' act':''}" title="Silenciar">M</button><button class="ts${t.solo?' act':''}" title="Solo">S</button>`+
-      `<button class="tdel" title="Borrar pista">✕</button><canvas class="mini"></canvas>`;
+      `<select class="tprog">${progOptions(t)}</select><input class="tvol" type="range" min="0" max="127" value="${t.vol}" title="${tt('volume')}">`+
+      `<button class="tm${t.mute?' act':''}" title="${tt('mute')}">M</button><button class="ts${t.solo?' act':''}" title="${tt('solo')}">S</button>`+
+      `<button class="tdel" title="${tt('delTrack')}">✕</button><canvas class="mini"></canvas>`;
     el.appendChild(row)});
   draw();
 }
@@ -641,12 +736,12 @@ tl.addEventListener('change',e=>{const r=e.target.closest('.trk');if(!r||!e.targ
 tl.addEventListener('click',e=>{const r=e.target.closest('.trk');if(!r)return;const i=+r.dataset.i,t=song.tracks[i],c=e.target.classList;
   if(c.contains('tm')){t.mute=!t.mute;c.toggle('act',t.mute);changed()}
   else if(c.contains('ts')){t.solo=!t.solo;c.toggle('act',t.solo);changed()}
-  else if(c.contains('tdel')){if(t.notes.length&&!confirm(`¿Borrar la pista «${t.name}»?`))return;
+  else if(c.contains('tdel')){if(t.notes.length&&!confirm(tt('confirmDelTrack',t.name)))return;
     pushUndo();song.tracks.splice(i,1);cur=Math.max(0,Math.min(cur,song.tracks.length-1));sel.clear();renderTracks();refreshMode();changed()}
   else if(c.contains('mini')){const x=e.offsetX/e.target.clientWidth*songEnd()*pt();sc.scrollLeft=x-sc.clientWidth/2;draw()}
 });
 function addTrack(drum){pushUndo();const i=song.tracks.length;
-  song.tracks.push({name:drum?'Batería':'Pista '+(i+1),prog:0,drum,vol:100,mute:false,solo:false,color:COLORS[i%COLORS.length],notes:[]});
+  song.tracks.push({name:drum?t('drums'):t('track')+' '+(i+1),prog:0,drum,vol:100,mute:false,solo:false,color:COLORS[i%COLORS.length],notes:[]});
   cur=i;sel.clear();renderTracks();refreshMode();changed()}
 $('#bAdd').onclick=()=>addTrack(false);
 $('#bAddDrum').onclick=()=>addTrack(true);
@@ -671,26 +766,26 @@ $('#title').oninput=e=>{song.title=e.target.value;changed()};
 $('#bpm').onchange=e=>{song.bpm=Math.max(20,Math.min(300,+e.target.value||120));e.target.value=song.bpm;restart();changed()};
 $('#num').onchange=e=>{pushUndo();song.num=+e.target.value;sizeSpacer();restart();changed()};
 $('#bars').onchange=e=>{song.bars=Math.max(1,Math.min(999,Math.round(+e.target.value)||16));e.target.value=song.bars;sizeSpacer();changed()};
-$('#bNew').onclick=()=>{if(!confirm('¿Empezar una canción nueva? Se borra la actual (podés exportarla antes).'))return;
-  pause();pushUndo();song={file:'',title:'Nueva canción',bpm:120,num:4,bars:16,tracks:[
+$('#bNew').onclick=()=>{if(!confirm(t('confirmNew')))return;
+  pause();pushUndo();song={file:'',title:t('newSong'),bpm:120,num:4,bars:16,tracks:[
     {name:'Piano',prog:0,drum:false,vol:100,mute:false,solo:false,color:COLORS[0],notes:[]}]};cur=0;playhead=0;loadUI();changed()};
 $('#bOpen').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  try{const s=importMidi(await f.arrayBuffer());if(!s.tracks.length)throw new Error('El archivo no tiene notas');
+  try{const s=importMidi(await f.arrayBuffer());if(!s.tracks.length)throw new Error(t('noNotes'));
     if(!s.title)s.title=f.name.replace(/\.midi?$/i,'');pause();pushUndo();song=s;cur=0;playhead=0;loadUI();changed()}
-  catch(err){alert('No se pudo abrir: '+err.message)}e.target.value=''};
+  catch(err){alert(t('openFail')+err.message)}e.target.value=''};
 $('#bExport').onclick=()=>{const blob=new Blob([exportMidi(song)],{type:'audio/midi'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=(song.title||'cancion').replace(/[\\/:*?"<>|]/g,'')+'.mid';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('#out').onchange=async e=>{const v=e.target.value;
   if(v==='__scan'){
     e.target.value='';
-    if(!navigator.requestMIDIAccess){alert('Este navegador no tiene Web MIDI. Probá con Chrome o Edge.');return}
+    if(!navigator.requestMIDIAccess){alert(t('noWebMidi'));return}
     try{midiAccess=await navigator.requestMIDIAccess();const outs=[...midiAccess.outputs.values()];
       const s=e.target;s.querySelectorAll('.dev').forEach(o=>o.remove());
       outs.forEach(o=>{const op=document.createElement('option');op.className='dev';op.value=o.id;op.textContent=o.name;s.insertBefore(op,s.lastElementChild)});
-      if(!outs.length)alert('No se encontró ningún dispositivo MIDI de salida.');}
-    catch(err){alert('No se pudo acceder a MIDI: '+err.message)}
+      if(!outs.length)alert(t('noMidiDev'));}
+    catch(err){alert(t('midiFail')+err.message)}
     midiOut=null;return}
   pause();midiOut=v&&midiAccess?midiAccess.outputs.get(v):null};
 
@@ -702,7 +797,7 @@ const GH_KEY='midi-github';
 let gh={owner:'luisfader',repo:'midi',branch:'main',folder:'canciones',token:''};
 try{Object.assign(gh,JSON.parse(localStorage.getItem(GH_KEY)||'{}'))}catch(e){}
 const dlg=$('#dlg');
-function toast(m){const t=$('#toast');t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>t.textContent='',5000)}
+function toast(m){const e=$('#toast');e.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>e.textContent='',5000)}
 function repoMsg(m,cls){const e=$('#repoMsg');e.textContent=m;e.className=cls||''}
 function ghPath(name){return[...gh.folder.split('/').filter(Boolean),name].map(encodeURIComponent).join('/')}
 async function ghApi(path,opt={}){
@@ -710,54 +805,53 @@ async function ghApi(path,opt={}){
   if(gh.token)h.Authorization='Bearer '+gh.token;
   return fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/${path}`,{...opt,headers:h,cache:'no-store'});
 }
-function ghError(r){return r.status===401?'El token no es válido o venció.':r.status===403?'El token no tiene permiso de escritura en este repositorio (o se alcanzó el límite de GitHub).':
-  r.status===404?'No se encontró el repositorio (o el token no tiene acceso a él).':r.status===409||r.status===422?'Conflicto: el archivo cambió mientras tanto. Probá de nuevo.':'Error de GitHub ('+r.status+').'}
+function ghError(r){return r.status===401?t('err401'):r.status===403?t('err403'):r.status===404?t('err404'):r.status===409||r.status===422?t('err409'):t('errGh',r.status)}
 function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function cleanName(n){n=(n||'').trim().replace(/[\\/:*?"<>|#%]/g,'').replace(/\s+/g,' ');if(!n)n='cancion';if(!/\.midi?$/i.test(n))n+='.mid';return n}
 function openRepo(){
   $('#repoName').textContent=`${gh.owner}/${gh.repo} · ${gh.folder||'/'}`;
   $('#fname').value=song.file||cleanName(song.title);
   ['Token','Owner','Repo','Branch','Folder'].forEach(k=>$('#gh'+k).value=gh[k.toLowerCase()]||'');
-  $('#cfg').open=!gh.token;repoMsg(gh.token?'':'Primero configurá el token de GitHub (abajo) para poder guardar.');
+  $('#cfg').open=!gh.token;repoMsg(gh.token?'':t('needToken'));
   if(!dlg.open)dlg.showModal();listRepo();
 }
 async function listRepo(){
-  const el=$('#repoList');el.innerHTML='<div class="empty">Cargando…</div>';
+  const el=$('#repoList');el.innerHTML=`<div class="empty">${t('loading')}</div>`;
   try{const r=await ghApi(`contents/${ghPath('').replace(/\/$/,'')}?ref=${encodeURIComponent(gh.branch)}`);
-    if(r.status===404){el.innerHTML='<div class="empty">Todavía no hay canciones guardadas.</div>';return}
+    if(r.status===404){el.innerHTML=`<div class="empty">${t('noSongs')}</div>`;return}
     if(!r.ok)throw new Error(ghError(r));
     const files=(await r.json()).filter(f=>f.type==='file'&&/\.midi?$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
-    if(!files.length){el.innerHTML='<div class="empty">Todavía no hay canciones guardadas.</div>';return}
+    if(!files.length){el.innerHTML=`<div class="empty">${t('noSongs')}</div>`;return}
     el.innerHTML=files.map(f=>`<div class="rf${f.name===song.file?' curf':''}"><span title="${esc(f.name)}">🎵 ${esc(f.name)}</span>`+
       `<small style="color:var(--mut)">${(f.size/1024).toFixed(1)} KB</small>`+
-      `<button data-open="${esc(f.name)}">Abrir</button><a href="${esc(f.download_url)}" download title="Descargar">⬇</a></div>`).join('');
-  }catch(err){el.innerHTML=`<div class="empty">${esc(err.message)}</div>`}
+      `<button data-open="${esc(f.name)}">${t('open')}</button><a href="${esc(f.download_url)}" download title="${t('download')}">⬇</a></div>`).join('');
+  }catch(err){el.innerHTML=`<div class="empty">${esc(err instanceof TypeError?t('netErr'):err.message)}</div>`}
 }
 async function saveRepo(){
-  if(!gh.token){$('#cfg').open=true;repoMsg('Falta el token de GitHub.','err');$('#ghToken').focus();return}
+  if(!gh.token){$('#cfg').open=true;repoMsg(t('missingToken'),'err');$('#ghToken').focus();return}
   const name=cleanName($('#fname').value);$('#fname').value=name;
-  const btn=$('#bSaveRepo');btn.disabled=true;repoMsg('Guardando…');
+  const btn=$('#bSaveRepo');btn.disabled=true;repoMsg(t('saving'));
   try{
     const path=ghPath(name);let sha;
     const g=await ghApi(`contents/${path}?ref=${encodeURIComponent(gh.branch)}`);
     if(g.ok){sha=(await g.json()).sha;
-      if(name!==song.file&&!confirm(`Ya existe «${name}» en el repositorio. ¿Reemplazarlo?`)){repoMsg('');return}}
+      if(name!==song.file&&!confirm(t('replace',name))){repoMsg('');return}}
     else if(g.status!==404)throw new Error(ghError(g));
     const r=await ghApi(`contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:(sha?'Actualizar ':'Agregar ')+name,content:b64(exportMidi(song)),branch:gh.branch,...(sha?{sha}:{})})});
     if(!r.ok)throw new Error(ghError(r));
-    song.file=name;changed();repoMsg(`Guardado en ${gh.owner}/${gh.repo}/${gh.folder?gh.folder+'/':''}${name}`,'ok');toast('☁ Guardado en el repositorio: '+name);listRepo();
-  }catch(err){repoMsg(err.message,'err')}
+    song.file=name;changed();repoMsg(t('savedIn',`${gh.owner}/${gh.repo}/${gh.folder?gh.folder+'/':''}${name}`),'ok');toast(t('savedToast',name));listRepo();
+  }catch(err){repoMsg(err instanceof TypeError?t('netErr'):err.message,'err')}
   finally{btn.disabled=false}
 }
 async function openFromRepo(name){
-  repoMsg('Abriendo…');
+  repoMsg(t('opening'));
   try{const r=await ghApi(`contents/${ghPath(name)}?ref=${encodeURIComponent(gh.branch)}`,{headers:{'Accept':'application/vnd.github.raw'}});
     if(!r.ok)throw new Error(ghError(r));
-    const s=importMidi(await r.arrayBuffer());if(!s.tracks.length)throw new Error('El archivo no tiene notas');
+    const s=importMidi(await r.arrayBuffer());if(!s.tracks.length)throw new Error(t('noNotes'));
     if(!s.title)s.title=name.replace(/\.midi?$/i,'');s.file=name;
-    pause();pushUndo();song=s;cur=0;playhead=0;loadUI();changed();dlg.close();toast('Abierto desde el repositorio: '+name);
-  }catch(err){repoMsg(err.message,'err')}
+    pause();pushUndo();song=s;cur=0;playhead=0;loadUI();changed();dlg.close();toast(t('openedToast',name));
+  }catch(err){repoMsg(err instanceof TypeError?t('netErr'):err.message,'err')}
 }
 $('#bRepo').onclick=openRepo;
 $('#dlgClose').onclick=()=>dlg.close();
@@ -767,13 +861,25 @@ $('#repoList').addEventListener('click',e=>{const b=e.target.closest('[data-open
 $('#bCfgSave').onclick=()=>{gh.token=$('#ghToken').value.trim();gh.owner=$('#ghOwner').value.trim()||'luisfader';gh.repo=$('#ghRepo').value.trim()||'midi';
   gh.branch=$('#ghBranch').value.trim()||'main';gh.folder=$('#ghFolder').value.trim().replace(/^\/+|\/+$/g,'');
   try{localStorage.setItem(GH_KEY,JSON.stringify(gh))}catch(e){}
-  $('#repoName').textContent=`${gh.owner}/${gh.repo} · ${gh.folder||'/'}`;repoMsg('Configuración guardada.','ok');listRepo()};
-$('#bCfgForget').onclick=()=>{gh.token='';$('#ghToken').value='';try{localStorage.setItem(GH_KEY,JSON.stringify(gh))}catch(e){}repoMsg('Token borrado de este navegador.','ok')};
+  $('#repoName').textContent=`${gh.owner}/${gh.repo} · ${gh.folder||'/'}`;repoMsg(t('cfgSaved'),'ok');listRepo()};
+$('#bCfgForget').onclick=()=>{gh.token='';$('#ghToken').value='';try{localStorage.setItem(GH_KEY,JSON.stringify(gh))}catch(e){}repoMsg(t('tokenDeleted'),'ok')};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();openRepo()}});
+
+
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t('appTitle');$('#lang').value=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);e.textContent=e.dataset.i==='appTitle'?'♪ '+v:v});
+  document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
+  if(song){renderTracks();draw()}
+  if($('#dlg').open)listRepo();
+}
+$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('midi-lang',lang)}catch(err){}applyLang()};
 
 /* ---------- Inicio ---------- */
 try{const s=localStorage.getItem(KEY);song=s?JSON.parse(s):demoSong()}catch(e){song=demoSong()}
 if(!song||!Array.isArray(song.tracks))song=demoSong();
+applyLang();
 loadUI();
 new ResizeObserver(fit).observe(sc);
 addEventListener('resize',()=>drawMinis());

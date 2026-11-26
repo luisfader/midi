@@ -1,8 +1,11 @@
-# Midi
+# Luis Fader Música Compositor
+
+*Luis Fader Music Composer · Luis Fader Музыка Композитор · Luis Fader Musica Compositore*
 
 Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas, editor de piano roll, reproducción y exportación a `.mid`.
 
 - Lápiz, selección y goma; cuadrícula y duración de nota ajustables; velocidad por nota.
+- Interfaz en español, inglés, ruso e italiano (se elige arriba a la derecha).
 - 128 instrumentos General MIDI.
 - Pistas de batería (canal 10) con un carril por instrumento: bombo, redoblante, hi-hats, toms, platillos y percusión latina.
 - Abre y exporta archivos `.mid` (formato 1).
