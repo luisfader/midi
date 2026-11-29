@@ -10,7 +10,10 @@ Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas,
 - Pistas de batería (canal 10) con un carril por instrumento: bombo, redoblante, hi-hats, toms, platillos y percusión latina.
 - Abre archivos `.mid` y descarga la canción como `.mid` o `.wav`.
 - Privacidad: la canción se guarda solo en el navegador de cada persona; nada se sube a ningún servidor.
-- Suena con un SoundFont General MIDI real (`sonidos/TimGM6mb.sf2`, GPL-2, ver `sonidos/LICENCIA.txt`) con reverb; se puede cargar cualquier SoundFont `.sf2` propio.
+- Suena con SoundFonts General MIDI reales, con reverb:
+  - **GeneralUser GS v2.0.3** de S. Christian Collins (`sonidos/GeneralUser-GS.sf2`, 31 MB, alta calidad; licencia en `sonidos/GeneralUser-GS-LICENSE.txt`, más información en https://schristiancollins.com/generaluser.php).
+  - **TimGM6mb** (`sonidos/TimGM6mb.sf2`, 6 MB, liviano; GPL-2, ver `sonidos/LICENCIA.txt`).
+  - También se puede cargar cualquier SoundFont `.sf2` propio.
 - También puede sonar por un dispositivo MIDI externo (Web MIDI, Chrome/Edge).
 
 Es un único archivo, `index.html`; con GitHub Pages activado queda en `https://luisfader.github.io/midi/`.
