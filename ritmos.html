@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E2A33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LF Música">
 <title>Luis Fader Música Ritmos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +112,15 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;background:#0F2730}
   .rh .nm{font-size:12.5px}
   .priv span{display:none}
 }
+
+dialog.dlg{background:var(--lagoon-2);color:var(--ivory);border:1px solid var(--edge);border-radius:14px;width:min(460px,92vw);padding:18px 20px}
+dialog.dlg::backdrop{background:rgba(5,18,23,.6)}
+dialog.dlg h3{margin:0 0 10px;font:500 20px/1.2 var(--serif)}
+dialog.dlg p{margin:0 0 16px;line-height:1.55;color:var(--ivory)}
+dialog.dlg b{color:var(--gold-soft);font-weight:600}
+dialog.dlg form{display:flex;justify-content:flex-end}
+#bInstall[hidden]{display:none!important}
+@media (max-width:760px){#bInstall{order:2}#bInstall .lbl{display:none}}
 </style>
 </head>
 <body>
@@ -125,6 +141,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;background:#0F2730}
   </div>
   <span class="sp"></span>
   <select id="lang" class="opt" title="Idioma / Language / Язык / Lingua"><option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option><option value="it">Italiano</option></select>
+<button id="bInstall" class="btn" hidden data-it="installT"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M10 18.5h4"/></svg><span class="lbl" data-i="install">Instalar</span></button>
   <button id="bMenu" class="btn ib" data-it="menuT"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
@@ -157,6 +174,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;background:#0F2730}
   <span class="priv"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i="privacy">Tus ritmos se guardan solo en este navegador.</span></span>
 </footer>
 
+<dialog id="dlgInstall" class="dlg"><h3 data-i="iosTitle">Instalar la aplicación</h3><p data-ih="iosSteps"></p><form method="dialog"><button class="btn act" data-i="ok">Entendido</button></form></dialog>
 <script src="motor-sonido.js"></script>
 <script>
 "use strict";
@@ -166,7 +184,7 @@ const PPQ=96,KEY='midi-fader-ritmos';
 
 /* ---------- Idiomas ---------- */
 const T={
-es:{appSub:'Música Ritmos',appTitle:'Luis Fader Música Ritmos',navComposer:'Compositor',navRhythms:'Ritmos',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',posL:'patrón compás.tiempo',
+es:{install:'Instalar',installT:'Instalar la aplicación en este dispositivo (funciona sin internet)',offlineReady:'Listo: la aplicación ya funciona sin internet',installed:'Aplicación instalada',iosTitle:'Instalar la aplicación',iosSteps:'<b>iPhone o iPad (Safari):</b> tocá el botón Compartir y elegí «Agregar a inicio».<br><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación».<br><b>Computadora (Chrome o Edge):</b> el ícono de instalar en la barra de direcciones, o menú ⋮ → «Instalar Luis Fader Música».',ok:'Entendido',appSub:'Música Ritmos',appTitle:'Luis Fader Música Ritmos',navComposer:'Compositor',navRhythms:'Ritmos',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',posL:'patrón compás.tiempo',
  tempo:'Tempo',swing:'Swing',beats:'Tiempos',sub:'División',sub2:'corcheas',sub3:'tresillos',sub4:'semicorcheas',bars:'Compases',menuT:'Más opciones',
  chain:'Encadenar',chainT:'Tocar los patrones con golpes uno tras otro (A → B → C → D)',copyPatT:'Copiar este patrón al siguiente',clearT:'Borrar este patrón',undoT:'Deshacer (Ctrl+Z)',
  style:'Estilo',kit:'Kit',sound:'Sonido',reverb:'Reverb',bankGU:'GeneralUser GS — alta calidad',bankTim:'TimGM6mb — liviano',
@@ -177,7 +195,7 @@ es:{appSub:'Música Ritmos',appTitle:'Luis Fader Música Ritmos',navComposer:'Co
  confirmPreset:'¿Reemplazar los patrones actuales por este estilo?',confirmClear:'¿Borrar todos los golpes del patrón ',sent:'Ritmo enviado al compositor',
  rhythmTrack:'Ritmo',copied:p=>`Patrón copiado a ${p}`,emptyAll:'No hay golpes para exportar.',
  groupRap:'Rap misterioso (Ondas de amor)',groupOther:'Otros estilos',scrGroup:'Scratches de DJ',drumGroup:'Percusión',scr:['Scratch: bebé','Scratch: chirp','Scratch: transformer','Scratch: scribble','Scratch: tear','Scratch: rebobinado','Scratch: flare'],presets:{rapscratch:'Rap misterioso: con scratches',rapboom:'Rap misterioso: boom bap',raptrap:'Rap misterioso: trap lento',raphalf:'Rap misterioso: medio tiempo oscuro',rapdrill:'Rap misterioso: drill',raplove:'Rap misterioso: romántico',rock:'Rock',pop:'Pop',funk:'Funk',disco:'Disco',hiphop:'Hip-hop',reggaeton:'Reggaetón',bossa:'Bossa nova',cumbia:'Cumbia',salsa:'Salsa (clave 2-3)',vals:'Vals (3/4)',chacarera:'Chacarera (6/8)',milonga:'Milonga',shuffle:'Shuffle / blues'}},
-en:{appSub:'Music Rhythms',appTitle:'Luis Fader Music Rhythms',navComposer:'Composer',navRhythms:'Rhythms',playPause:'Play / Pause (Space)',stop:'Stop',posL:'pattern bar.beat',
+en:{install:'Install',installT:'Install the app on this device (works offline)',offlineReady:'Done: the app now works offline',installed:'App installed',iosTitle:'Install the app',iosSteps:'<b>iPhone or iPad (Safari):</b> tap the Share button and choose “Add to Home Screen”.<br><b>Android (Chrome):</b> menu ⋮ → “Install app”.<br><b>Computer (Chrome or Edge):</b> the install icon in the address bar, or menu ⋮ → “Install Luis Fader Música”.',ok:'Got it',appSub:'Music Rhythms',appTitle:'Luis Fader Music Rhythms',navComposer:'Composer',navRhythms:'Rhythms',playPause:'Play / Pause (Space)',stop:'Stop',posL:'pattern bar.beat',
  tempo:'Tempo',swing:'Swing',beats:'Beats',sub:'Division',sub2:'eighths',sub3:'triplets',sub4:'sixteenths',bars:'Bars',menuT:'More options',
  chain:'Chain',chainT:'Play the patterns that have hits one after another (A → B → C → D)',copyPatT:'Copy this pattern to the next one',clearT:'Clear this pattern',undoT:'Undo (Ctrl+Z)',
  style:'Style',kit:'Kit',sound:'Sound',reverb:'Reverb',bankGU:'GeneralUser GS — high quality',bankTim:'TimGM6mb — light',
@@ -188,7 +206,7 @@ en:{appSub:'Music Rhythms',appTitle:'Luis Fader Music Rhythms',navComposer:'Comp
  confirmPreset:'Replace the current patterns with this style?',confirmClear:'Clear all hits in pattern ',sent:'Rhythm sent to the composer',
  rhythmTrack:'Rhythm',copied:p=>`Pattern copied to ${p}`,emptyAll:'There are no hits to export.',
  groupRap:'Mysterious rap (Ondas de amor)',groupOther:'Other styles',scrGroup:'DJ scratches',drumGroup:'Percussion',scr:['Scratch: baby','Scratch: chirp','Scratch: transformer','Scratch: scribble','Scratch: tear','Scratch: rewind','Scratch: flare'],presets:{rapscratch:'Mysterious rap: with scratches',rapboom:'Mysterious rap: boom bap',raptrap:'Mysterious rap: slow trap',raphalf:'Mysterious rap: dark half-time',rapdrill:'Mysterious rap: drill',raplove:'Mysterious rap: romantic',rock:'Rock',pop:'Pop',funk:'Funk',disco:'Disco',hiphop:'Hip-hop',reggaeton:'Reggaeton',bossa:'Bossa nova',cumbia:'Cumbia',salsa:'Salsa (2-3 clave)',vals:'Waltz (3/4)',chacarera:'Chacarera (6/8)',milonga:'Milonga',shuffle:'Shuffle / blues'}},
-ru:{appSub:'Музыка Ритмы',appTitle:'Luis Fader Музыка Ритмы',navComposer:'Композитор',navRhythms:'Ритмы',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',posL:'паттерн такт.доля',
+ru:{install:'Установить',installT:'Установить приложение на это устройство (работает без интернета)',offlineReady:'Готово: приложение теперь работает без интернета',installed:'Приложение установлено',iosTitle:'Установить приложение',iosSteps:'<b>iPhone или iPad (Safari):</b> нажмите «Поделиться» и выберите «На экран «Домой»».<br><b>Android (Chrome):</b> меню ⋮ → «Установить приложение».<br><b>Компьютер (Chrome или Edge):</b> значок установки в адресной строке или меню ⋮ → «Установить Luis Fader Música».',ok:'Понятно',appSub:'Музыка Ритмы',appTitle:'Luis Fader Музыка Ритмы',navComposer:'Композитор',navRhythms:'Ритмы',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',posL:'паттерн такт.доля',
  tempo:'Темп',swing:'Свинг',beats:'Доли',sub:'Деление',sub2:'восьмые',sub3:'триоли',sub4:'шестнадцатые',bars:'Такты',menuT:'Ещё',
  chain:'Цепочка',chainT:'Играть паттерны с ударами друг за другом (A → B → C → D)',copyPatT:'Скопировать паттерн в следующий',clearT:'Очистить паттерн',undoT:'Отменить (Ctrl+Z)',
  style:'Стиль',kit:'Набор',sound:'Звук',reverb:'Реверб',bankGU:'GeneralUser GS — высокое качество',bankTim:'TimGM6mb — лёгкий',
@@ -199,7 +217,7 @@ ru:{appSub:'Музыка Ритмы',appTitle:'Luis Fader Музыка Ритм�
  confirmPreset:'Заменить текущие паттерны этим стилем?',confirmClear:'Очистить все удары паттерна ',sent:'Ритм отправлен в композитор',
  rhythmTrack:'Ритм',copied:p=>`Паттерн скопирован в ${p}`,emptyAll:'Нет ударов для экспорта.',
  groupRap:'Таинственный рэп (Ondas de amor)',groupOther:'Другие стили',scrGroup:'Скретчи диджея',drumGroup:'Ударные',scr:['Скретч: бэби','Скретч: чирп','Скретч: трансформер','Скретч: скрибл','Скретч: тир','Скретч: перемотка','Скретч: флэр'],presets:{rapscratch:'Таинственный рэп: со скретчами',rapboom:'Таинственный рэп: бум-бэп',raptrap:'Таинственный рэп: медленный трэп',raphalf:'Таинственный рэп: тёмный халф-тайм',rapdrill:'Таинственный рэп: дрилл',raplove:'Таинственный рэп: романтический',rock:'Рок',pop:'Поп',funk:'Фанк',disco:'Диско',hiphop:'Хип-хоп',reggaeton:'Реггетон',bossa:'Босса-нова',cumbia:'Кумбия',salsa:'Сальса (клаве 2-3)',vals:'Вальс (3/4)',chacarera:'Чакарера (6/8)',milonga:'Милонга',shuffle:'Шаффл / блюз'}},
-it:{appSub:'Musica Ritmi',appTitle:'Luis Fader Musica Ritmi',navComposer:'Compositore',navRhythms:'Ritmi',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',posL:'pattern battuta.tempo',
+it:{install:'Installa',installT:'Installa l’app su questo dispositivo (funziona senza internet)',offlineReady:'Fatto: l’app ora funziona senza internet',installed:'App installata',iosTitle:'Installa l’app',iosSteps:'<b>iPhone o iPad (Safari):</b> tocca il pulsante Condividi e scegli «Aggiungi alla schermata Home».<br><b>Android (Chrome):</b> menu ⋮ → «Installa app».<br><b>Computer (Chrome o Edge):</b> l’icona di installazione nella barra degli indirizzi, oppure menu ⋮ → «Installa Luis Fader Música».',ok:'Ho capito',appSub:'Musica Ritmi',appTitle:'Luis Fader Musica Ritmi',navComposer:'Compositore',navRhythms:'Ritmi',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',posL:'pattern battuta.tempo',
  tempo:'Tempo',swing:'Swing',beats:'Movimenti',sub:'Suddivisione',sub2:'crome',sub3:'terzine',sub4:'semicrome',bars:'Battute',menuT:'Altre opzioni',
  chain:'Concatena',chainT:'Suona i pattern con colpi uno dopo l’altro (A → B → C → D)',copyPatT:'Copia questo pattern nel successivo',clearT:'Cancella questo pattern',undoT:'Annulla (Ctrl+Z)',
  style:'Stile',kit:'Kit',sound:'Suono',reverb:'Riverbero',bankGU:'GeneralUser GS — alta qualità',bankTim:'TimGM6mb — leggero',
@@ -419,6 +437,7 @@ function applyLang(){
   document.documentElement.lang=lang;document.title=t('appTitle');$('#lang').value=lang;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
   fillAddRow();fillPresets();renderGrid();
 }
 $('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('midi-lang',lang)}catch(err){}applyLang()};
@@ -501,5 +520,6 @@ $('#bSend').onclick=()=>{
 applyLang();loadUI();
 loadBank(R.sound||'gu');
 </script>
+<script src="instalar.js"></script>
 </body>
 </html>

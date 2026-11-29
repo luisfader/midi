@@ -9,6 +9,7 @@ Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas,
 - Dos formas de escribir: **piano roll** y **partitura** (pentagrama doble, clave de sol, de fa o de percusión según el instrumento; tonalidad, figuras con puntillo y tresillo, alteraciones, ligaduras y silencios automáticos).
 - La canción no tiene un largo fijo: el editor se sigue extendiendo y la canción crece sola al escribir más allá del final.
 - **Ritmos** (`ritmos.html`): caja de ritmos por pasos con los kits de batería de GeneralUser GS (Standard, Room, Power, Electronic, 808/909, Dance, Jazz, Brush, Orquestal, SFX), 4 patrones encadenables, swing, acentos, estilos de ejemplo (rock, funk, bossa nova, cumbia, salsa, chacarera, milonga…), descarga en .mid/.wav y envío directo al compositor como pista de batería.
+- **Se puede instalar como aplicación** (PWA) en el celular o la computadora, con su ícono y su propia ventana, y funciona **sin internet**: la página, la fuente de la partitura y los dos bancos de sonido quedan guardados en el dispositivo.
 - 128 instrumentos General MIDI.
 - Pistas de batería (canal 10) con un carril por instrumento: bombo, redoblante, hi-hats, toms, platillos y percusión latina.
 - Abre archivos `.mid` y descarga la canción como `.mid` o `.wav`.
