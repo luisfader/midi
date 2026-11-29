@@ -6,6 +6,8 @@ Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas,
 
 - Lápiz, selección y goma; cuadrícula y duración de nota ajustables; velocidad por nota.
 - Interfaz en español, inglés, ruso e italiano (se elige arriba a la derecha).
+- Dos formas de escribir: **piano roll** y **partitura** (pentagrama doble, clave de sol, de fa o de percusión según el instrumento; tonalidad, figuras con puntillo y tresillo, alteraciones, ligaduras y silencios automáticos).
+- La canción no tiene un largo fijo: el editor se sigue extendiendo y la canción crece sola al escribir más allá del final.
 - 128 instrumentos General MIDI.
 - Pistas de batería (canal 10) con un carril por instrumento: bombo, redoblante, hi-hats, toms, platillos y percusión latina.
 - Abre archivos `.mid` y descarga la canción como `.mid` o `.wav`.
@@ -17,3 +19,5 @@ Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas,
 - También puede sonar por un dispositivo MIDI externo (Web MIDI, Chrome/Edge).
 
 Es un único archivo, `index.html`; con GitHub Pages activado queda en `https://luisfader.github.io/midi/`.
+
+La partitura se dibuja con la fuente musical **Bravura** de Steinberg (`fuentes/Bravura.woff2`, SIL Open Font License 1.1, ver `fuentes/Bravura-LICENSE.txt`).
