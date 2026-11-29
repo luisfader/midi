@@ -201,8 +201,51 @@ function makeChain(C,dest,rev=.22){
 const KITS=[[0,'Standard 1'],[1,'Standard 2'],[2,'Standard 3'],[8,'Room'],[16,'Power'],[24,'Electronic'],[25,'808/909'],[26,'Dance'],[32,'Jazz'],[40,'Brush'],[48,'Orchestral'],[56,'SFX']];
 
 // Nombres de los sonidos de percusión General MIDI (35–81) en los cuatro idiomas
-const DRUM_ES={35:'Bombo 2',36:'Bombo',37:'Aro (rimshot)',38:'Redoblante',39:'Palmas',40:'Redoblante 2',41:'Tom de piso grave',42:'Hi-hat cerrado',43:'Tom de piso',44:'Hi-hat pedal',45:'Tom grave',46:'Hi-hat abierto',47:'Tom medio',48:'Tom medio agudo',49:'Crash',50:'Tom agudo',51:'Ride',52:'China',53:'Campana del ride',54:'Pandereta',55:'Splash',56:'Cencerro',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongó agudo',61:'Bongó grave',62:'Conga apagada',63:'Conga aguda',64:'Conga grave',65:'Timbal agudo',66:'Timbal grave',67:'Agogó agudo',68:'Agogó grave',69:'Cabasa',70:'Maracas',71:'Silbato corto',72:'Silbato largo',73:'Güiro corto',74:'Güiro largo',75:'Claves',76:'Wood block agudo',77:'Wood block grave',78:'Cuíca apagada',79:'Cuíca abierta',80:'Triángulo apagado',81:'Triángulo abierto'};
+const DRUM_ES={27:'Q agudo',28:'Slap',29:'Scratch (empuje)',30:'Scratch (tirón)',31:'Baquetas',32:'Clic cuadrado',33:'Clic de metrónomo',34:'Campana de metrónomo',35:'Bombo 2',36:'Bombo',37:'Aro (rimshot)',38:'Redoblante',39:'Palmas',40:'Redoblante 2',41:'Tom de piso grave',42:'Hi-hat cerrado',43:'Tom de piso',44:'Hi-hat pedal',45:'Tom grave',46:'Hi-hat abierto',47:'Tom medio',48:'Tom medio agudo',49:'Crash',50:'Tom agudo',51:'Ride',52:'China',53:'Campana del ride',54:'Pandereta',55:'Splash',56:'Cencerro',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongó agudo',61:'Bongó grave',62:'Conga apagada',63:'Conga aguda',64:'Conga grave',65:'Timbal agudo',66:'Timbal grave',67:'Agogó agudo',68:'Agogó grave',69:'Cabasa',70:'Maracas',71:'Silbato corto',72:'Silbato largo',73:'Güiro corto',74:'Güiro largo',75:'Claves',76:'Wood block agudo',77:'Wood block grave',78:'Cuíca apagada',79:'Cuíca abierta',80:'Triángulo apagado',81:'Triángulo abierto'};
 const DRUMS={es:DRUM_ES,
-en:{35:'Acoustic Bass Drum',36:'Bass Drum',37:'Side Stick',38:'Snare',39:'Hand Clap',40:'Electric Snare',41:'Low Floor Tom',42:'Closed Hi-Hat',43:'High Floor Tom',44:'Pedal Hi-Hat',45:'Low Tom',46:'Open Hi-Hat',47:'Low-Mid Tom',48:'Hi-Mid Tom',49:'Crash Cymbal',50:'High Tom',51:'Ride Cymbal',52:'China Cymbal',53:'Ride Bell',54:'Tambourine',55:'Splash Cymbal',56:'Cowbell',57:'Crash Cymbal 2',58:'Vibraslap',59:'Ride Cymbal 2',60:'Hi Bongo',61:'Low Bongo',62:'Mute Hi Conga',63:'Open Hi Conga',64:'Low Conga',65:'High Timbale',66:'Low Timbale',67:'High Agogo',68:'Low Agogo',69:'Cabasa',70:'Maracas',71:'Short Whistle',72:'Long Whistle',73:'Short Guiro',74:'Long Guiro',75:'Claves',76:'Hi Wood Block',77:'Low Wood Block',78:'Mute Cuica',79:'Open Cuica',80:'Mute Triangle',81:'Open Triangle'},
-ru:{35:'Бочка 2',36:'Бочка',37:'Римшот',38:'Малый барабан',39:'Хлопок',40:'Малый барабан 2',41:'Напольный том низк.',42:'Хай-хэт закрытый',43:'Напольный том',44:'Хай-хэт педаль',45:'Том низкий',46:'Хай-хэт открытый',47:'Том средний',48:'Том средне-высокий',49:'Крэш',50:'Том высокий',51:'Райд',52:'Чайна',53:'Колокол райда',54:'Бубен',55:'Сплэш',56:'Ковбелл',57:'Крэш 2',58:'Вибраслэп',59:'Райд 2',60:'Бонго высокий',61:'Бонго низкий',62:'Конга приглушённая',63:'Конга высокая',64:'Конга низкая',65:'Тимбале высокий',66:'Тимбале низкий',67:'Агого высокий',68:'Агого низкий',69:'Кабаса',70:'Маракасы',71:'Свисток короткий',72:'Свисток длинный',73:'Гуиро короткий',74:'Гуиро длинный',75:'Клавес',76:'Вуд-блок высокий',77:'Вуд-блок низкий',78:'Куика приглушённая',79:'Куика открытая',80:'Треугольник приглуш.',81:'Треугольник открытый'},
-it:{35:'Grancassa 2',36:'Grancassa',37:'Rimshot',38:'Rullante',39:'Battito di mani',40:'Rullante 2',41:'Timpano basso',42:'Charleston chiuso',43:'Timpano',44:'Charleston a pedale',45:'Tom basso',46:'Charleston aperto',47:'Tom medio',48:'Tom medio-alto',49:'Crash',50:'Tom alto',51:'Ride',52:'China',53:'Campana del ride',54:'Tamburello',55:'Splash',56:'Campanaccio',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongo alto',61:'Bongo basso',62:'Conga smorzata',63:'Conga alta',64:'Conga bassa',65:'Timbale alto',66:'Timbale basso',67:'Agogô alto',68:'Agogô basso',69:'Cabasa',70:'Maracas',71:'Fischietto corto',72:'Fischietto lungo',73:'Güiro corto',74:'Güiro lungo',75:'Claves',76:'Woodblock alto',77:'Woodblock basso',78:'Cuíca smorzata',79:'Cuíca aperta',80:'Triangolo smorzato',81:'Triangolo aperto'}};
+en:{27:'High Q',28:'Slap',29:'Scratch push',30:'Scratch pull',31:'Sticks',32:'Square click',33:'Metronome click',34:'Metronome bell',35:'Acoustic Bass Drum',36:'Bass Drum',37:'Side Stick',38:'Snare',39:'Hand Clap',40:'Electric Snare',41:'Low Floor Tom',42:'Closed Hi-Hat',43:'High Floor Tom',44:'Pedal Hi-Hat',45:'Low Tom',46:'Open Hi-Hat',47:'Low-Mid Tom',48:'Hi-Mid Tom',49:'Crash Cymbal',50:'High Tom',51:'Ride Cymbal',52:'China Cymbal',53:'Ride Bell',54:'Tambourine',55:'Splash Cymbal',56:'Cowbell',57:'Crash Cymbal 2',58:'Vibraslap',59:'Ride Cymbal 2',60:'Hi Bongo',61:'Low Bongo',62:'Mute Hi Conga',63:'Open Hi Conga',64:'Low Conga',65:'High Timbale',66:'Low Timbale',67:'High Agogo',68:'Low Agogo',69:'Cabasa',70:'Maracas',71:'Short Whistle',72:'Long Whistle',73:'Short Guiro',74:'Long Guiro',75:'Claves',76:'Hi Wood Block',77:'Low Wood Block',78:'Mute Cuica',79:'Open Cuica',80:'Mute Triangle',81:'Open Triangle'},
+ru:{27:'High Q',28:'Шлепок',29:'Скретч (вперёд)',30:'Скретч (назад)',31:'Палочки',32:'Квадратный щелчок',33:'Щелчок метронома',34:'Колокольчик метронома',35:'Бочка 2',36:'Бочка',37:'Римшот',38:'Малый барабан',39:'Хлопок',40:'Малый барабан 2',41:'Напольный том низк.',42:'Хай-хэт закрытый',43:'Напольный том',44:'Хай-хэт педаль',45:'Том низкий',46:'Хай-хэт открытый',47:'Том средний',48:'Том средне-высокий',49:'Крэш',50:'Том высокий',51:'Райд',52:'Чайна',53:'Колокол райда',54:'Бубен',55:'Сплэш',56:'Ковбелл',57:'Крэш 2',58:'Вибраслэп',59:'Райд 2',60:'Бонго высокий',61:'Бонго низкий',62:'Конга приглушённая',63:'Конга высокая',64:'Конга низкая',65:'Тимбале высокий',66:'Тимбале низкий',67:'Агого высокий',68:'Агого низкий',69:'Кабаса',70:'Маракасы',71:'Свисток короткий',72:'Свисток длинный',73:'Гуиро короткий',74:'Гуиро длинный',75:'Клавес',76:'Вуд-блок высокий',77:'Вуд-блок низкий',78:'Куика приглушённая',79:'Куика открытая',80:'Треугольник приглуш.',81:'Треугольник открытый'},
+it:{27:'High Q',28:'Slap',29:'Scratch (spinta)',30:'Scratch (tiro)',31:'Bacchette',32:'Click quadrato',33:'Click del metronomo',34:'Campanello del metronomo',35:'Grancassa 2',36:'Grancassa',37:'Rimshot',38:'Rullante',39:'Battito di mani',40:'Rullante 2',41:'Timpano basso',42:'Charleston chiuso',43:'Timpano',44:'Charleston a pedale',45:'Tom basso',46:'Charleston aperto',47:'Tom medio',48:'Tom medio-alto',49:'Crash',50:'Tom alto',51:'Ride',52:'China',53:'Campana del ride',54:'Tamburello',55:'Splash',56:'Campanaccio',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongo alto',61:'Bongo basso',62:'Conga smorzata',63:'Conga alta',64:'Conga bassa',65:'Timbale alto',66:'Timbale basso',67:'Agogô alto',68:'Agogô basso',69:'Cabasa',70:'Maracas',71:'Fischietto corto',72:'Fischietto lungo',73:'Güiro corto',74:'Güiro lungo',75:'Claves',76:'Woodblock alto',77:'Woodblock basso',78:'Cuíca smorzata',79:'Cuíca aperta',80:'Triangolo smorzato',81:'Triangolo aperto'}};
+
+/* ---------- Scratches de tocadiscos ----------
+   Se generan "raspando" una muestra del banco: la posición del disco sigue un gesto de la mano,
+   el tono cambia con la velocidad y el sonido se apaga cuando el disco se frena. */
+const SCRATCHES=[
+  {id:'baby',src:'ahh',D:.36,pos:(t,D)=>.16*Math.sin(Math.PI*t/D)},
+  {id:'chirp',src:'ahh',D:.30,pos:(t,D)=>.14*Math.sin(Math.PI*t/D),gain:(t,D)=>t<D*.46?1:0},
+  {id:'transformer',src:'hit',D:.56,pos:(t,D)=>.26*t/D,gain:t=>Math.floor(t*24)%2===0?1:0},
+  {id:'scribble',src:'ahh',D:.42,pos:(t,D)=>.08+.022*Math.sin(2*Math.PI*28*t)+.05*t/D},
+  {id:'tear',src:'ahh',D:.45,pos:(t,D)=>{const f=t/D;return .22*(f<.33?f/.33*.45:f<.5?.45:.45+(f-.5)/.5*.55)}},
+  {id:'rewind',src:'ahh',D:.50,pos:(t,D)=>.5*(1-Math.pow(t/D,1.6))},
+  {id:'flare',src:'hit',D:.40,pos:(t,D)=>.18*Math.sin(Math.PI*t/D),gain:(t,D)=>{const f=t/D;return (f>.16&&f<.24)||(f>.34&&f<.42)?0:1}}
+];
+const SCRATCH_BASE=200;                       // números de fila propios (fuera del rango MIDI)
+const SCRATCH_MIDI=[29,30,29,30,29,30,29];    // a qué nota GS se exportan (empuje / tirón)
+function scratchSource(sf,which){
+  const key=which==='hit'?'_srcHit':'_srcAhh';if(sf[key])return sf[key];
+  const regs=which==='hit'?sfRegions(sf,0,55,60,100):sfRegions(sf,0,52,64,100);
+  const r=regs[regs.length-1]||regs[0];if(!r)return null;
+  const s=sf.shdr[r.s],n=s.end-s.start,d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=sf.data[s.start+i]/32768;
+  const mode=r.g[54]&3;return sf[key]={d,rate:s.rate||44100,ls:s.ls-s.start,le:s.le-s.start,loop:mode===1||mode===3};
+}
+function scratchBuffer(sf,idx){
+  if(!sf._scr)sf._scr={};if(sf._scr[idx])return sf._scr[idx];
+  const S=SCRATCHES[idx],src=scratchSource(sf,S.src);if(!src)return null;
+  const sr=44100,n=Math.ceil(S.D*sr),out=new Float32Array(n),D=S.D;
+  const read=p=>{if(p<0)p=0;if(src.loop&&p>=src.le&&src.le>src.ls)p=src.ls+((p-src.ls)%(src.le-src.ls));
+    const i=Math.floor(p),f=p-i;if(i+1>=src.d.length)return 0;return src.d[i]*(1-f)+src.d[i+1]*f};
+  let peak=1e-6,gs=0;
+  for(let i=0;i<n;i++){const t=i/sr,p=S.pos(t,D),v=(S.pos(Math.min(D,t+1/sr),D)-p)*sr;
+    const g=S.gain?S.gain(t,D):1;gs+=((g)-gs)*.08;                    // fader suavizado (sin clics)
+    const amp=Math.pow(Math.min(1,Math.abs(v)/.25),.7)*gs;            // disco quieto = silencio
+    const x=read(p*src.rate+.02*src.rate)*amp;out[i]=x;peak=Math.max(peak,Math.abs(x))}
+  const fade=Math.floor(sr*.004);for(let i=0;i<fade;i++){out[i]*=i/fade;out[n-1-i]*=i/fade}
+  const buf=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1}),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++)ch[i]=out[i]/peak*.9;
+  return sf._scr[idx]=buf;
+}
+function playScratch(sf,idx,v,when,dest,vol=100){
+  const buf=scratchBuffer(sf,idx);if(!buf)return;const C=dest.context;
+  const src=C.createBufferSource(),g=C.createGain();src.buffer=buf;
+  g.gain.value=.75*Math.pow(v/127,1.3)*(vol/127)**2;src.connect(g);g.connect(dest);src.start(when);
+}
