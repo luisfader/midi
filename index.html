@@ -55,6 +55,9 @@ input[type=range]{accent-color:var(--gold);height:20px;margin:0}
 .brand{display:flex;flex-direction:column;line-height:1.05;flex:none;white-space:nowrap}
 .brand b{font:500 22px/1 var(--serif);letter-spacing:-.01em;color:var(--ivory)}
 .brand span{font:italic 400 14px/1.2 var(--serif);color:var(--gold-soft);margin-top:3px}
+.nav{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--lagoon-2);border:1px solid var(--edge)}
+.nav a{padding:6px 12px;border-radius:8px;color:var(--mist);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--ivory)}.nav a.on{background:var(--lagoon-3);color:var(--ivory)}
 .transport{display:flex;align-items:center;gap:6px;padding-left:18px;border-left:1px solid var(--edge)}
 .play{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--lagoon);display:grid;place-items:center;cursor:pointer;
   box-shadow:0 0 0 4px rgba(212,168,75,.16)}
@@ -140,7 +143,8 @@ body:not(.score) .scoreonly{display:none!important}
   #bMenu{display:inline-flex}
   body.menu #bMenu{background:var(--gold);color:var(--lagoon)}
   .top{gap:10px;padding:8px 10px}
-  .brand{flex-basis:100%;flex-direction:row;align-items:baseline;gap:8px}
+  .brand{flex-direction:row;align-items:baseline;gap:8px;flex:1}
+  .nav{order:0}.nav a{padding:5px 9px;font-size:13px}
   .brand b{font-size:18px}.brand span{font-size:13px;margin:0}
   .transport{padding-left:0;border-left:0;flex:1}
   .play{width:42px;height:42px}
@@ -177,6 +181,7 @@ body:not(.score) .scoreonly{display:none!important}
 <body>
 <header class="top">
   <div class="brand"><b>Luis Fader</b><span data-i="appSub">Música Compositor</span></div>
+  <nav class="nav"><a href="./" class="on" data-i="navComposer">Compositor</a><a href="ritmos.html" data-i="navRhythms">Ritmos</a></nav>
   <div class="transport">
     <button id="bStart" class="btn ib ghost" data-it="toStart"><svg class="i f" viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5.5v13L9.5 12z"/></svg></button>
     <button id="bPlay" class="play" data-it="playPause"><svg class="i f pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i f pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
@@ -285,6 +290,7 @@ body:not(.score) .scoreonly{display:none!important}
   <span class="priv"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i="privacy">Tu canción se guarda solo en este navegador.</span></span>
 </footer>
 
+<script src="motor-sonido.js"></script>
 <script>
 "use strict";
 const PPQ=96, ROW=innerWidth<760?20:14, LOW=21, HIGH=108, KEY='midi-fader-song';
@@ -324,13 +330,12 @@ const SND=[
  {w:'square',a:.01,d:.3,s:.5,r:.3,f:3000}];              // sfx
 const COLORS=['#D4A84B','#6CC3B2','#8FA8E8','#E58A72','#C49BE0','#9CCB6B','#E77FA3','#7FD0E6'];
 const NOTE_ES=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
-const DRUM_ES={35:'Bombo 2',36:'Bombo',37:'Aro (rimshot)',38:'Redoblante',39:'Palmas',40:'Redoblante 2',41:'Tom de piso grave',42:'Hi-hat cerrado',43:'Tom de piso',44:'Hi-hat pedal',45:'Tom grave',46:'Hi-hat abierto',47:'Tom medio',48:'Tom medio agudo',49:'Crash',50:'Tom agudo',51:'Ride',52:'China',53:'Campana del ride',54:'Pandereta',55:'Splash',56:'Cencerro',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongó agudo',61:'Bongó grave',62:'Conga apagada',63:'Conga aguda',64:'Conga grave',65:'Timbal agudo',66:'Timbal grave',67:'Agogó agudo',68:'Agogó grave',69:'Cabasa',70:'Maracas',71:'Silbato corto',72:'Silbato largo',73:'Güiro corto',74:'Güiro largo',75:'Claves',76:'Wood block agudo',77:'Wood block grave',78:'Cuíca apagada',79:'Cuíca abierta',80:'Triángulo apagado',81:'Triángulo abierto'};
 // Orden de los carriles del editor de batería (de arriba hacia abajo)
 const DRUM_ROWS=[49,57,55,52,51,59,53,46,42,44,50,48,47,45,43,41,39,37,40,38,36,35,54,56,58,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81];
 let KEYW=58, rows=[], rowOf=new Map();
 /* ---------- Idiomas ---------- */
 const T={
-es:{viewRoll:'Piano roll',viewScore:'Partitura',keyLabel:'Tonalidad',letters:['Do','Re','Mi','Fa','Sol','La','Si'],major:'mayor',minor:'menor',dotT:'Puntillo',tripT:'Tresillo',accKey:'Según la tonalidad',accSharp:'Sostenido',accFlat:'Bemol',accNat:'Becuadro',l288:'blanca con puntillo',l36:'semicorchea con puntillo',l128:'blanca de tresillo',l64:'negra de tresillo',l32:'corchea de tresillo',l16:'semicorchea de tresillo',bankGU:'GeneralUser GS — alta calidad (31 MB)',bankTim:'TimGM6mb — liviano (6 MB)',sfRemove:'Quitar el SoundFont propio',sfLoadingPct:p=>`cargando ${p}%`,privacy:'Tu canción se guarda solo en este navegador.',posL:'compás.tiempo',appSub:'Música Compositor',lLast:'= la anterior',menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'Subir las notas seleccionadas',downT:'Bajar las notas seleccionadas',copyT:'Copiar las notas seleccionadas',pasteT:'Pegar en el cursor',sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Descargar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
+es:{navComposer:'Compositor',navRhythms:'Ritmos',rhythmAdded:n=>`🥁 Ritmo agregado como pista «${n}»`,viewRoll:'Piano roll',viewScore:'Partitura',keyLabel:'Tonalidad',letters:['Do','Re','Mi','Fa','Sol','La','Si'],major:'mayor',minor:'menor',dotT:'Puntillo',tripT:'Tresillo',accKey:'Según la tonalidad',accSharp:'Sostenido',accFlat:'Bemol',accNat:'Becuadro',l288:'blanca con puntillo',l36:'semicorchea con puntillo',l128:'blanca de tresillo',l64:'negra de tresillo',l32:'corchea de tresillo',l16:'semicorchea de tresillo',bankGU:'GeneralUser GS — alta calidad (31 MB)',bankTim:'TimGM6mb — liviano (6 MB)',sfRemove:'Quitar el SoundFont propio',sfLoadingPct:p=>`cargando ${p}%`,privacy:'Tu canción se guarda solo en este navegador.',posL:'compás.tiempo',appSub:'Música Compositor',lLast:'= la anterior',menuT:'Más opciones',delSelT:'Borrar las notas seleccionadas (Supr)',upT:'Subir las notas seleccionadas',downT:'Bajar las notas seleccionadas',copyT:'Copiar las notas seleccionadas',pasteT:'Pegar en el cursor',sound:'Sonido',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Cargando sonidos…',sfSimple:'Sintetizador simple',sfLoad:'Cargar un SoundFont (.sf2)…',sfReset:'Volver al SoundFont de la página',sfError:'No se pudieron cargar los sonidos: ',sf3:'Los SoundFont .sf3 (comprimidos) no son compatibles: usá uno .sf2.',sfReady:n=>'🎼 Sonidos listos: '+n,exportWav:'Descargar .wav',rendering:'Generando el audio…',wavDone:'Audio .wav listo',appTitle:'Luis Fader Música Compositor',songName:'Nombre de la canción',toStart:'Al inicio (Inicio)',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',loop:'Repetir la canción',
  tempo:'Tempo',timeSig:'Compás',bars:'Compases',new:'Nuevo',openMid:'Abrir .mid',exportMid:'Descargar .mid',
  pen:'Lápiz',select:'Seleccionar',erase:'Borrar',penT:'Lápiz (1)',selT:'Seleccionar (2)',eraseT:'Goma (3)',
  grid:'Cuadrícula',g384:'1 (redonda)',g32:'1/8 tresillo',g16:'1/16 tresillo',len:'Duración',lSnap:'= cuadrícula',l384:'redonda',l192:'blanca',l144:'negra con puntillo',l96:'negra',l72:'corchea con puntillo',l48:'corchea',l24:'semicorchea',l12:'fusa',
@@ -349,7 +354,7 @@ es:{viewRoll:'Piano roll',viewScore:'Partitura',keyLabel:'Tonalidad',letters:['D
  
  bar:'compás',perc:'Percusión',
  track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
-en:{viewRoll:'Piano roll',viewScore:'Score',keyLabel:'Key',letters:['C','D','E','F','G','A','B'],major:'major',minor:'minor',dotT:'Dot',tripT:'Triplet',accKey:'Follow the key signature',accSharp:'Sharp',accFlat:'Flat',accNat:'Natural',l288:'dotted half',l36:'dotted sixteenth',l128:'half-note triplet',l64:'quarter-note triplet',l32:'eighth-note triplet',l16:'sixteenth-note triplet',bankGU:'GeneralUser GS — high quality (31 MB)',bankTim:'TimGM6mb — light (6 MB)',sfRemove:'Remove my SoundFont',sfLoadingPct:p=>`loading ${p}%`,privacy:'Your song is saved only in this browser.',posL:'bar.beat',appSub:'Music Composer',lLast:'= previous note',menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Download .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
+en:{navComposer:'Composer',navRhythms:'Rhythms',rhythmAdded:n=>`🥁 Rhythm added as the track “${n}”`,viewRoll:'Piano roll',viewScore:'Score',keyLabel:'Key',letters:['C','D','E','F','G','A','B'],major:'major',minor:'minor',dotT:'Dot',tripT:'Triplet',accKey:'Follow the key signature',accSharp:'Sharp',accFlat:'Flat',accNat:'Natural',l288:'dotted half',l36:'dotted sixteenth',l128:'half-note triplet',l64:'quarter-note triplet',l32:'eighth-note triplet',l16:'sixteenth-note triplet',bankGU:'GeneralUser GS — high quality (31 MB)',bankTim:'TimGM6mb — light (6 MB)',sfRemove:'Remove my SoundFont',sfLoadingPct:p=>`loading ${p}%`,privacy:'Your song is saved only in this browser.',posL:'bar.beat',appSub:'Music Composer',lLast:'= previous note',menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Download .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
  tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Download .mid',
  pen:'Pencil',select:'Select',erase:'Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
  grid:'Grid',g384:'1 (whole)',g32:'1/8 triplet',g16:'1/16 triplet',len:'Length',lSnap:'= grid',l384:'whole',l192:'half',l144:'dotted quarter',l96:'quarter',l72:'dotted eighth',l48:'eighth',l24:'sixteenth',l12:'thirty-second',
@@ -368,7 +373,7 @@ en:{viewRoll:'Piano roll',viewScore:'Score',keyLabel:'Key',letters:['C','D','E',
  
  bar:'bar',perc:'Percussion',
  track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
-ru:{viewRoll:'Пиано-ролл',viewScore:'Ноты',keyLabel:'Тональность',letters:['До','Ре','Ми','Фа','Соль','Ля','Си'],major:'мажор',minor:'минор',dotT:'Точка',tripT:'Триоль',accKey:'По тональности',accSharp:'Диез',accFlat:'Бемоль',accNat:'Бекар',l288:'половинная с точкой',l36:'шестнадцатая с точкой',l128:'половинная триоль',l64:'четвертная триоль',l32:'восьмая триоль',l16:'шестнадцатая триоль',bankGU:'GeneralUser GS — высокое качество (31 МБ)',bankTim:'TimGM6mb — лёгкий (6 МБ)',sfRemove:'Убрать свой SoundFont',sfLoadingPct:p=>`загрузка ${p}%`,privacy:'Ваша песня сохраняется только в этом браузере.',posL:'такт.доля',appSub:'Музыка Композитор',lLast:'= как предыдущая',menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Скачать .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
+ru:{navComposer:'Композитор',navRhythms:'Ритмы',rhythmAdded:n=>`🥁 Ритм добавлен как дорожка «${n}»`,viewRoll:'Пиано-ролл',viewScore:'Ноты',keyLabel:'Тональность',letters:['До','Ре','Ми','Фа','Соль','Ля','Си'],major:'мажор',minor:'минор',dotT:'Точка',tripT:'Триоль',accKey:'По тональности',accSharp:'Диез',accFlat:'Бемоль',accNat:'Бекар',l288:'половинная с точкой',l36:'шестнадцатая с точкой',l128:'половинная триоль',l64:'четвертная триоль',l32:'восьмая триоль',l16:'шестнадцатая триоль',bankGU:'GeneralUser GS — высокое качество (31 МБ)',bankTim:'TimGM6mb — лёгкий (6 МБ)',sfRemove:'Убрать свой SoundFont',sfLoadingPct:p=>`загрузка ${p}%`,privacy:'Ваша песня сохраняется только в этом браузере.',posL:'такт.доля',appSub:'Музыка Композитор',lLast:'= как предыдущая',menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Скачать .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
  tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Скачать .mid',
  pen:'Карандаш',select:'Выделение',erase:'Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
  grid:'Сетка',g384:'1 (целая)',g32:'1/8 триоль',g16:'1/16 триоль',len:'Длительность',lSnap:'= сетка',l384:'целая',l192:'половинная',l144:'четверть с точкой',l96:'четверть',l72:'восьмая с точкой',l48:'восьмая',l24:'шестнадцатая',l12:'тридцать вторая',
@@ -387,7 +392,7 @@ ru:{viewRoll:'Пиано-ролл',viewScore:'Ноты',keyLabel:'Тональн
  
  bar:'такт',perc:'Перкуссия',
  track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
-it:{viewRoll:'Piano roll',viewScore:'Spartito',keyLabel:'Tonalità',letters:['Do','Re','Mi','Fa','Sol','La','Si'],major:'maggiore',minor:'minore',dotT:'Punto',tripT:'Terzina',accKey:'Secondo la tonalità',accSharp:'Diesis',accFlat:'Bemolle',accNat:'Bequadro',l288:'minima puntata',l36:'semicroma puntata',l128:'terzina di minime',l64:'terzina di semiminime',l32:'terzina di crome',l16:'terzina di semicrome',bankGU:'GeneralUser GS — alta qualità (31 MB)',bankTim:'TimGM6mb — leggero (6 MB)',sfRemove:'Rimuovi il mio SoundFont',sfLoadingPct:p=>`caricamento ${p}%`,privacy:'La tua canzone resta salvata solo in questo browser.',posL:'battuta.tempo',appSub:'Musica Compositore',lLast:'= come la precedente',menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Scarica .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
+it:{navComposer:'Compositore',navRhythms:'Ritmi',rhythmAdded:n=>`🥁 Ritmo aggiunto come traccia «${n}»`,viewRoll:'Piano roll',viewScore:'Spartito',keyLabel:'Tonalità',letters:['Do','Re','Mi','Fa','Sol','La','Si'],major:'maggiore',minor:'minore',dotT:'Punto',tripT:'Terzina',accKey:'Secondo la tonalità',accSharp:'Diesis',accFlat:'Bemolle',accNat:'Bequadro',l288:'minima puntata',l36:'semicroma puntata',l128:'terzina di minime',l64:'terzina di semiminime',l32:'terzina di crome',l16:'terzina di semicrome',bankGU:'GeneralUser GS — alta qualità (31 MB)',bankTim:'TimGM6mb — leggero (6 MB)',sfRemove:'Rimuovi il mio SoundFont',sfLoadingPct:p=>`caricamento ${p}%`,privacy:'La tua canzone resta salvata solo in questo browser.',posL:'battuta.tempo',appSub:'Musica Compositore',lLast:'= come la precedente',menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Scarica .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
  tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Scarica .mid',
  pen:'Matita',select:'Seleziona',erase:'Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
  grid:'Griglia',g384:'1 (semibreve)',g32:'1/8 terzina',g16:'1/16 terzina',len:'Durata',lSnap:'= griglia',l384:'semibreve',l192:'minima',l144:'semiminima puntata',l96:'semiminima',l72:'croma puntata',l48:'croma',l24:'semicroma',l12:'biscroma',
@@ -407,10 +412,6 @@ it:{viewRoll:'Piano roll',viewScore:'Spartito',keyLabel:'Tonalità',letters:['Do
  bar:'battuta',perc:'Percussione',
  track:'Traccia',drums:'Batteria',newSong:'Nuova canzone',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']}
 };
-const DRUMS={es:DRUM_ES,
-en:{35:'Acoustic Bass Drum',36:'Bass Drum',37:'Side Stick',38:'Snare',39:'Hand Clap',40:'Electric Snare',41:'Low Floor Tom',42:'Closed Hi-Hat',43:'High Floor Tom',44:'Pedal Hi-Hat',45:'Low Tom',46:'Open Hi-Hat',47:'Low-Mid Tom',48:'Hi-Mid Tom',49:'Crash Cymbal',50:'High Tom',51:'Ride Cymbal',52:'China Cymbal',53:'Ride Bell',54:'Tambourine',55:'Splash Cymbal',56:'Cowbell',57:'Crash Cymbal 2',58:'Vibraslap',59:'Ride Cymbal 2',60:'Hi Bongo',61:'Low Bongo',62:'Mute Hi Conga',63:'Open Hi Conga',64:'Low Conga',65:'High Timbale',66:'Low Timbale',67:'High Agogo',68:'Low Agogo',69:'Cabasa',70:'Maracas',71:'Short Whistle',72:'Long Whistle',73:'Short Guiro',74:'Long Guiro',75:'Claves',76:'Hi Wood Block',77:'Low Wood Block',78:'Mute Cuica',79:'Open Cuica',80:'Mute Triangle',81:'Open Triangle'},
-ru:{35:'Бочка 2',36:'Бочка',37:'Римшот',38:'Малый барабан',39:'Хлопок',40:'Малый барабан 2',41:'Напольный том низк.',42:'Хай-хэт закрытый',43:'Напольный том',44:'Хай-хэт педаль',45:'Том низкий',46:'Хай-хэт открытый',47:'Том средний',48:'Том средне-высокий',49:'Крэш',50:'Том высокий',51:'Райд',52:'Чайна',53:'Колокол райда',54:'Бубен',55:'Сплэш',56:'Ковбелл',57:'Крэш 2',58:'Вибраслэп',59:'Райд 2',60:'Бонго высокий',61:'Бонго низкий',62:'Конга приглушённая',63:'Конга высокая',64:'Конга низкая',65:'Тимбале высокий',66:'Тимбале низкий',67:'Агого высокий',68:'Агого низкий',69:'Кабаса',70:'Маракасы',71:'Свисток короткий',72:'Свисток длинный',73:'Гуиро короткий',74:'Гуиро длинный',75:'Клавес',76:'Вуд-блок высокий',77:'Вуд-блок низкий',78:'Куика приглушённая',79:'Куика открытая',80:'Треугольник приглуш.',81:'Треугольник открытый'},
-it:{35:'Grancassa 2',36:'Grancassa',37:'Rimshot',38:'Rullante',39:'Battito di mani',40:'Rullante 2',41:'Timpano basso',42:'Charleston chiuso',43:'Timpano',44:'Charleston a pedale',45:'Tom basso',46:'Charleston aperto',47:'Tom medio',48:'Tom medio-alto',49:'Crash',50:'Tom alto',51:'Ride',52:'China',53:'Campana del ride',54:'Tamburello',55:'Splash',56:'Campanaccio',57:'Crash 2',58:'Vibraslap',59:'Ride 2',60:'Bongo alto',61:'Bongo basso',62:'Conga smorzata',63:'Conga alta',64:'Conga bassa',65:'Timbale alto',66:'Timbale basso',67:'Agogô alto',68:'Agogô basso',69:'Cabasa',70:'Maracas',71:'Fischietto corto',72:'Fischietto lungo',73:'Güiro corto',74:'Güiro lungo',75:'Claves',76:'Woodblock alto',77:'Woodblock basso',78:'Cuíca smorzata',79:'Cuíca aperta',80:'Triangolo smorzato',81:'Triangolo aperto'}};
 let lang='es';
 try{lang=localStorage.getItem('midi-lang')||''}catch(e){}
 if(!T[lang])lang=(navigator.language||'es').slice(0,2).toLowerCase();
@@ -461,7 +462,7 @@ function exportMidi(s){
     for(const n of t.notes){ev.push({t:n.t*k,o:1,b:[0x90|ch,n.p,Math.max(1,n.v)]});ev.push({t:(n.t+n.d)*k,o:0,b:[0x80|ch,n.p,0]})}
     ev.sort((a,b)=>a.t-b.t||a.o-b.o);
     const d=[0,...metaText(3,t.name),0,0xB0|ch,7,t.vol];
-    if(!t.drum)d.push(0,0xC0|ch,t.prog);
+    d.push(0,0xC0|ch,t.drum?(t.kit||0):t.prog);
     let last=0;for(const e of ev){d.push(...vlq(e.t-last),...e.b);last=e.t}
     d.push(0,0xFF,0x2F,0);chunks.push(chunk('MTrk',d));
   }
@@ -504,7 +505,7 @@ function importMidi(buf){
     if(ti===0&&fmt===1&&name&&!Object.keys(byCh).length)s.title=name;
     for(const ch in byCh){const c=byCh[ch],notes=c.notes.filter(n=>n.p>=LOW&&n.p<=HIGH);if(!notes.length)continue;
       const drum=+ch===9;
-      s.tracks.push({name:name||(drum?t('drums'):GM[c.prog]),prog:c.prog,drum,vol:c.vol,mute:false,solo:false,
+      s.tracks.push({name:name||(drum?t('drums'):GM[c.prog]),prog:drum?0:c.prog,kit:drum?c.prog:0,drum,vol:c.vol,mute:false,solo:false,
         color:COLORS[s.tracks.length%COLORS.length],notes});}
   }
   s.bpm=Math.min(300,Math.max(20,s.bpm));
@@ -517,7 +518,7 @@ let AC=null,master=null,bus=null,noiseBuf=null,midiOut=null,midiAccess=null;
 function ensureAudio(){
   if(!AC){
     AC=new (window.AudioContext||window.webkitAudioContext)();
-    chain=makeChain(AC);master=chain.input;
+    chain=makeChain(AC,null,revAmt);master=chain.input;
     noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
     const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
@@ -582,192 +583,6 @@ function preview(t,p,v){
   ensureAudio();voice(t,p,v,AC.currentTime+.01,t.drum?.1:.4,master);
 }
 
-/* ---------- SoundFont (.sf2) ---------- */
-function parseSF2(buf){
-  const dv=new DataView(buf),u8=new Uint8Array(buf);
-  const str=(o,n)=>{let s='';for(let i=0;i<n;i++){const c=u8[o+i];if(!c)break;s+=String.fromCharCode(c)}return s};
-  if(str(0,4)!=='RIFF'||str(8,4)!=='sfbk')throw new Error('SF2?');
-  const ck={};let smplOff=-1,smplLen=0,ver=2;
-  const walk=(o,end)=>{while(o+8<=end){const id=str(o,4),len=dv.getUint32(o+4,true);
-    if(id==='LIST')walk(o+12,Math.min(end,o+8+len));
-    else if(id==='smpl'){smplOff=o+8;smplLen=len}
-    else if(id==='ifil')ver=dv.getUint16(o+8,true);
-    else ck[id]={o:o+8,len};
-    o+=8+len+(len&1)}};
-  walk(12,buf.byteLength);
-  if(ver>=3)throw new Error('sf3');
-  if(smplOff<0||!ck.phdr||!ck.shdr)throw new Error('SF2?');
-  const rec=(id,size,f)=>{const c=ck[id],a=[];if(!c)return a;for(let o=c.o;o+size<=c.o+c.len;o+=size)a.push(f(o));return a};
-  const phdr=rec('phdr',38,o=>({prog:dv.getUint16(o+20,true),bank:dv.getUint16(o+22,true),bag:dv.getUint16(o+24,true)}));
-  const bag=id=>rec(id,4,o=>({g:dv.getUint16(o,true),m:dv.getUint16(o+2,true)}));
-  const gen=id=>rec(id,4,o=>({op:dv.getUint16(o,true),lo:u8[o+2],hi:u8[o+3],s:dv.getInt16(o+2,true),u:dv.getUint16(o+2,true)}));
-  const mod=id=>rec(id,10,o=>({s1:dv.getUint16(o,true),d:dv.getUint16(o+2,true),amt:dv.getInt16(o+4,true),s2:dv.getUint16(o+6,true),tr:dv.getUint16(o+8,true)}));
-  const pbag=bag('pbag'),pgen=gen('pgen'),pmod=mod('pmod'),ibag=bag('ibag'),igen=gen('igen'),imod=mod('imod');
-  const inst=rec('inst',22,o=>dv.getUint16(o+20,true));
-  const shdr=rec('shdr',46,o=>({start:dv.getUint32(o+20,true),end:dv.getUint32(o+24,true),ls:dv.getUint32(o+28,true),le:dv.getUint32(o+32,true),
-    rate:dv.getUint32(o+36,true),pitch:u8[o+40],corr:dv.getInt8(o+41),type:dv.getUint16(o+44,true)}));
-  const data=new Int16Array(buf.slice(smplOff,smplOff+(smplLen&~1)));
-  // Zonas: generadores + moduladores. La primera zona sin generador terminal es la global.
-  const zones=(bags,gens,mods,a,b,term)=>{const zs=[];
-    for(let i=a;i<b;i++){const z={g:{},m:[]};
-      for(let j=bags[i].g;j<bags[i+1].g;j++){const x=gens[j];if(!x)continue;z.g[x.op]=x.op===43||x.op===44?[x.lo,x.hi]:(x.op===41||x.op===53)?x.u:x.s}
-      for(let j=bags[i].m;j<bags[i+1].m;j++)if(mods[j])z.m.push(mods[j]);
-      zs.push(z)}
-    let glob={g:{},m:[]};if(zs.length&&zs[0].g[term]===undefined)glob=zs.shift();
-    return{glob,zs:zs.filter(z=>z.g[term]!==undefined)}};
-  // Un modulador local reemplaza al global (o al predeterminado) con la misma identidad
-  const same=(x,y)=>x.s1===y.s1&&x.d===y.d&&x.s2===y.s2&&x.tr===y.tr;
-  const mergeMods=(base,over)=>{const out=base.filter(x=>!over.some(y=>same(x,y)));return out.concat(over)};
-  const DEF={0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:13500,9:0,10:0,11:0,12:0,13:0,17:0,21:-12000,22:0,23:-12000,24:0,
-    25:-12000,26:-12000,27:-12000,28:-12000,29:0,30:-12000,31:0,32:0,33:-12000,34:-12000,35:-12000,36:-12000,37:0,38:-12000,39:0,40:0,
-    45:0,48:0,50:0,51:0,52:0,54:0,56:100,57:0,58:-1};
-  const ADD=Object.keys(DEF).map(Number).filter(op=>![54,57,58].includes(op));
-  const instRegions=inst.slice(0,-1).map((b,i)=>{const {glob,zs}=zones(ibag,igen,imod,b,inst[i+1],53);
-    return zs.map(z=>({g:{...DEF,...glob.g,...z.g},m:mergeMods(mergeMods(SF_DEFAULT_MODS,glob.m),z.m)}))});
-  const presets=new Map();
-  for(let i=0;i<phdr.length-1;i++){const p=phdr[i],{glob,zs}=zones(pbag,pgen,pmod,p.bag,phdr[i+1].bag,41),regs=[];
-    for(const z0 of zs){const pz={...glob.g,...z0.g},pm=mergeMods(glob.m,z0.m),ir=instRegions[pz[41]];if(!ir)continue;
-      const pk=pz[43]||[0,127],pv=pz[44]||[0,127];
-      for(const r of ir){const s=shdr[r.g[53]];if(!s||s.type&0x8000)continue;
-        const ik=r.g[43]||[0,127],iv=r.g[44]||[0,127],g={...r.g};
-        for(const op of ADD)if(pz[op]!==undefined)g[op]=(g[op]||0)+pz[op];
-        const k0=Math.max(pk[0],ik[0]),k1=Math.min(pk[1],ik[1]),v0=Math.max(pv[0],iv[0]),v1=Math.min(pv[1],iv[1]);
-        if(k0>k1||v0>v1)continue;
-        regs.push({k0,k1,v0,v1,g,m:r.m.concat(pm),s:r.g[53]})}}
-    presets.set(p.bank*128+p.prog,regs)}
-  return{presets,shdr,data,cache:new Map()};
-}
-// Moduladores predeterminados (como FluidSynth): velocidad → volumen y velocidad → filtro.
-// Los de controladores (volumen, expresión, paneo, rueda) se manejan aparte o quedan en reposo.
-let SF_ATT=.4;
-const SF_DEFAULT_MODS=[{s1:0x0502,d:48,amt:960,s2:0,tr:0},{s1:0x0102,d:8,amt:-2400,s2:0x0D02,tr:0}];
-const CC_REST={1:0,7:100,10:64,11:127,64:0,91:40,93:0};
-function modSrc(code,vel,key){
-  const idx=code&127,cc=code&128;let x;
-  if(cc)x=(CC_REST[idx]??0)/127;
-  else if(idx===0)return 1;
-  else if(idx===2)x=vel/127;else if(idx===3)x=key/127;
-  else if(idx===14)x=.5;else if(idx===16)x=2/127;else if(idx===10||idx===13)x=0;
-  else return null;                                   // enlace u otro: no se usa
-  if(code&256)x=1-x;
-  const type=code>>10,bip=code&512;
-  const cv=y=>y<=0?0:y>=1?1:Math.min(1,-(20/96)*Math.log10((1-y)**2));
-  const curve=y=>type===1?cv(y):type===2?1-cv(1-y):type===3?(y>=.5?1:0):y;
-  if(!bip)return curve(x);
-  if(type===3)return x>=.5?1:-1;
-  return x>=.5?curve(2*x-1):-curve(1-2*x);
-}
-function applyMods(r,vel,key){
-  const g={...r.g};
-  for(const m of r.m){
-    if(m.d===15||m.d===16||m.d>=60)continue;           // envíos de chorus/reverb: los maneja la mezcla
-    if((m.s1&128)&&(m.s1&127)===7)continue;           // CC7 volumen: se aplica por pista
-    const a=modSrc(m.s1,vel,key),b=modSrc(m.s2,vel,key);if(a===null||b===null)continue;
-    let v=m.amt*a*b;if(m.tr===2)v=Math.abs(v);
-    g[m.d]=(g[m.d]||0)+v;
-  }
-  return g;
-}
-function sfBuffer(sf,r){
-  const g=r.g,s=sf.shdr[r.s],a=Math.round(s.start+g[0]+g[4]*32768),b=Math.round(s.end+g[1]+g[12]*32768),key=r.s+':'+a+':'+b;
-  let e=sf.cache.get(key);if(e)return e;
-  const n=Math.max(1,b-a),ab=new AudioBuffer({length:n,sampleRate:Math.max(3000,s.rate||44100),numberOfChannels:1}),d=ab.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(sf.data[a+i]||0)/32768;
-  e={buf:ab,a};sf.cache.set(key,e);return e;
-}
-function sfRegions(sf,bank,prog,key,vel){
-  const P=sf.presets;let regs=P.get(bank*128+prog);
-  if(!regs&&bank===128)regs=P.get(128*128);
-  if(!regs)regs=P.get(prog)||P.get(0)||[];
-  return regs.filter(r=>key>=r.k0&&key<=r.k1&&vel>=r.v0&&vel<=r.v1);
-}
-const tc2s=tc=>Math.max(.001,2**(tc/1200));
-// Programa una envolvente por tramos y la corta exactamente en el momento de soltar la nota
-function envSched(P,pts,off,rel,relExp){
-  let prev=pts[0];P.setValueAtTime(prev.v,prev.t);
-  for(let i=1;i<pts.length;i++){const q=pts[i];
-    if(off!==null&&q.t>off){let v=prev.v;const f=(off-prev.t)/Math.max(1e-9,q.t-prev.t);
-      if(q.k==='lin'){v=prev.v+(q.v-prev.v)*f;P.linearRampToValueAtTime(v,off)}
-      else if(q.k==='exp'&&prev.v>0){v=prev.v*Math.pow(Math.max(q.v,1e-6)/prev.v,f);P.exponentialRampToValueAtTime(Math.max(v,1e-6),off)}
-      else P.setValueAtTime(v,off);
-      prev={t:off,v};break}
-    if(q.k==='set')P.setValueAtTime(q.v,q.t);else if(q.k==='lin')P.linearRampToValueAtTime(q.v,q.t);
-    else if(prev.v>0)P.exponentialRampToValueAtTime(Math.max(q.v,1e-6),q.t);else P.setValueAtTime(q.v,q.t);
-    prev=q}
-  if(off===null)return;
-  if(prev.t<off)P.setValueAtTime(prev.v,off);
-  if(relExp&&prev.v>0)P.exponentialRampToValueAtTime(1e-6,off+rel);else P.linearRampToValueAtTime(0,off+rel);
-}
-function sfNote(sf,t,p,v,when,dur,dest){
-  const C=dest.context,regs=sfRegions(sf,t.drum?128:0,t.drum?0:t.prog,p,v);
-  const vol=(t.vol/127)**2;
-  if(!dest._excl)dest._excl={};
-  for(const r of regs){
-    const g=applyMods(r,v,p),s=sf.shdr[r.s],{buf,a}=sfBuffer(sf,{g,s:r.s});
-    const root=g[58]>=0?g[58]:s.pitch,cents=(p-root)*g[56]+g[51]*100+g[52]+s.corr;
-    const src=C.createBufferSource();src.buffer=buf;src.playbackRate.value=2**(cents/1200);
-    const mode=g[54]&3;
-    if(mode===1||mode===3){const ls=(s.ls+g[2]+g[45]*32768-a)/buf.sampleRate,le=(s.le+g[3]+g[50]*32768-a)/buf.sampleRate;
-      if(le>ls&&ls>=0){src.loop=true;src.loopStart=ls;src.loopEnd=le}}
-    const off=Math.max(when+dur,when+.005),drumOneShot=t.drum&&mode===0;
-    // Filtro pasabajos (con envolvente de modulación y LFO)
-    let node=src,flt=null;
-    const fc=8.176*2**(g[8]/1200);
-    if(fc<14000||g[11]||g[10]){flt=C.createBiquadFilter();flt.type='lowpass';flt.frequency.value=Math.min(fc,C.sampleRate/2-100);
-      flt.Q.value=Math.max(-3,g[9]/10-3.01);node.connect(flt);node=flt}
-    // Envolvente de modulación → filtro y afinación
-    if(g[11]||g[7]){
-      const kd=60-p,dl=when+(g[25]>-12000?tc2s(g[25]):0),at=tc2s(g[26]),hd=g[27]>-12000?tc2s(g[27]+g[31]*kd):0,dc=tc2s(g[28]+g[32]*kd),rl=Math.min(4,tc2s(g[30]));
-      const sus=1-Math.max(0,Math.min(1000,g[29]))/1000;
-      // envolvente de modulación: lineal en valor
-      const env=(P,amt)=>envSched(P,[{t:when,v:0},{t:dl,v:0,k:'set'},{t:dl+at,v:amt,k:'lin'},{t:dl+at+hd,v:amt,k:'set'},
-        {t:dl+at+hd+Math.max(.001,dc*(1-sus)),v:amt*sus,k:'lin'}],drumOneShot?null:off,rl,false);
-      if(g[11]&&flt)env(flt.detune,g[11]);
-      if(g[7]&&src.detune)env(src.detune,g[7]);
-    }
-    // LFO de vibrato y LFO de modulación
-    const lfo=(freqTc,delayTc)=>{const o=C.createOscillator();o.frequency.value=8.176*2**(freqTc/1200);
-      o.start(when+(delayTc>-12000?tc2s(delayTc):0));return o};
-    const lfoTo=(o,P,depth)=>{const k=C.createGain();k.gain.value=depth;o.connect(k);k.connect(P)};
-    const oscs=[];
-    if(g[6]&&src.detune){const o=lfo(g[24],g[23]);lfoTo(o,src.detune,g[6]);oscs.push(o)}
-    let trem=null;
-    if(g[5]||g[10]||g[13]){const o=lfo(g[22],g[21]);oscs.push(o);
-      if(g[5]&&src.detune)lfoTo(o,src.detune,g[5]);
-      if(g[10]&&flt)lfoTo(o,flt.detune,g[10]);
-      if(g[13]){const d=1-10**(-Math.abs(g[13])/200);trem=C.createGain();trem.gain.value=1-d/2;lfoTo(o,trem.gain,d/2)}}
-    const amp=C.createGain(),pan=C.createStereoPanner();pan.pan.value=Math.max(-1,Math.min(1,g[17]/500));
-    node.connect(amp);if(trem){amp.connect(trem);trem.connect(pan)}else amp.connect(pan);pan.connect(dest);
-    // Envolvente de volumen (con escalado por nota del hold y el decay)
-    const kd=60-p,peak=.8*vol*10**(-(g[48]*SF_ATT)/200);
-    const dl=when+(g[33]>-12000?tc2s(g[33]):0),at=tc2s(g[34]),hd=g[35]>-12000||g[39]?tc2s(g[35]+g[39]*kd):0,dc=tc2s(g[36]+g[40]*kd),rl=Math.min(4,tc2s(g[38]));
-    // Como en SF2: ataque lineal; decay y release lineales en dB (100 dB en el tiempo indicado)
-    const susDb=Math.max(0,Math.min(144,g[37]/10)),sus=Math.max(1e-6,peak*10**(-susDb/20)),h=dl+at+hd;
-    const G=amp.gain;
-    envSched(G,[{t:when,v:0},{t:dl,v:0,k:'set'},{t:dl+at,v:peak,k:'lin'},{t:h,v:peak,k:'set'},{t:h+Math.max(.001,dc*susDb/100),v:sus,k:'exp'}],
-      drumOneShot?null:off,rl,true);
-    if(g[57]){const prev=dest._excl[g[57]];if(prev&&prev.end>when){prev.gain.cancelScheduledValues(when);prev.gain.setTargetAtTime(0,when,.01)}
-      dest._excl[g[57]]={gain:G,end:when+30}}
-    src.start(when);
-    const stopAt=drumOneShot?when+buf.duration/src.playbackRate.value+.05:off+rl+.05;
-    const endAt=src.loop?stopAt:Math.min(stopAt,when+buf.duration/src.playbackRate.value+.05+rl);
-    src.stop(endAt);oscs.forEach(o=>o.stop(endAt));
-  }
-}
-function makeReverb(C,amount){
-  const len=Math.floor(C.sampleRate*2.2),ir=C.createBuffer(2,len,C.sampleRate);
-  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;
-    for(let i=0;i<len;i++){lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.pow(1-i/len,3.2)*(i<C.sampleRate*.012?i/(C.sampleRate*.012):1)}}
-  const cv=C.createConvolver();cv.buffer=ir;const wet=C.createGain();wet.gain.value=amount;cv.connect(wet);return{input:cv,out:wet,wet};
-}
-// Cadena de salida: entrada → (seco + reverb) → compresor → destino
-function makeChain(C,dest){
-  const input=C.createGain(),comp=C.createDynamicsCompressor();
-  comp.threshold.value=-10;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.2;
-  const rv=makeReverb(C,revAmt);input.connect(comp);input.connect(rv.input);rv.out.connect(comp);
-  const out=C.createGain();out.gain.value=.9;comp.connect(out);out.connect(dest||C.destination);
-  return{input,rv};
-}
 let SF=null,sfName='',sfState='idle',soundMode='gu',revAmt=.22,chain=null;
 function voice(t,p,v,when,dur,dest){
   if(soundMode!=='simple'&&SF)sfNote(SF,t,p,v,when,dur,dest);else synthNote(t,p,v,when,dur,dest);
@@ -1369,7 +1184,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Pistas ---------- */
-function progOptions(t){return `<option value="drum"${t.drum?' selected':''}>${esc(tt('drumOpt'))}</option>`+
+function progOptions(t){return KITS.map(([k,nm])=>`<option value="drum:${k}"${t.drum&&(t.kit||0)===k?' selected':''}>🥁 ${esc(tt('drums'))}: ${nm}</option>`).join('')+
   GM.map((n,i)=>`<option value="${i}"${!t.drum&&t.prog===i?' selected':''}>${i+1}. ${n}</option>`).join('')}
 function renderTracks(){
   const el=$('#tracks');el.innerHTML='';
@@ -1396,7 +1211,7 @@ tl.addEventListener('input',e=>{const r=e.target.closest('.trk');if(!r)return;co
   changed()});
 tl.addEventListener('change',e=>{const r=e.target.closest('.trk');if(!r||!e.target.classList.contains('tprog'))return;
   const t=song.tracks[+r.dataset.i];pushUndo();const v=e.target.value;
-  if(v==='drum')t.drum=true;else{t.drum=false;t.prog=+v}
+  if(v.startsWith('drum')){t.drum=true;t.kit=+v.split(':')[1]||0}else{t.drum=false;t.prog=+v}
   preview(t,t.drum?38:60,100);refreshMode();changed()});
 tl.addEventListener('click',e=>{const r=e.target.closest('.trk');if(!r)return;const i=+r.dataset.i,t=song.tracks[i],c=e.target.classList;
   if(c.contains('tm')){t.mute=!t.mute;c.toggle('on',t.mute);changed()}
@@ -1513,7 +1328,7 @@ $('#bWav').onclick=async()=>{
   ensureAudio();const btn=$('#bWav');btn.disabled=true;toast(t('rendering'));
   try{
     const k=60/(song.bpm*PPQ);let last=0;for(const tk of activeTracks())for(const n of tk.notes)last=Math.max(last,n.t+n.d);
-    const dur=Math.max(1,last*k)+3,sr=44100,C=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),ch=makeChain(C,C.destination);
+    const dur=Math.max(1,last*k)+3,sr=44100,C=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),ch=makeChain(C,C.destination,revAmt);
     for(const tk of activeTracks()){const sorted=[...tk.notes].sort((a,b)=>a.t-b.t);for(const n of sorted)voice(tk,n.p,n.v,.05+n.t*k,n.d*k,ch.input)}
     const ab=await C.startRendering(),a=document.createElement('a');
     a.href=URL.createObjectURL(wavEncode(ab));a.download=(song.title||'cancion').replace(/[\\/:*?"<>|]/g,'')+'.wav';a.click();
@@ -1530,6 +1345,17 @@ $('#bTrip').onclick=()=>{durTrip=!durTrip;if(durTrip)durDot=false;setDur()};
 document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>setAcc(b.dataset.acc));
 $('#keysig').onchange=e=>{pushUndo();song.key=+e.target.value;SLc=null;buildRows();changed()};
 
+
+/* ---------- Ritmos enviados desde la página Ritmos ---------- */
+function receiveRhythm(){
+  let imp=null;try{imp=JSON.parse(localStorage.getItem('midi-fader-envio')||'null');localStorage.removeItem('midi-fader-envio')}catch(e){}
+  if(!imp||!imp.track)return;
+  pause();pushUndo();const tk=imp.track;tk.color=COLORS[song.tracks.length%COLORS.length];
+  if(!song.tracks.some(x=>x.notes.length)&&imp.bpm)song.bpm=imp.bpm;
+  song.tracks.push(tk);cur=song.tracks.length-1;sel.clear();loadUI();changed();toast(t('rhythmAdded',tk.name));
+}
+addEventListener('storage',e=>{if(e.key==='midi-fader-envio'&&e.newValue)receiveRhythm()});
+
 /* ---------- Inicio ---------- */
 try{const s=localStorage.getItem(KEY);song=s?JSON.parse(s):demoSong()}catch(e){song=demoSong()}
 if(!song||!Array.isArray(song.tracks))song=demoSong();
@@ -1543,6 +1369,7 @@ fit();
 if(document.fonts)document.fonts.ready.then(()=>{fit();renderTracks()});
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Bravura').then(f=>{bravuraOK=true;SLc=null;draw()}).catch(()=>{bravuraOK=true;draw()});else bravuraOK=true;
 try{if(localStorage.getItem('midi-view')==='score')setView('score')}catch(e){}
+receiveRhythm();
 </script>
 </body>
 </html>

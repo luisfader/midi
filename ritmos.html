@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E2A33">
+<title>Luis Fader Música Ritmos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --lagoon:#0E2A33;--lagoon-2:#143642;--lagoon-3:#1B4452;--edge:#25525F;
+  --ivory:#EFE6D2;--mist:#93ADB2;--gold:#D4A84B;--gold-soft:#E7C77E;--rose:#E0607E;
+  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Fraunces",Georgia,serif;
+  --cell:34px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--lagoon);color:var(--ivory);font:14px/1.35 var(--ui)}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{fill:currentColor;stroke:none}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--edge);background:var(--lagoon-3);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mist)}.btn:disabled{opacity:.5;cursor:progress}
+.ib{width:32px;padding:0;justify-content:center}
+.ghost{background:transparent;border-color:transparent;color:var(--mist)}
+.ghost:hover{color:var(--ivory);background:var(--lagoon-3);border-color:transparent}
+.act,.ghost.act{background:var(--gold);border-color:var(--gold);color:var(--lagoon)}
+select,input[type=number]{height:32px;border-radius:8px;border:1px solid var(--edge);background:var(--lagoon-3);padding:0 8px}
+input[type=number]{width:66px;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--gold);height:20px;margin:0}
+.fld{display:inline-flex;align-items:center;gap:7px;color:var(--mist);white-space:nowrap}
+.sp{flex:1}
+.seg{display:inline-flex;padding:2px;border-radius:10px;background:var(--lagoon);border:1px solid var(--edge)}
+.seg .btn{border:0;background:transparent;height:30px}
+.seg .btn.act{background:var(--gold);color:var(--lagoon)}
+
+.top{display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;flex-direction:column;line-height:1.05;flex:none;white-space:nowrap}
+.brand b{font:500 22px/1 var(--serif);letter-spacing:-.01em}
+.brand span{font:italic 400 14px/1.2 var(--serif);color:var(--gold-soft);margin-top:3px}
+.nav{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--lagoon-2);border:1px solid var(--edge)}
+.nav a{padding:6px 12px;border-radius:8px;color:var(--mist);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--ivory)}.nav a.on{background:var(--lagoon-3);color:var(--ivory)}
+.transport{display:flex;align-items:center;gap:6px;padding-left:14px;border-left:1px solid var(--edge)}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--lagoon);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 4px rgba(212,168,75,.16)}
+.play:hover{background:var(--gold-soft)}.play svg{width:22px;height:22px}
+.play .pz,.play.on .pl{display:none}.play.on .pz{display:block}
+.readout{display:flex;flex-direction:column;margin-left:8px;min-width:70px}
+#pos{font:500 26px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--gold)}
+.readout small{color:var(--mist);font-size:12px;margin-top:2px}
+.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#bMenu{display:none}
+
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:var(--lagoon-2);border-bottom:1px solid var(--edge)}
+.pats .btn{width:38px;justify-content:center;font-weight:600}
+.pats .btn.has:not(.act){color:var(--ivory)}
+.pats .btn.has:not(.act)::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);margin-left:3px}
+
+main{flex:1;min-height:0;display:flex;flex-direction:column;background:#0F2730}
+.gridwrap{overflow:auto;flex:1;padding:14px 16px 6px}
+.grid{display:grid;gap:0;width:max-content;align-items:center}
+.rh{position:sticky;left:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:4px;width:210px;
+  height:calc(var(--cell) + 6px);padding:0 8px 0 10px;margin-right:10px;background:#0F2730;border-radius:8px}
+.rh .nm{border:0;background:transparent;text-align:left;padding:0;cursor:pointer;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rh .nm:hover{color:var(--gold-soft)}
+.rh .tb{width:26px;height:26px;border-radius:7px;border:1px solid var(--edge);background:transparent;color:var(--mist);cursor:pointer;font-weight:600;font-size:11px;display:grid;place-items:center}
+.rh .tb:hover{color:var(--ivory)}
+.rh .tm.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.rh .ts.on{background:var(--gold);border-color:var(--gold);color:var(--lagoon)}
+.rh .vol{grid-column:1/-1;width:100%;height:12px;margin-top:-2px}
+.row{display:flex;align-items:center;height:calc(var(--cell) + 6px)}
+.cells{display:flex}
+.beat{display:flex;gap:3px;padding:3px 4px;border-radius:8px}
+.beat:nth-child(odd){background:rgba(239,230,210,.035)}
+.bar-start{margin-left:10px}
+.c{width:var(--cell);height:var(--cell);border-radius:7px;border:1px solid #24505B;background:#143642;cursor:pointer;padding:0;position:relative;touch-action:pan-x pan-y}
+.c:hover{border-color:var(--mist)}
+.c.on{background:var(--gold);border-color:var(--gold)}
+.c.on.acc{background:#F3D27F;box-shadow:0 0 0 2px #F3D27F inset,0 0 10px rgba(243,210,127,.45)}
+.c.on.gh{background:rgba(212,168,75,.45);border-color:rgba(212,168,75,.6)}
+.c.now{outline:2px solid var(--ivory);outline-offset:1px}
+.c.on.now{background:#FFF1C9}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 16px 14px}
+.foot select{max-width:260px}
+.hint{color:var(--mist);font-size:12.5px}
+#status{display:flex;gap:18px;align-items:center;padding:6px 16px;border-top:1px solid var(--edge);color:var(--mist);font-size:12.5px;min-height:30px}
+#toast{color:var(--gold);flex:1}
+.priv{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.priv svg{width:14px;height:14px}
+@media (max-width:760px){
+  body:not(.menu) .opt{display:none!important}
+  #bMenu{display:inline-flex}body.menu #bMenu{background:var(--gold);color:var(--lagoon)}
+  .top{gap:10px;padding:8px 10px}
+  .brand{flex-direction:row;align-items:baseline;gap:8px;flex:1}.brand b{font-size:18px}.brand span{font-size:13px;margin:0}
+  .nav a{padding:5px 9px;font-size:13px}
+  .transport{padding-left:0;border-left:0;flex:1;order:1}#bMenu{order:2}.meter{order:3}
+  .play{width:42px;height:42px}#pos{font-size:22px}
+  .tools{padding:6px 10px;gap:8px}.btn{height:36px}.ib{width:36px}
+  .gridwrap{padding:10px 6px}
+  .rh{width:118px;margin-right:6px;padding:0 4px 0 6px;grid-template-columns:minmax(0,1fr) auto}
+  .rh .ts,.rh .td,.rh .vol{display:none}
+  .rh .nm{font-size:12.5px}
+  .priv span{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Luis Fader</b><span data-i="appSub">Música Ritmos</span></div>
+  <nav class="nav"><a href="./" data-i="navComposer">Compositor</a><a href="ritmos.html" class="on" data-i="navRhythms">Ritmos</a></nav>
+  <div class="transport">
+    <button id="bPlay" class="play" data-it="playPause"><svg class="i f pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i f pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+    <button id="bStop" class="btn ib ghost" data-it="stop"><svg class="i f" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button>
+    <div class="readout"><span id="pos">A 1.1</span><small data-i="posL">patrón compás.tiempo</small></div>
+  </div>
+  <div class="meter opt">
+    <label class="fld"><span data-i="tempo">Tempo</span> <input id="bpm" type="number" min="40" max="260"></label>
+    <label class="fld"><span data-i="swing">Swing</span> <input id="swing" type="range" min="0" max="60" style="width:80px"></label>
+    <label class="fld"><span data-i="beats">Tiempos</span> <select id="beats"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+    <label class="fld"><span data-i="sub">División</span> <select id="sub"><option value="2" data-i="sub2">corcheas</option><option value="3" data-i="sub3">tresillos</option><option value="4" data-i="sub4">semicorcheas</option></select></label>
+    <label class="fld"><span data-i="bars">Compases</span> <select id="nbars"><option>1</option><option>2</option><option>4</option></select></label>
+  </div>
+  <span class="sp"></span>
+  <select id="lang" class="opt" title="Idioma / Language / Язык / Lingua"><option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option><option value="it">Italiano</option></select>
+  <button id="bMenu" class="btn ib" data-it="menuT"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<div class="tools">
+  <div class="seg pats" id="pats"></div>
+  <button id="bChain" class="btn ghost" data-it="chainT"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-i="chain">Encadenar</span></button>
+  <button id="bCopyPat" class="btn ghost ib" data-it="copyPatT"><svg class="i" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+  <button id="bClear" class="btn ghost ib" data-it="clearT"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/></svg></button>
+  <button id="bUndo" class="btn ghost ib" data-it="undoT"><svg class="i" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+  <label class="fld"><span data-i="style">Estilo</span> <select id="preset"></select></label>
+  <label class="fld"><span data-i="kit">Kit</span> <select id="kit"></select></label>
+  <label class="fld opt"><span data-i="sound">Sonido</span> <select id="sound"><option value="gu" data-i="bankGU">GeneralUser GS — alta calidad</option><option value="tim" data-i="bankTim">TimGM6mb — liviano</option></select></label>
+  <label class="fld opt"><span data-i="reverb">Reverb</span> <input id="rev" type="range" min="0" max="60" style="width:70px"></label>
+</div>
+
+<main>
+  <div class="gridwrap"><div class="grid" id="grid"></div></div>
+  <div class="foot">
+    <select id="addRow"></select>
+    <span class="hint" data-i="hint">Clic: poner o sacar un golpe · arrastrar: pintar · clic derecho o mantener apretado: acento → suave</span>
+    <span class="sp"></span>
+    <label class="fld"><span data-i="reps">Repeticiones</span> <input id="reps" type="number" min="1" max="64"></label>
+    <button id="bMid" class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><span data-i="exportMid">Descargar .mid</span></button>
+    <button id="bWav" class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><span data-i="exportWav">Descargar .wav</span></button>
+    <button id="bSend" class="btn act"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h13m-5-6 6 6-6 6"/></svg><span data-i="send">Enviar al compositor</span></button>
+  </div>
+</main>
+<footer id="status">
+  <span id="toast"></span>
+  <span class="priv"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i="privacy">Tus ritmos se guardan solo en este navegador.</span></span>
+</footer>
+
+<script src="motor-sonido.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PPQ=96,KEY='midi-fader-ritmos';
+
+/* ---------- Idiomas ---------- */
+const T={
+es:{appSub:'Música Ritmos',appTitle:'Luis Fader Música Ritmos',navComposer:'Compositor',navRhythms:'Ritmos',playPause:'Reproducir / Pausa (Espacio)',stop:'Detener',posL:'patrón compás.tiempo',
+ tempo:'Tempo',swing:'Swing',beats:'Tiempos',sub:'División',sub2:'corcheas',sub3:'tresillos',sub4:'semicorcheas',bars:'Compases',menuT:'Más opciones',
+ chain:'Encadenar',chainT:'Tocar los patrones con golpes uno tras otro (A → B → C → D)',copyPatT:'Copiar este patrón al siguiente',clearT:'Borrar este patrón',undoT:'Deshacer (Ctrl+Z)',
+ style:'Estilo',kit:'Kit',sound:'Sonido',reverb:'Reverb',bankGU:'GeneralUser GS — alta calidad',bankTim:'TimGM6mb — liviano',
+ hint:'Clic: poner o sacar un golpe · arrastrar: pintar · clic derecho o mantener apretado: acento → suave',reps:'Repeticiones',
+ exportMid:'Descargar .mid',exportWav:'Descargar .wav',send:'Enviar al compositor',privacy:'Tus ritmos se guardan solo en este navegador.',
+ addRow:'+ Agregar un instrumento…',presetPick:'Elegir un estilo…',empty:'Vacío',mute:'Silenciar',solo:'Solo',del:'Quitar este instrumento',vol:'Volumen',
+ loading:p=>`Cargando sonidos ${p}%`,ready:'Sonidos listos',sfError:'No se pudieron cargar los sonidos: ',rendering:'Generando el audio…',wavDone:'Audio .wav listo',
+ confirmPreset:'¿Reemplazar los patrones actuales por este estilo?',confirmClear:'¿Borrar todos los golpes del patrón ',sent:'Ritmo enviado al compositor',
+ rhythmTrack:'Ritmo',copied:p=>`Patrón copiado a ${p}`,emptyAll:'No hay golpes para exportar.',
+ presets:{rock:'Rock',pop:'Pop',funk:'Funk',disco:'Disco',hiphop:'Hip-hop',reggaeton:'Reggaetón',bossa:'Bossa nova',cumbia:'Cumbia',salsa:'Salsa (clave 2-3)',vals:'Vals (3/4)',chacarera:'Chacarera (6/8)',milonga:'Milonga',shuffle:'Shuffle / blues'}},
+en:{appSub:'Music Rhythms',appTitle:'Luis Fader Music Rhythms',navComposer:'Composer',navRhythms:'Rhythms',playPause:'Play / Pause (Space)',stop:'Stop',posL:'pattern bar.beat',
+ tempo:'Tempo',swing:'Swing',beats:'Beats',sub:'Division',sub2:'eighths',sub3:'triplets',sub4:'sixteenths',bars:'Bars',menuT:'More options',
+ chain:'Chain',chainT:'Play the patterns that have hits one after another (A → B → C → D)',copyPatT:'Copy this pattern to the next one',clearT:'Clear this pattern',undoT:'Undo (Ctrl+Z)',
+ style:'Style',kit:'Kit',sound:'Sound',reverb:'Reverb',bankGU:'GeneralUser GS — high quality',bankTim:'TimGM6mb — light',
+ hint:'Click: add or remove a hit · drag: paint · right-click or press and hold: accent → soft',reps:'Repeats',
+ exportMid:'Download .mid',exportWav:'Download .wav',send:'Send to the composer',privacy:'Your rhythms are saved only in this browser.',
+ addRow:'+ Add an instrument…',presetPick:'Choose a style…',empty:'Empty',mute:'Mute',solo:'Solo',del:'Remove this instrument',vol:'Volume',
+ loading:p=>`Loading sounds ${p}%`,ready:'Sounds ready',sfError:'Could not load the sounds: ',rendering:'Rendering audio…',wavDone:'.wav audio ready',
+ confirmPreset:'Replace the current patterns with this style?',confirmClear:'Clear all hits in pattern ',sent:'Rhythm sent to the composer',
+ rhythmTrack:'Rhythm',copied:p=>`Pattern copied to ${p}`,emptyAll:'There are no hits to export.',
+ presets:{rock:'Rock',pop:'Pop',funk:'Funk',disco:'Disco',hiphop:'Hip-hop',reggaeton:'Reggaeton',bossa:'Bossa nova',cumbia:'Cumbia',salsa:'Salsa (2-3 clave)',vals:'Waltz (3/4)',chacarera:'Chacarera (6/8)',milonga:'Milonga',shuffle:'Shuffle / blues'}},
+ru:{appSub:'Музыка Ритмы',appTitle:'Luis Fader Музыка Ритмы',navComposer:'Композитор',navRhythms:'Ритмы',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',posL:'паттерн такт.доля',
+ tempo:'Темп',swing:'Свинг',beats:'Доли',sub:'Деление',sub2:'восьмые',sub3:'триоли',sub4:'шестнадцатые',bars:'Такты',menuT:'Ещё',
+ chain:'Цепочка',chainT:'Играть паттерны с ударами друг за другом (A → B → C → D)',copyPatT:'Скопировать паттерн в следующий',clearT:'Очистить паттерн',undoT:'Отменить (Ctrl+Z)',
+ style:'Стиль',kit:'Набор',sound:'Звук',reverb:'Реверб',bankGU:'GeneralUser GS — высокое качество',bankTim:'TimGM6mb — лёгкий',
+ hint:'Клик: поставить или убрать удар · протянуть: рисовать · правый клик или долгое нажатие: акцент → тихо',reps:'Повторы',
+ exportMid:'Скачать .mid',exportWav:'Скачать .wav',send:'Отправить в композитор',privacy:'Ваши ритмы сохраняются только в этом браузере.',
+ addRow:'+ Добавить инструмент…',presetPick:'Выбрать стиль…',empty:'Пусто',mute:'Без звука',solo:'Соло',del:'Убрать инструмент',vol:'Громкость',
+ loading:p=>`Загрузка звуков ${p}%`,ready:'Звуки готовы',sfError:'Не удалось загрузить звуки: ',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',
+ confirmPreset:'Заменить текущие паттерны этим стилем?',confirmClear:'Очистить все удары паттерна ',sent:'Ритм отправлен в композитор',
+ rhythmTrack:'Ритм',copied:p=>`Паттерн скопирован в ${p}`,emptyAll:'Нет ударов для экспорта.',
+ presets:{rock:'Рок',pop:'Поп',funk:'Фанк',disco:'Диско',hiphop:'Хип-хоп',reggaeton:'Реггетон',bossa:'Босса-нова',cumbia:'Кумбия',salsa:'Сальса (клаве 2-3)',vals:'Вальс (3/4)',chacarera:'Чакарера (6/8)',milonga:'Милонга',shuffle:'Шаффл / блюз'}},
+it:{appSub:'Musica Ritmi',appTitle:'Luis Fader Musica Ritmi',navComposer:'Compositore',navRhythms:'Ritmi',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',posL:'pattern battuta.tempo',
+ tempo:'Tempo',swing:'Swing',beats:'Movimenti',sub:'Suddivisione',sub2:'crome',sub3:'terzine',sub4:'semicrome',bars:'Battute',menuT:'Altre opzioni',
+ chain:'Concatena',chainT:'Suona i pattern con colpi uno dopo l’altro (A → B → C → D)',copyPatT:'Copia questo pattern nel successivo',clearT:'Cancella questo pattern',undoT:'Annulla (Ctrl+Z)',
+ style:'Stile',kit:'Kit',sound:'Suono',reverb:'Riverbero',bankGU:'GeneralUser GS — alta qualità',bankTim:'TimGM6mb — leggero',
+ hint:'Clic: metti o togli un colpo · trascina: dipingi · clic destro o tieni premuto: accento → piano',reps:'Ripetizioni',
+ exportMid:'Scarica .mid',exportWav:'Scarica .wav',send:'Invia al compositore',privacy:'I tuoi ritmi restano salvati solo in questo browser.',
+ addRow:'+ Aggiungi uno strumento…',presetPick:'Scegli uno stile…',empty:'Vuoto',mute:'Muto',solo:'Solo',del:'Togli questo strumento',vol:'Volume',
+ loading:p=>`Caricamento suoni ${p}%`,ready:'Suoni pronti',sfError:'Impossibile caricare i suoni: ',rendering:'Creazione dell’audio…',wavDone:'Audio .wav pronto',
+ confirmPreset:'Sostituire i pattern attuali con questo stile?',confirmClear:'Cancellare tutti i colpi del pattern ',sent:'Ritmo inviato al compositore',
+ rhythmTrack:'Ritmo',copied:p=>`Pattern copiato in ${p}`,emptyAll:'Non ci sono colpi da esportare.',
+ presets:{rock:'Rock',pop:'Pop',funk:'Funk',disco:'Disco',hiphop:'Hip-hop',reggaeton:'Reggaeton',bossa:'Bossa nova',cumbia:'Cumbia',salsa:'Salsa (clave 2-3)',vals:'Valzer (3/4)',chacarera:'Chacarera (6/8)',milonga:'Milonga',shuffle:'Shuffle / blues'}}
+};
+let lang='es';try{lang=localStorage.getItem('midi-lang')||''}catch(e){}
+if(!T[lang])lang=(navigator.language||'es').slice(0,2).toLowerCase();if(!T[lang])lang='es';
+function t(k,...a){const v=T[lang][k]??T.es[k];return typeof v==='function'?v(...a):v}
+const drumName=p=>DRUMS[lang][p]||('#'+p);
+
+/* ---------- Estilos de ejemplo ----------
+   Cada fila: nota GM y una cadena por compás: x = golpe, X = acento, o = suave, . = nada */
+const PRESETS={
+ rock:{bpm:112,beats:4,sub:4,bars:1,kit:16,A:{42:'x.x.x.x.x.x.x.x.',38:'....X.......X...',36:'X.......x.x.....'},
+   B:{42:'x.x.x.x.x.x.x.x.',38:'....X.......X.XX',36:'X.......x.x.....',49:'X...............',50:'............x...',47:'.............x..',43:'..............xx'}},
+ pop:{bpm:100,beats:4,sub:4,bars:1,kit:0,A:{42:'x.x.x.x.x.x.x.x.',38:'....X.......X...',36:'X..x..x.X..x....',46:'..............x.'}},
+ funk:{bpm:98,beats:4,sub:4,bars:1,kit:1,A:{42:'xoxoxoxoxoxoxoxo',38:'....X..o.o..X..o',36:'X.x.......x..x..'}},
+ disco:{bpm:118,beats:4,sub:4,bars:1,kit:26,A:{42:'x...x...x...x...',46:'..x...x...x...x.',39:'....x.......x...',38:'....x.......x...',36:'X...x...X...x...'}},
+ hiphop:{bpm:88,beats:4,sub:4,bars:1,kit:25,A:{42:'x.x.x.x.x.x.x.x.',38:'....X.......X...',36:'X......x..X.....'}},
+ reggaeton:{bpm:94,beats:4,sub:4,bars:1,kit:25,A:{36:'x...x...x...x...',38:'...x..x....x..x.',42:'x.x.x.x.x.x.x.x.'}},
+ bossa:{bpm:132,beats:4,sub:4,bars:2,kit:40,A:{37:'..x..x...x..x.....x..x..x...x...',36:'x..xx..xx..xx..xx..xx..xx..xx..x',42:'o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.'}},
+ cumbia:{bpm:94,beats:4,sub:4,bars:1,kit:0,A:{70:'X.xxX.xxX.xxX.xx',36:'x.......x.......',37:'....x.......x...',63:'..x...x...x...x.',64:'...x.......x....'}},
+ salsa:{bpm:180,beats:4,sub:2,bars:2,kit:8,A:{75:'..x.x.....x..x.x',56:'x.x.x.x.x.x.x.x.',63:'.....xx......xx.',36:'...x...x...x...x'}},
+ vals:{bpm:150,beats:3,sub:2,bars:1,kit:3,A:{36:'X.....',38:'..x.x.',42:'x.x.x.'}},
+ chacarera:{bpm:120,beats:2,sub:3,bars:2,kit:8,A:{41:'X..x.xX..x.x',37:'.xx.x..xx.x.',36:'x.....x.....'}},
+ milonga:{bpm:96,beats:4,sub:4,bars:1,kit:3,A:{36:'X..x..x.X..x..x.',37:'..x...x...x...x.',42:'x.x.x.x.x.x.x.x.'}},
+ shuffle:{bpm:96,beats:4,sub:3,bars:1,kit:32,A:{51:'x.xx.xx.xx.x',38:'...X.....X..',36:'X.....x.....',44:'...x.....x..'}}
+};
+const DEFAULT_ROWS=[49,51,46,42,44,50,47,43,39,37,38,36];
+
+/* ---------- Estado ---------- */
+function blank(){return{bpm:100,swing:0,beats:4,sub:4,bars:1,kit:0,chain:false,cur:0,reps:4,rev:18,sound:'gu',
+  rows:DEFAULT_ROWS.map(p=>({p,vol:100,mute:false,solo:false})),pats:[[],[],[],[]]}}
+let R;try{R=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!R||!Array.isArray(R.pats))R=null;
+const stepT=()=>PPQ/R.sub,nSteps=()=>R.beats*R.sub*R.bars,patT=()=>R.beats*PPQ*R.bars;
+let undoS=[];
+function pushUndo(){undoS.push(JSON.stringify(R));if(undoS.length>100)undoS.shift()}
+function undo(){if(!undoS.length)return;R=JSON.parse(undoS.pop());loadUI();save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+function loadPreset(id){
+  const P=PRESETS[id],r=blank();Object.assign(r,{bpm:P.bpm,beats:P.beats,sub:P.sub,bars:P.bars,kit:P.kit,rev:R?R.rev:18,sound:R?R.sound:'gu',swing:0});
+  const used=new Set([...Object.keys(P.A),...Object.keys(P.B||{})].map(Number));
+  for(const p of used)if(!r.rows.some(x=>x.p===p))r.rows.push({p,vol:100,mute:false,solo:false});
+  const st=PPQ/P.sub,conv=pat=>{const hits=[];for(const [p,str] of Object.entries(pat)){
+    const full=str.length<P.beats*P.sub*P.bars?str.repeat(Math.ceil(P.beats*P.sub*P.bars/str.length)):str;
+    [...full].slice(0,P.beats*P.sub*P.bars).forEach((c,i)=>{const v=c==='X'?127:c==='x'?100:c==='o'?60:0;if(v)hits.push({p:+p,t:i*st,v})})}return hits};
+  r.pats=[conv(P.A),P.B?conv(P.B):[],[],[]];
+  return r;
+}
+if(!R)R=loadPreset('rock');
+
+/* ---------- Sonido ---------- */
+let AC=null,chain=null,SF=null,sfState='idle';const SFS={};
+const BANKS={gu:'sonidos/GeneralUser-GS.sf2',tim:'sonidos/TimGM6mb.sf2'};
+function toast(m,keep){const e=$('#toast');e.textContent=m;clearTimeout(toast.h);if(!keep)toast.h=setTimeout(()=>e.textContent='',4000)}
+async function loadBank(k){
+  if(SFS[k]){SF=SFS[k];sfState='ready';return}
+  sfState='loading';toast(t('loading',0),true);
+  try{SF=SFS[k]=parseSF2(await fetchProgress(BANKS[k],p=>toast(t('loading',p),true)));sfState='ready';toast(t('ready'))}
+  catch(e){sfState='error';toast(t('sfError')+e.message,true);if(k!=='tim')return loadBank('tim')}
+}
+function ensureAudio(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();chain=makeChain(AC,null,R.rev/100)}
+  if(AC.state==='suspended')AC.resume();
+}
+function hitVoice(row,v,when,dest){if(!SF)return;sfNote(SF,{drum:true,kit:R.kit,vol:row.vol},row.p,v,when,.25,dest)}
+function preview(p,v=100){ensureAudio();const row=R.rows.find(r=>r.p===p)||{p,vol:100};hitVoice(row,v,AC.currentTime+.01,chain.input)}
+
+/* ---------- Reproducción ---------- */
+let playing=false,timer=null,S=null,bus=null,marks=[];
+const activeRows=()=>{const solo=R.rows.some(r=>r.solo);return R.rows.filter(r=>solo?r.solo:!r.mute)};
+const seqList=()=>{if(!R.chain)return[R.cur];const s=[0,1,2,3].filter(i=>R.pats[i].length);return s.length?s:[R.cur]};
+function play(){
+  ensureAudio();if(playing)return;playing=true;$('#bPlay').classList.add('on');
+  bus=AC.createGain();bus.connect(chain.input);
+  const seq=seqList();S={seq,si:Math.max(0,seq.indexOf(R.cur)),step:0,next:AC.currentTime+.06};
+  timer=setInterval(schedule,25);schedule();requestAnimationFrame(frame);
+}
+function schedule(){
+  const ahead=AC.currentTime+.12,sd=60/R.bpm/R.sub;
+  while(S.next<ahead){
+    const pi=S.seq[S.si],tt=S.step*stepT(),rows=activeRows();
+    // swing: retrasa los contratiempos de corcheas/semicorcheas
+    const sw=(R.sub!==3&&S.step%2===1)?R.swing/100*sd*.66:0;
+    for(const h of R.pats[pi])if(h.t===tt){const row=rows.find(r=>r.p===h.p);if(row)hitVoice(row,h.v,S.next+sw,bus)}
+    marks.push({time:S.next,pi,step:S.step});if(marks.length>4000)marks.splice(0,2000);
+    S.step++;if(S.step>=nSteps()){S.step=0;S.seq=seqList();S.si=(S.si+1)%S.seq.length}
+    S.next+=sd;
+  }
+}
+function stop(){
+  if(!playing)return;playing=false;clearInterval(timer);$('#bPlay').classList.remove('on');
+  const b=bus;b.gain.setTargetAtTime(0,AC.currentTime,.02);setTimeout(()=>b.disconnect(),300);
+  marks=[];showStep(-1,-1);
+}
+let shown=null;
+function showStep(pi,step){
+  if(shown)shown.forEach(c=>c.classList.remove('now'));shown=null;
+  if(step<0){$('#pos').textContent=`${'ABCD'[R.cur]} 1.1`;return}
+  if(pi!==R.cur&&R.chain){R.cur=pi;renderPats();renderGrid()}
+  shown=[...document.querySelectorAll(`.c[data-s="${step}"]`)];shown.forEach(c=>c.classList.add('now'));
+  const per=R.beats*R.sub;$('#pos').textContent=`${'ABCD'[pi]} ${Math.floor(step/per)+1}.${Math.floor(step%per/R.sub)+1}`;
+}
+function frame(){
+  if(!playing)return;let m=null;while(marks.length&&marks[0].time<=AC.currentTime)m=marks.shift();
+  if(m)showStep(m.pi,m.step);requestAnimationFrame(frame);
+}
+
+/* ---------- Cuadrícula ---------- */
+const grid=$('#grid');
+function renderGrid(){
+  const pat=R.pats[R.cur],N=nSteps(),per=R.sub,bar=R.beats*R.sub,html=[];
+  const vAt=(p,s)=>{const h=pat.find(h=>h.p===p&&h.t===s*stepT());return h?h.v:0};
+  R.rows.forEach((row,ri)=>{
+    let cells='';
+    for(let b=0;b<N/per;b++){
+      cells+=`<div class="beat${b%R.beats===0&&b?' bar-start':''}">`;
+      for(let k=0;k<per;k++){const s=b*per+k,v=vAt(row.p,s);
+        cells+=`<button class="c${v?' on':''}${v>=120?' acc':v&&v<80?' gh':''}" data-r="${ri}" data-s="${s}" aria-label="${esc(drumName(row.p))} ${s+1}"></button>`}
+      cells+='</div>'}
+    html.push(`<div class="row"><div class="rh" data-r="${ri}"><button class="nm" title="${esc(drumName(row.p))}">${esc(drumName(row.p))}</button>`+
+      `<button class="tb tm${row.mute?' on':''}" title="${esc(t('mute'))}">M</button><button class="tb ts${row.solo?' on':''}" title="${esc(t('solo'))}">S</button>`+
+      `<button class="tb td" title="${esc(t('del'))}">✕</button><input class="vol" type="range" min="0" max="127" value="${row.vol}" title="${esc(t('vol'))}"></div>`+
+      `<div class="cells">${cells}</div></div>`)});
+  grid.innerHTML=html.join('');shown=null;fitCells();
+}
+// las casillas se agrandan para aprovechar el ancho disponible
+function fitCells(){const N=nSteps(),narrow=innerWidth<760,head=narrow?124:230,beatsN=N/R.sub;
+  const avail=$('.gridwrap').clientWidth-head-(narrow?12:32)-beatsN*11-Math.floor(beatsN/R.beats)*10;
+  const c=Math.max(narrow?28:26,Math.min(narrow?40:52,Math.floor(avail/N)-3));document.documentElement.style.setProperty('--cell',c+'px')}
+addEventListener('resize',fitCells);
+function renderPats(){
+  $('#pats').innerHTML=['A','B','C','D'].map((l,i)=>`<button class="btn${i===R.cur?' act':''}${R.pats[i].length?' has':''}" data-p="${i}">${l}</button>`).join('');
+  $('#bChain').classList.toggle('act',R.chain);
+}
+function setHit(ri,s,v){
+  const p=R.rows[ri].p,tt=s*stepT(),pat=R.pats[R.cur],i=pat.findIndex(h=>h.p===p&&h.t===tt);
+  if(i>=0)pat.splice(i,1);if(v)pat.push({p,t:tt,v});
+  const c=grid.querySelector(`.c[data-r="${ri}"][data-s="${s}"]`);
+  if(c){c.classList.toggle('on',!!v);c.classList.toggle('acc',v>=120);c.classList.toggle('gh',!!v&&v<80)}
+}
+const getV=(ri,s)=>{const p=R.rows[ri].p,h=R.pats[R.cur].find(h=>h.p===p&&h.t===s*stepT());return h?h.v:0};
+const cycleV=v=>v===100?127:v===127?60:100;
+let paint=null,hold=null;
+grid.addEventListener('contextmenu',e=>{if(e.target.closest('.c'))e.preventDefault()});
+grid.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.c');if(!c)return;const ri=+c.dataset.r,s=+c.dataset.s,v=getV(ri,s);
+  if(e.button===2){e.preventDefault();pushUndo();const nv=v?cycleV(v):127;setHit(ri,s,nv);preview(R.rows[ri].p,nv);save();renderPats();return}
+  if(e.pointerType==='mouse'){pushUndo();const nv=v?0:100;setHit(ri,s,nv);if(nv)preview(R.rows[ri].p,nv);paint={v:nv};save();renderPats();return}
+  // con el dedo: tocar = poner/sacar; mantener = cambiar intensidad
+  hold={ri,s,v,x:e.clientX,y:e.clientY,done:false,timer:setTimeout(()=>{if(!hold)return;hold.done=true;pushUndo();
+    const nv=hold.v?cycleV(hold.v):127;setHit(hold.ri,hold.s,nv);preview(R.rows[hold.ri].p,nv);save();renderPats();try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}},420)};
+});
+grid.addEventListener('pointerover',e=>{if(!paint)return;const c=e.target.closest('.c');if(!c)return;const ri=+c.dataset.r,s=+c.dataset.s;
+  if(!!getV(ri,s)!==!!paint.v){setHit(ri,s,paint.v);if(paint.v)preview(R.rows[ri].p,paint.v)}});
+grid.addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10){clearTimeout(hold.timer);hold=null}});
+grid.addEventListener('pointercancel',()=>{if(hold){clearTimeout(hold.timer);hold=null}});
+addEventListener('pointerup',()=>{
+  if(paint){paint=null;save();renderPats()}
+  if(hold){clearTimeout(hold.timer);if(!hold.done){pushUndo();const nv=hold.v?0:100;setHit(hold.ri,hold.s,nv);if(nv)preview(R.rows[hold.ri].p,nv);save();renderPats()}hold=null}
+});
+grid.addEventListener('click',e=>{
+  const rh=e.target.closest('.rh');if(!rh)return;const ri=+rh.dataset.r,row=R.rows[ri],cl=e.target.classList;
+  if(cl.contains('nm'))preview(row.p,110);
+  else if(cl.contains('tm')){row.mute=!row.mute;cl.toggle('on',row.mute);save()}
+  else if(cl.contains('ts')){row.solo=!row.solo;cl.toggle('on',row.solo);save()}
+  else if(cl.contains('td')){pushUndo();R.pats.forEach(pt=>{for(let i=pt.length-1;i>=0;i--)if(pt[i].p===row.p)pt.splice(i,1)});R.rows.splice(ri,1);renderGrid();fillAddRow();save()}
+});
+grid.addEventListener('input',e=>{if(!e.target.classList.contains('vol'))return;R.rows[+e.target.closest('.rh').dataset.r].vol=+e.target.value;save()});
+
+/* ---------- Controles ---------- */
+function fillAddRow(){
+  const s=$('#addRow'),have=new Set(R.rows.map(r=>r.p));
+  s.innerHTML=`<option value="">${esc(t('addRow'))}</option>`+Object.keys(DRUMS[lang]).map(Number).filter(p=>!have.has(p))
+    .map(p=>`<option value="${p}">${esc(drumName(p))}</option>`).join('');
+}
+function fillPresets(){$('#preset').innerHTML=`<option value="">${esc(t('presetPick'))}</option>`+Object.keys(PRESETS).map(k=>`<option value="${k}">${esc(t('presets')[k])}</option>`).join('')}
+function fillKits(){$('#kit').innerHTML=KITS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#kit').value=R.kit}
+// cambia la cuadrícula sin perder golpes: cada golpe va al paso más cercano
+function regrid(){const st=stepT(),N=nSteps();R.pats.forEach((pt,i)=>{const seen=new Set();R.pats[i]=pt.map(h=>({...h,t:Math.round(h.t/st)*st})).filter(h=>{const k=h.p+':'+h.t;if(h.t>=N*st||seen.has(k))return false;seen.add(k);return true})})}
+function loadUI(){
+  $('#bpm').value=R.bpm;$('#swing').value=R.swing;$('#beats').value=R.beats;$('#sub').value=R.sub;$('#nbars').value=R.bars;
+  $('#reps').value=R.reps;$('#rev').value=R.rev;$('#sound').value=R.sound;fillKits();fillAddRow();fillPresets();renderPats();renderGrid();showStep(-1,-1);
+}
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t('appTitle');$('#lang').value=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));
+  fillAddRow();fillPresets();renderGrid();
+}
+$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('midi-lang',lang)}catch(err){}applyLang()};
+$('#bPlay').onclick=()=>playing?stop():play();
+$('#bStop').onclick=stop;
+$('#bMenu').onclick=()=>document.body.classList.toggle('menu');
+$('#bpm').onchange=e=>{R.bpm=Math.max(40,Math.min(260,+e.target.value||100));e.target.value=R.bpm;save()};
+$('#swing').oninput=e=>{R.swing=+e.target.value;save()};
+for(const id of ['beats','sub','nbars'])$('#'+id).onchange=e=>{pushUndo();const k=id==='nbars'?'bars':id;R[k]=+e.target.value;regrid();renderGrid();renderPats();save()};
+$('#pats').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;R.cur=+b.dataset.p;renderPats();renderGrid();save()};
+$('#bChain').onclick=()=>{R.chain=!R.chain;renderPats();save()};
+$('#bCopyPat').onclick=()=>{const to=(R.cur+1)%4;pushUndo();R.pats[to]=R.pats[R.cur].map(h=>({...h}));R.cur=to;renderPats();renderGrid();save();toast(t('copied','ABCD'[to]))};
+$('#bClear').onclick=()=>{if(R.pats[R.cur].length&&!confirm(t('confirmClear')+'ABCD'[R.cur]+'?'))return;pushUndo();R.pats[R.cur]=[];renderPats();renderGrid();save()};
+$('#bUndo').onclick=undo;
+$('#preset').onchange=e=>{const k=e.target.value;if(!k)return;
+  if(R.pats.some(p=>p.length)&&!confirm(t('confirmPreset'))){e.target.value='';return}
+  pushUndo();const was=playing;stop();R=loadPreset(k);loadUI();save();if(was)play()};
+$('#kit').onchange=e=>{R.kit=+e.target.value;save();preview(36,110);setTimeout(()=>preview(38,110),180)};
+$('#sound').onchange=async e=>{R.sound=e.target.value;save();await loadBank(R.sound)};
+$('#rev').oninput=e=>{R.rev=+e.target.value;if(chain)chain.rv.wet.gain.value=R.rev/100;save()};
+$('#reps').onchange=e=>{R.reps=Math.max(1,Math.min(64,Math.round(+e.target.value)||4));e.target.value=R.reps;save()};
+$('#addRow').onchange=e=>{const p=+e.target.value;if(!p)return;pushUndo();R.rows.push({p,vol:100,mute:false,solo:false});renderGrid();fillAddRow();save();preview(p,110)};
+addEventListener('keydown',e=>{if(e.target.matches('input:not([type=range]),select'))return;
+  if(e.key===' '){e.preventDefault();playing?stop():play()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
+
+/* ---------- Exportar ---------- */
+// Lista de golpes de toda la exportación (patrón actual o cadena, repetido)
+function exportHits(){
+  const seq=R.chain?seqList():[R.cur],out=[],rows=activeRows(),len=patT(),sd=stepT();let off=0;
+  for(let r=0;r<R.reps;r++)for(const pi of seq){for(const h of R.pats[pi]){const row=rows.find(x=>x.p===h.p);if(!row)continue;
+    const step=Math.round(h.t/sd),sw=(R.sub!==3&&step%2===1)?Math.round(R.swing/100*sd*.66):0;
+    out.push({p:h.p,t:off+h.t+sw,d:Math.max(12,Math.round(sd)),v:Math.max(1,Math.min(127,Math.round(h.v*(row.vol/100)**.5)))})}off+=len}
+  return{hits:out.sort((a,b)=>a.t-b.t),total:off};
+}
+function vlq(n){const b=[n&127];n=Math.floor(n/128);while(n>0){b.unshift((n&127)|128);n=Math.floor(n/128)}return b}
+const u32=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
+const chunk=(id,d)=>[...[...id].map(c=>c.charCodeAt(0)),...u32(d.length),...d];
+function exportMidi(){
+  const {hits}=exportHits();if(!hits.length){toast(t('emptyAll'));return null}
+  const mpq=Math.round(60000000/R.bpm),num=R.sub===3?R.beats*3:R.beats,den=R.sub===3?3:2,k=5;
+  const t0=[0,0xFF,0x51,3,(mpq>>16)&255,(mpq>>8)&255,mpq&255,0,0xFF,0x58,4,num,den,24,8,0,0xFF,0x2F,0];
+  const name=[...new TextEncoder().encode(t('rhythmTrack'))],ev=[];
+  for(const h of hits){ev.push({t:h.t*k,o:1,b:[0x99,h.p,h.v]});ev.push({t:(h.t+h.d)*k,o:0,b:[0x89,h.p,0]})}
+  ev.sort((a,b)=>a.t-b.t||a.o-b.o);
+  const d=[0,0xFF,3,...vlq(name.length),...name,0,0xC9,R.kit,0,0xB9,7,100];let last=0;
+  for(const e of ev){d.push(...vlq(e.t-last),...e.b);last=e.t}d.push(0,0xFF,0x2F,0);
+  return new Uint8Array([...chunk('MThd',[0,1,0,2,1,224]),...chunk('MTrk',t0),...chunk('MTrk',d)]);
+}
+function download(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=t('rhythmTrack')+' '+(t('presets')[$('#preset').value]||'')+'.'+ext;
+  a.download=a.download.replace(/\s+\./,'.');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#bMid').onclick=()=>{const m=exportMidi();if(m)download(new Blob([m],{type:'audio/midi'}),'mid')};
+function wavEncode(ab){
+  const n=ab.length,ch=ab.numberOfChannels,sr=ab.sampleRate,out=new DataView(new ArrayBuffer(44+n*ch*2));
+  const W=(o,s)=>{for(let i=0;i<s.length;i++)out.setUint8(o+i,s.charCodeAt(i))};
+  W(0,'RIFF');out.setUint32(4,36+n*ch*2,true);W(8,'WAVE');W(12,'fmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,ch,true);
+  out.setUint32(24,sr,true);out.setUint32(28,sr*ch*2,true);out.setUint16(32,ch*2,true);out.setUint16(34,16,true);W(36,'data');out.setUint32(40,n*ch*2,true);
+  const d=[...Array(ch)].map((_,i)=>ab.getChannelData(i));let o=44;
+  for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,d[c][i]));out.setInt16(o,v<0?v*32768:v*32767,true);o+=2}
+  return new Blob([out],{type:'audio/wav'});
+}
+$('#bWav').onclick=async()=>{
+  const {hits,total}=exportHits();if(!hits.length){toast(t('emptyAll'));return}
+  if(!SF){await loadBank(R.sound)}const btn=$('#bWav');btn.disabled=true;toast(t('rendering'),true);
+  try{const k=60/(R.bpm*PPQ),dur=total*k+2.5,sr=44100,C=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),ch=makeChain(C,C.destination,R.rev/100);
+    for(const h of hits)sfNote(SF,{drum:true,kit:R.kit,vol:100},h.p,h.v,.05+h.t*k,h.d*k,ch.input);
+    download(wavEncode(await C.startRendering()),'wav');toast(t('wavDone'))}
+  catch(err){alert(err.message)}finally{btn.disabled=false}
+};
+$('#bSend').onclick=()=>{
+  const {hits}=exportHits();if(!hits.length){toast(t('emptyAll'));return}
+  const kitName=(KITS.find(k=>k[0]===R.kit)||[0,''])[1];
+  const track={name:t('rhythmTrack')+' '+kitName,prog:0,kit:R.kit,drum:true,vol:100,mute:false,solo:false,notes:hits.map(h=>({p:h.p,t:h.t,d:h.d,v:h.v}))};
+  try{localStorage.setItem('midi-fader-envio',JSON.stringify({track,bpm:R.bpm}))}catch(e){}
+  stop();location.href='./';
+};
+
+/* ---------- Inicio ---------- */
+applyLang();loadUI();
+loadBank(R.sound||'gu');
+</script>
+</body>
+</html>
