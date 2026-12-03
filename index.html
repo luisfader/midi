@@ -197,7 +197,7 @@ dialog.dlg form{display:flex;justify-content:flex-end}
 <body>
 <header class="top">
   <div class="brand"><b>Luis Fader</b><span data-i="appSub">Música Compositor</span></div>
-  <nav class="nav"><a href="./" class="on" data-i="navComposer">Compositor</a><a href="ritmos.html" data-i="navRhythms">Ritmos</a></nav>
+  <nav class="nav"><a href="./" class="on" data-i="navComposer">Compositor</a><a href="ritmos.html" data-i="navRhythms">Ritmos</a><a href="../Compositor/" data-i="navGran">Gran Compositor</a></nav>
   <div class="transport">
     <button id="bStart" class="btn ib ghost" data-it="toStart"><svg class="i f" viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5.5v13L9.5 12z"/></svg></button>
     <button id="bPlay" class="play" data-it="playPause"><svg class="i f pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i f pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
@@ -371,7 +371,7 @@ es:{install:'Instalar',installT:'Instalar la aplicación en este dispositivo (fu
  
  
  bar:'compás',perc:'Percusión',
- track:'Pista',drums:'Batería',newSong:'Nueva canción',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
+ track:'Pista',drums:'Batería',newSong:'Nueva canción',navGran:'Gran Compositor',songReplaceQ:n=>`Llegó «${n}» del Gran Compositor.\n\nAceptar: reemplazar la canción actual (se puede deshacer).\nCancelar: agregarla como pistas nuevas.`,songOpened:n=>`🎼 Canción «${n}» abierta desde el Gran Compositor`,songAdded:n=>`🎼 Pistas de «${n}» agregadas desde el Gran Compositor`,notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']},
 en:{install:'Install',installT:'Install the app on this device (works offline)',offlineReady:'Done: the app now works offline',installed:'App installed',iosTitle:'Install the app',iosSteps:'<b>iPhone or iPad (Safari):</b> tap the Share button and choose “Add to Home Screen”.<br><b>Android (Chrome):</b> menu ⋮ → “Install app”.<br><b>Computer (Chrome or Edge):</b> the install icon in the address bar, or menu ⋮ → “Install Luis Fader Música”.',ok:'Got it',navComposer:'Composer',navRhythms:'Rhythms',rhythmAdded:n=>`🥁 Rhythm added as the track “${n}”`,viewRoll:'Piano roll',viewScore:'Score',keyLabel:'Key',letters:['C','D','E','F','G','A','B'],major:'major',minor:'minor',dotT:'Dot',tripT:'Triplet',accKey:'Follow the key signature',accSharp:'Sharp',accFlat:'Flat',accNat:'Natural',l288:'dotted half',l36:'dotted sixteenth',l128:'half-note triplet',l64:'quarter-note triplet',l32:'eighth-note triplet',l16:'sixteenth-note triplet',bankGU:'GeneralUser GS — high quality (31 MB)',bankTim:'TimGM6mb — light (6 MB)',sfRemove:'Remove my SoundFont',sfLoadingPct:p=>`loading ${p}%`,privacy:'Your song is saved only in this browser.',posL:'bar.beat',appSub:'Music Composer',lLast:'= previous note',menuT:'More options',delSelT:'Delete the selected notes (Del)',upT:'Move the selected notes up',downT:'Move the selected notes down',copyT:'Copy the selected notes',pasteT:'Paste at the cursor',sound:'Sound',reverb:'Reverb',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Loading sounds…',sfSimple:'Simple synthesizer',sfLoad:'Load a SoundFont (.sf2)…',sfReset:'Back to the page SoundFont',sfError:'Could not load the sounds: ',sf3:'.sf3 (compressed) SoundFonts are not supported: use an .sf2 one.',sfReady:n=>'🎼 Sounds ready: '+n,exportWav:'Download .wav',rendering:'Rendering audio…',wavDone:'.wav audio ready',appTitle:'Luis Fader Music Composer',songName:'Song name',toStart:'Go to start (Home)',playPause:'Play / Pause (Space)',stop:'Stop',loop:'Loop the song',
  tempo:'Tempo',timeSig:'Time',bars:'Bars',new:'New',openMid:'Open .mid',exportMid:'Download .mid',
  pen:'Pencil',select:'Select',erase:'Erase',penT:'Pencil (1)',selT:'Select (2)',eraseT:'Eraser (3)',
@@ -390,7 +390,7 @@ en:{install:'Install',installT:'Install the app on this device (works offline)',
  
  
  bar:'bar',perc:'Percussion',
- track:'Track',drums:'Drums',newSong:'New song',notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
+ track:'Track',drums:'Drums',newSong:'New song',navGran:'Gran Compositor',songReplaceQ:n=>`“${n}” arrived from Gran Compositor.\n\nOK: replace the current song (can be undone).\nCancel: add it as new tracks.`,songOpened:n=>`🎼 Song “${n}” opened from Gran Compositor`,songAdded:n=>`🎼 Tracks of “${n}” added from Gran Compositor`,notes:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']},
 ru:{install:'Установить',installT:'Установить приложение на это устройство (работает без интернета)',offlineReady:'Готово: приложение теперь работает без интернета',installed:'Приложение установлено',iosTitle:'Установить приложение',iosSteps:'<b>iPhone или iPad (Safari):</b> нажмите «Поделиться» и выберите «На экран «Домой»».<br><b>Android (Chrome):</b> меню ⋮ → «Установить приложение».<br><b>Компьютер (Chrome или Edge):</b> значок установки в адресной строке или меню ⋮ → «Установить Luis Fader Música».',ok:'Понятно',navComposer:'Композитор',navRhythms:'Ритмы',rhythmAdded:n=>`🥁 Ритм добавлен как дорожка «${n}»`,viewRoll:'Пиано-ролл',viewScore:'Ноты',keyLabel:'Тональность',letters:['До','Ре','Ми','Фа','Соль','Ля','Си'],major:'мажор',minor:'минор',dotT:'Точка',tripT:'Триоль',accKey:'По тональности',accSharp:'Диез',accFlat:'Бемоль',accNat:'Бекар',l288:'половинная с точкой',l36:'шестнадцатая с точкой',l128:'половинная триоль',l64:'четвертная триоль',l32:'восьмая триоль',l16:'шестнадцатая триоль',bankGU:'GeneralUser GS — высокое качество (31 МБ)',bankTim:'TimGM6mb — лёгкий (6 МБ)',sfRemove:'Убрать свой SoundFont',sfLoadingPct:p=>`загрузка ${p}%`,privacy:'Ваша песня сохраняется только в этом браузере.',posL:'такт.доля',appSub:'Музыка Композитор',lLast:'= как предыдущая',menuT:'Ещё',delSelT:'Удалить выделенные ноты (Del)',upT:'Поднять выделенные ноты',downT:'Опустить выделенные ноты',copyT:'Копировать выделенные ноты',pasteT:'Вставить в позицию курсора',sound:'Звук',reverb:'Реверб',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Загрузка звуков…',sfSimple:'Простой синтезатор',sfLoad:'Загрузить SoundFont (.sf2)…',sfReset:'Вернуть SoundFont страницы',sfError:'Не удалось загрузить звуки: ',sf3:'SoundFont .sf3 (сжатые) не поддерживаются: используйте .sf2.',sfReady:n=>'🎼 Звуки готовы: '+n,exportWav:'Скачать .wav',rendering:'Создание аудио…',wavDone:'Аудио .wav готово',appTitle:'Luis Fader Музыка Композитор',songName:'Название песни',toStart:'В начало (Home)',playPause:'Воспроизвести / Пауза (Пробел)',stop:'Стоп',loop:'Повторять песню',
  tempo:'Темп',timeSig:'Размер',bars:'Такты',new:'Новая',openMid:'Открыть .mid',exportMid:'Скачать .mid',
  pen:'Карандаш',select:'Выделение',erase:'Ластик',penT:'Карандаш (1)',selT:'Выделение (2)',eraseT:'Ластик (3)',
@@ -409,7 +409,7 @@ ru:{install:'Установить',installT:'Установить приложе
  
  
  bar:'такт',perc:'Перкуссия',
- track:'Дорожка',drums:'Ударные',newSong:'Новая песня',notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
+ track:'Дорожка',drums:'Ударные',newSong:'Новая песня',navGran:'Великий Композитор',songReplaceQ:n=>`Пришла песня «${n}» из Великого Композитора.\n\nOK: заменить текущую песню (можно отменить).\nОтмена: добавить её как новые дорожки.`,songOpened:n=>`🎼 Песня «${n}» открыта из Великого Композитора`,songAdded:n=>`🎼 Дорожки «${n}» добавлены из Великого Композитора`,notes:['До','До#','Ре','Ре#','Ми','Фа','Фа#','Соль','Соль#','Ля','Ля#','Си']},
 it:{install:'Installa',installT:'Installa l’app su questo dispositivo (funziona senza internet)',offlineReady:'Fatto: l’app ora funziona senza internet',installed:'App installata',iosTitle:'Installa l’app',iosSteps:'<b>iPhone o iPad (Safari):</b> tocca il pulsante Condividi e scegli «Aggiungi alla schermata Home».<br><b>Android (Chrome):</b> menu ⋮ → «Installa app».<br><b>Computer (Chrome o Edge):</b> l’icona di installazione nella barra degli indirizzi, oppure menu ⋮ → «Installa Luis Fader Música».',ok:'Ho capito',navComposer:'Compositore',navRhythms:'Ritmi',rhythmAdded:n=>`🥁 Ritmo aggiunto come traccia «${n}»`,viewRoll:'Piano roll',viewScore:'Spartito',keyLabel:'Tonalità',letters:['Do','Re','Mi','Fa','Sol','La','Si'],major:'maggiore',minor:'minore',dotT:'Punto',tripT:'Terzina',accKey:'Secondo la tonalità',accSharp:'Diesis',accFlat:'Bemolle',accNat:'Bequadro',l288:'minima puntata',l36:'semicroma puntata',l128:'terzina di minime',l64:'terzina di semiminime',l32:'terzina di crome',l16:'terzina di semicrome',bankGU:'GeneralUser GS — alta qualità (31 MB)',bankTim:'TimGM6mb — leggero (6 MB)',sfRemove:'Rimuovi il mio SoundFont',sfLoadingPct:p=>`caricamento ${p}%`,privacy:'La tua canzone resta salvata solo in questo browser.',posL:'battuta.tempo',appSub:'Musica Compositore',lLast:'= come la precedente',menuT:'Altre opzioni',delSelT:'Elimina le note selezionate (Canc)',upT:'Alza le note selezionate',downT:'Abbassa le note selezionate',copyT:'Copia le note selezionate',pasteT:'Incolla nel cursore',sound:'Suono',reverb:'Riverbero',sfDef:'SoundFont TimGM6mb (General MIDI)',sfLoadingOpt:'Caricamento suoni…',sfSimple:'Sintetizzatore semplice',sfLoad:'Carica un SoundFont (.sf2)…',sfReset:'Torna al SoundFont della pagina',sfError:'Impossibile caricare i suoni: ',sf3:'I SoundFont .sf3 (compressi) non sono supportati: usa un .sf2.',sfReady:n=>'🎼 Suoni pronti: '+n,exportWav:'Scarica .wav',rendering:'Creazione dell\'audio…',wavDone:'Audio .wav pronto',appTitle:'Luis Fader Musica Compositore',songName:'Nome della canzone',toStart:'All\'inizio (Home)',playPause:'Riproduci / Pausa (Spazio)',stop:'Stop',loop:'Ripeti la canzone',
  tempo:'Tempo',timeSig:'Metro',bars:'Battute',new:'Nuovo',openMid:'Apri .mid',exportMid:'Scarica .mid',
  pen:'Matita',select:'Seleziona',erase:'Cancella',penT:'Matita (1)',selT:'Seleziona (2)',eraseT:'Gomma (3)',
@@ -428,7 +428,7 @@ it:{install:'Installa',installT:'Installa l’app su questo dispositivo (funzion
  
  
  bar:'battuta',perc:'Percussione',
- track:'Traccia',drums:'Batteria',newSong:'Nuova canzone',notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']}
+ track:'Traccia',drums:'Batteria',newSong:'Nuova canzone',navGran:'Gran Compositor',songReplaceQ:n=>`È arrivata «${n}» dal Gran Compositor.\n\nOK: sostituire la canzone attuale (si può annullare).\nAnnulla: aggiungerla come nuove tracce.`,songOpened:n=>`🎼 Canzone «${n}» aperta dal Gran Compositor`,songAdded:n=>`🎼 Tracce di «${n}» aggiunte dal Gran Compositor`,notes:['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si']}
 };
 let lang='es';
 try{lang=localStorage.getItem('midi-lang')||''}catch(e){}
@@ -1374,6 +1374,26 @@ function receiveRhythm(){
 }
 addEventListener('storage',e=>{if(e.key==='midi-fader-envio'&&e.newValue)receiveRhythm()});
 
+/* ---------- Canción enviada desde Luis Fader Gran Compositor ---------- */
+function receiveSong(){
+  let imp=null;try{imp=JSON.parse(localStorage.getItem('midi-fader-cancion')||'null');localStorage.removeItem('midi-fader-cancion')}catch(e){}
+  if(!imp||!Array.isArray(imp.tracks)||!imp.tracks.length)return;
+  pause();pushUndo();
+  const hasNotes=song.tracks.some(x=>x.notes.length);
+  const replace=!hasNotes||confirm(t('songReplaceQ',imp.title||''));
+  const first=replace?0:song.tracks.length;
+  if(replace)song={title:imp.title||t('newSong'),bpm:imp.bpm||120,num:imp.num||4,bars:imp.bars||16,key:imp.key||0,tracks:[]};
+  else song.bars=Math.max(song.bars,imp.bars||0);
+  for(const tk of imp.tracks){
+    song.tracks.push({name:tk.name||t('track'),prog:tk.prog|0,kit:tk.kit|0,drum:!!tk.drum,vol:tk.vol==null?100:tk.vol,
+      mute:!!tk.mute,solo:false,color:COLORS[song.tracks.length%COLORS.length],
+      notes:(tk.notes||[]).filter(n=>n.p>=LOW&&n.p<=HIGH).map(n=>({p:n.p,t:n.t,d:n.d,v:n.v}))});
+  }
+  cur=first;sel.clear();SLc=null;loadUI();changed();toast(t(replace?'songOpened':'songAdded',imp.title||''));
+}
+addEventListener('storage',e=>{if(e.key==='midi-fader-cancion'&&e.newValue)receiveSong()});
+
+
 /* ---------- Inicio ---------- */
 try{const s=localStorage.getItem(KEY);song=s?JSON.parse(s):demoSong()}catch(e){song=demoSong()}
 if(!song||!Array.isArray(song.tracks))song=demoSong();
@@ -1388,6 +1408,7 @@ if(document.fonts)document.fonts.ready.then(()=>{fit();renderTracks()});
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Bravura').then(f=>{bravuraOK=true;SLc=null;draw()}).catch(()=>{bravuraOK=true;draw()});else bravuraOK=true;
 try{if(localStorage.getItem('midi-view')==='score')setView('score')}catch(e){}
 receiveRhythm();
+receiveSong();
 </script>
 <script src="instalar.js"></script>
 </body>

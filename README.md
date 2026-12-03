@@ -12,6 +12,7 @@ Compositor MIDI sencillo en el navegador, al estilo Anvil Studio: varias pistas,
 - **Se puede instalar como aplicación** (PWA) en el celular o la computadora, con su ícono y su propia ventana, y funciona **sin internet**: la página, la fuente de la partitura y los dos bancos de sonido quedan guardados en el dispositivo.
 - 128 instrumentos General MIDI.
 - Pistas de batería (canal 10) con un carril por instrumento: bombo, redoblante, hi-hats, toms, platillos y percusión latina.
+- Recibe canciones de **[Luis Fader Gran Compositor](https://luisfader.github.io/Compositor/)** (botón «Abrir en el editor MIDI»): se pueden reemplazar la canción actual o sumarse como pistas nuevas, y se puede deshacer.
 - Abre archivos `.mid` y descarga la canción como `.mid` o `.wav`.
 - Privacidad: la canción se guarda solo en el navegador de cada persona; nada se sube a ningún servidor.
 - Suena con SoundFonts General MIDI reales, con reverb:
