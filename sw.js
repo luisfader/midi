@@ -1,7 +1,7 @@
 /* Luis Fader Música — service worker: permite instalar la aplicación y usarla sin conexión.
    Páginas y código: primero la red (para recibir actualizaciones), si no hay conexión, la copia guardada.
    Bancos de sonido, fuentes e íconos: primero la copia guardada (no cambian). */
-const VERSION='lfm-v1';
+const VERSION='lfm-v2';
 const APP=VERSION+'-app',STATIC='lfm-static-v1',FONTS='lfm-fonts-v1';
 const CORE=['./','index.html','ritmos.html','motor-sonido.js','instalar.js','manifest.webmanifest',
   'fuentes/Bravura.woff2','iconos/icono-192.png','iconos/icono-512.png','iconos/apple-touch-icon.png','iconos/favicon-32.png',
